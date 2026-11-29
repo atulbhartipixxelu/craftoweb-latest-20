@@ -31,7 +31,13 @@ img { max-width: 100%; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
-h1, h2, h3 { font-family: var(--display); letter-spacing: -0.035em; line-height: 1.08; margin: 0 0 12px; }
+h1, h2, h3 {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 560;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  margin: 0 0 12px;
+}
 p { margin: 0 0 14px; }
 em {
   font-style: italic;
@@ -52,7 +58,7 @@ em {
 }
 .skip:focus { top: 12px; }
 
-.container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+.container { width: min(1500px, calc(100% - 48px)); margin: 0 auto; }
 .narrow { width: min(780px, 100%); }
 .lead { color: var(--muted); font-size: 18px; max-width: 680px; }
 .muted { color: var(--muted); }
@@ -830,7 +836,7 @@ main { padding-top: 74px; }
 }
 
 @media (max-width: 720px) {
-  .container { width: min(100% - 28px, 1180px); }
+  .container { width: min(100% - 28px, 1500px); }
   .hero h1, .page-hero h1, .section-head h2, .cta-band h2, .split-head h2, .section h2 { font-size: 32px; }
   .hero-grid > * { min-width: 0; }
   .section { padding: 56px 0; }

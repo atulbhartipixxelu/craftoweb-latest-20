@@ -1,7 +1,25 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { faqs as homeFaqs, offices, steps } from '../data'
+import { faqs as homeFaqs, servicePath, steps } from '../data'
 import { Arrow } from './Logo'
+
+const serviceShots = {
+  'fullstack-development': '/studio/fullstack.jpg?v=2',
+  'web-development': '/studio/web-development.jpg?v=2',
+  'web-design': '/studio/web-design.jpg?v=2',
+  'graphic-design': '/studio/graphic-design.jpg?v=2',
+  seo: '/studio/seo.jpg?v=2',
+  'digital-marketing': '/studio/marketing.jpg?v=2',
+}
+
+export const workShots = {
+  'Web Development': '/studio/web-development.jpg?v=2',
+  'Full Stack': '/studio/fullstack.jpg?v=2',
+  'Web Design': '/studio/web-design.jpg?v=2',
+  'Graphic Design': '/studio/graphic-design.jpg?v=2',
+  SEO: '/studio/seo.jpg?v=2',
+  'Digital Marketing': '/studio/marketing.jpg?v=2',
+}
 
 export function useTitle(title) {
   useEffect(() => {
@@ -15,12 +33,54 @@ export function PageHero({ kicker, title, text, children }) {
   return (
     <section className="page-hero">
       <div className="container">
-        {kicker && <p className="kicker">{kicker}</p>}
-        <h1>{title}</h1>
-        {text && <p className="lead">{text}</p>}
-        {children}
+        <div className="blog-intro">
+          {kicker && <p className="blog-pill"><span>+</span> {kicker}</p>}
+          <h1>{title}</h1>
+          {text && <p>{text}</p>}
+          {children}
+        </div>
       </div>
     </section>
+  )
+}
+
+export function ServiceCard({ service, index }) {
+  return (
+    <Link className="blog-card" to={servicePath(service)}>
+      <div className="blog-shot">
+        <img src={serviceShots[service.slug] || '/studio/web-design.jpg?v=2'} alt="" />
+        {index != null && <b>{String(index + 1).padStart(2, '0')}</b>}
+      </div>
+      <div className="blog-body">
+        <div className="blog-tags">
+          <span>{service.code}</span>
+          {service.hot && <span>Most requested</span>}
+        </div>
+        <h3>{service.title}</h3>
+        <p>{service.blurb}</p>
+        <span className="blog-read">View service</span>
+      </div>
+    </Link>
+  )
+}
+
+export function WorkCard({ project, index }) {
+  return (
+    <Link className="blog-card" to={`/case-studies/${project.slug}`}>
+      <div className="blog-shot">
+        <img src={workShots[project.type] || '/studio/web-design.jpg?v=2'} alt="" />
+        {index != null && <b>{String(index + 1).padStart(2, '0')}</b>}
+      </div>
+      <div className="blog-body">
+        <div className="blog-tags">
+          <span>{project.type}</span>
+          {project.tag && <span>{project.tag}</span>}
+        </div>
+        <h3>{project.title}</h3>
+        <p>{project.summary}</p>
+        <span className="blog-read">View project</span>
+      </div>
+    </Link>
   )
 }
 
@@ -70,12 +130,6 @@ export function FaqList({ items = homeFaqs, title, intro }) {
           </h2>
           <p>{intro || 'Straight answers to what people ask us most. Still unsure? Talk to us.'}</p>
           <div className="cta-row">
-            <a className="btn btn-ghost" href="#marko-anchor" onClick={(event) => {
-              event.preventDefault()
-              document.querySelector('.marko-launcher')?.click()
-            }}>
-              Ask our AI assistant
-            </a>
             <Link className="btn" to="/contact">
               Book a free call <Arrow />
             </Link>
@@ -111,39 +165,3 @@ export function FaqList({ items = homeFaqs, title, intro }) {
   )
 }
 
-export function CtaBand() {
-  return (
-    <section className="cta-band">
-      <div className="container">
-        <h2>
-          Great products start
-          <br />
-          with a <em>conversation.</em>
-        </h2>
-        <div className="cta-row">
-          <Link className="btn" to="/contact">
-            Get a free quote <Arrow />
-          </Link>
-          <Link className="btn btn-ghost" to="/case-studies">
-            Explore our work
-          </Link>
-        </div>
-        <div className="contact-chips">
-          <a href="mailto:info@craftoweb.com">
-            <small>Email us</small>
-            <strong>info@craftoweb.com ↗</strong>
-          </a>
-          {offices.map((office) => (
-            <a key={office.region} href={office.tel ? `tel:${office.tel}` : 'mailto:info@craftoweb.com'}>
-              <small>
-                {office.flag} {office.region.replace(': Head Office', '')}
-              </small>
-              <strong>{office.phone}</strong>
-              <span>{office.hours}</span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}

@@ -1,4 +1,4 @@
-import { CtaBand, PageHero, useTitle } from '../components/Shared'
+import { PageHero, useTitle } from '../components/Shared'
 
 const pages = {
   privacy: {
@@ -11,7 +11,7 @@ const pages = {
     ],
   },
   terms: {
-    title: 'Terms of Service',
+    title: 'Terms & Conditions',
     blocks: [
       ['The work', 'A project starts when both sides agree a written scope, timeline and price. Designs are shown for approval before development.'],
       ['Your materials', 'You keep ownership of your brand, content and data. We keep the right to show the public result in our work, unless we agree otherwise.'],
@@ -46,7 +46,6 @@ export default function Legal({ kind }) {
           ))}
         </div>
       </section>
-      <CtaBand />
     </>
   )
 }

@@ -90,41 +90,41 @@ export const techGroups = [
     title: 'Design & frontend',
     spark: true,
     items: [
-      ['Figma', 'Interface design', '#F5B942'],
-      ['React', 'UI library', '#0B1F3A'],
-      ['Next.js', 'React framework', '#0B1F3A'],
-      ['TypeScript', 'Typed JS', '#3178C6'],
-      ['CSS', 'Layout & motion', '#E8940A'],
+      ['Figma', 'Interface design', '#F5B942', '/brand/figma.svg'],
+      ['React', 'UI library', '#0B1F3A', '/brand/react.svg'],
+      ['Next.js', 'React framework', '#0B1F3A', '/brand/nextjs.svg'],
+      ['TypeScript', 'Typed JS', '#3178C6', '/brand/typescript.svg'],
+      ['CSS', 'Layout & motion', '#1572B6', '/brand/css.svg'],
     ],
   },
   {
     id: 'backend',
     title: 'Full stack & data',
     items: [
-      ['Node.js', 'APIs & servers', '#6cc24a'],
-      ['Laravel', 'PHP framework', '#FF2D20'],
-      ['MySQL', 'Database', '#5d9ad1'],
-      ['PostgreSQL', 'Database', '#6f8ff0'],
-      ['MongoDB', 'NoSQL database', '#47A248'],
+      ['Node.js', 'APIs & servers', '#6cc24a', '/brand/nodejs.svg'],
+      ['Laravel', 'PHP framework', '#FF2D20', '/brand/laravel.svg'],
+      ['MySQL', 'Database', '#4479A1', '/brand/mysql.svg'],
+      ['PostgreSQL', 'Database', '#4169E1', '/brand/postgresql.svg'],
+      ['MongoDB', 'NoSQL database', '#47A248', '/brand/mongodb.svg'],
     ],
   },
   {
     id: 'platforms',
     title: 'Websites & stores',
     items: [
-      ['WordPress', 'Websites & CMS', '#4aa3df'],
-      ['Shopify', 'Online stores', '#95BF47'],
-      ['Webflow', 'Marketing sites', '#4d7cff'],
+      ['WordPress', 'Websites & CMS', '#21759B', '/brand/wordpress.svg'],
+      ['Shopify', 'Online stores', '#95BF47', '/brand/shopify.svg'],
+      ['Webflow', 'Marketing sites', '#4353FF', '/brand/webflow.svg'],
     ],
   },
   {
     id: 'growth',
     title: 'SEO & marketing',
     items: [
-      ['SEO', 'Search visibility', '#F5B942'],
-      ['Google Ads', 'Paid search', '#4285F4'],
-      ['Analytics', 'Traffic & goals', '#E8940A'],
-      ['Meta', 'Social ads', '#0668E1'],
+      ['SEO', 'Search visibility', '#4285F4', '/brand/google.svg'],
+      ['Google Ads', 'Paid search', '#4285F4', '/brand/googleads.svg'],
+      ['Analytics', 'Traffic & goals', '#E37400', '/brand/analytics.svg'],
+      ['Meta', 'Social ads', '#0668E1', '/brand/meta.svg'],
     ],
   },
 ]
@@ -226,10 +226,38 @@ export const jobs = [
 ]
 
 export const guides = [
-  { slug: 'website-or-web-app', title: 'Website or full stack app?', text: 'A website explains and captures enquiries. A full stack build is for logins, dashboards and data your team edits every day.' },
-  { slug: 'design-before-code', title: 'Why design comes before code', text: 'Web design and graphic design are approved first. Development then follows those screens, so the build does not invent the brand.' },
-  { slug: 'seo-at-launch', title: 'SEO on the day you launch', text: 'Titles, structure, speed and internal links are cheaper to set during the build than to repair later.' },
-  { slug: 'one-team', title: 'Design, build and marketing in one place', text: 'The people who design the pages can also build them and run the campaigns, so the message stays the same.' },
+  {
+    slug: 'website-or-web-app',
+    title: 'Website or full stack app?',
+    text: 'A website explains and captures enquiries. A full stack build is for logins, dashboards and data your team edits every day.',
+    image: '/studio/web-development.jpg?v=2',
+    quote: 'Build only what the business actually needs to run.',
+    tags: ['Development', 'Full stack'],
+  },
+  {
+    slug: 'design-before-code',
+    title: 'Why design comes before code',
+    text: 'Web design and graphic design are approved first. Development then follows those screens, so the build does not invent the brand.',
+    image: '/studio/web-design.jpg?v=2',
+    quote: 'Approve the screens before a line of code is written.',
+    tags: ['Web design'],
+  },
+  {
+    slug: 'seo-at-launch',
+    title: 'SEO on the day you launch',
+    text: 'Titles, structure, speed and internal links are cheaper to set during the build than to repair later.',
+    image: '/studio/seo.jpg?v=2',
+    quote: 'Search should read the page you already designed.',
+    tags: ['SEO'],
+  },
+  {
+    slug: 'one-team',
+    title: 'Design, build and marketing in one place',
+    text: 'The people who design the pages can also build them and run the campaigns, so the message stays the same.',
+    image: '/studio/marketing.jpg?v=2',
+    quote: 'One team keeps the message the same after launch.',
+    tags: ['Marketing'],
+  },
 ]
 
 export const offices = [
@@ -247,7 +275,14 @@ export const offices = [
 
 export const budgets = ['Under $2K', '$2K – $5K', '$5K – $10K', '$10K – $20K', '$20K+', 'Not sure yet']
 
-export const partners = ['Web Design', 'Web Development', 'Full Stack', 'Graphic Design', 'SEO', 'Digital Marketing']
+export const partners = [
+  { name: 'Web Design', src: '/brand/figma.svg' },
+  { name: 'Web Development', src: '/brand/wordpress.svg' },
+  { name: 'Full Stack', src: '/brand/nodejs.svg' },
+  { name: 'Graphic Design', src: '/brand/dribbble.svg' },
+  { name: 'SEO', src: '/brand/google.svg' },
+  { name: 'Digital Marketing', src: '/brand/meta.svg' },
+]
 
 export function servicePath(service) {
   return service.path || `/services/${service.slug}`

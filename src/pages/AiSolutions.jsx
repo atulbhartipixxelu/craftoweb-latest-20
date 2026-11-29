@@ -1,6 +1,6 @@
 import { Link, Navigate } from 'react-router-dom'
-import { services, servicePath } from '../data'
-import { CtaBand, PageHero, useTitle } from '../components/Shared'
+import { services } from '../data'
+import { PageHero, ServiceCard, useTitle } from '../components/Shared'
 
 export default function AiSolutions() {
   useTitle('Craftoweb services')
@@ -14,17 +14,12 @@ export default function AiSolutions() {
         <Link className="btn" to="/our-services">See all services</Link>
       </PageHero>
       <section className="section">
-        <div className="container three">
-          {services.map((service) => (
-            <Link key={service.slug} className="plain-card" to={servicePath(service)}>
-              <span>{service.code}</span>
-              <h2>{service.title}</h2>
-              <p>{service.blurb}</p>
-            </Link>
+        <div className="container blog-grid">
+          {services.map((service, index) => (
+            <ServiceCard key={service.slug} service={service} index={index} />
           ))}
         </div>
       </section>
-      <CtaBand />
     </>
   )
 }

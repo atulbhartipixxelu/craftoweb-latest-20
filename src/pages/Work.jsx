@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { projects } from '../data'
-import { CtaBand, PageHero, useTitle } from '../components/Shared'
+import { PageHero, WorkCard, useTitle } from '../components/Shared'
 
 const filters = ['All', 'Web Development', 'Full Stack', 'Web Design', 'Graphic Design', 'SEO', 'Digital Marketing']
 
@@ -17,13 +16,12 @@ export default function Work() {
   return (
     <>
       <PageHero
-        kicker="Our work"
-        title="Work across design, build and growth."
+        kicker="Case Studies"
+        title="Selected work. The kind we build."
         text="Sample project types for websites, full stack products, graphic design, SEO and digital marketing. These show the kind of work, not client names."
       />
       <section className="section">
         <div className="container">
-          <h2>We create digital solutions that drive growth.</h2>
           <div className="filters">
             {filters.map((item) => (
               <button key={item} type="button" className={filter === item ? 'on' : ''} onClick={() => setFilter(item)}>
@@ -31,37 +29,26 @@ export default function Work() {
               </button>
             ))}
           </div>
-          <div className="work-grid">
-            {work.map((project) => (
-              <Link key={project.slug} to={`/case-studies/${project.slug}`}>
-                <div className={`thumb hue-${project.slug.length % 6}`} />
-                <span>{project.type}{project.tag ? ` · ${project.tag}` : ''}</span>
-                <h3>{project.title}</h3>
-                <p>{project.summary}</p>
-                <em>View project →</em>
-              </Link>
+          <div className="blog-grid">
+            {work.map((project, index) => (
+              <WorkCard key={project.slug} project={project} index={index} />
             ))}
           </div>
         </div>
       </section>
       <section className="section">
         <div className="container">
-          <h2>Design concepts</h2>
-          <p>Ideas and redesigns made to show how a product could look and work.</p>
-          <div className="work-grid">
-            {concepts.map((project) => (
-              <Link key={project.slug} to={`/case-studies/${project.slug}`}>
-                <div className={`thumb hue-${project.slug.length % 6}`} />
-                <span>{project.type}</span>
-                <h3>{project.title}</h3>
-                <p>{project.summary}</p>
-                <em>View project →</em>
-              </Link>
+          <div className="blog-intro">
+            <h2>Design concepts</h2>
+            <p>Ideas and redesigns made to show how a product could look and work.</p>
+          </div>
+          <div className="blog-grid">
+            {concepts.map((project, index) => (
+              <WorkCard key={project.slug} project={project} index={index} />
             ))}
           </div>
         </div>
       </section>
-      <CtaBand />
     </>
   )
 }

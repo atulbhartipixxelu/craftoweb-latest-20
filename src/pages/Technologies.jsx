@@ -1,5 +1,5 @@
 import { techGroups } from '../data'
-import { CtaBand, PageHero, useTitle } from '../components/Shared'
+import { PageHero, useTitle } from '../components/Shared'
 
 export default function Technologies() {
   useTitle('Technologies')
@@ -16,9 +16,9 @@ export default function Technologies() {
             <article key={group.id} id={group.id}>
               <h2>{group.spark ? '✦ ' : ''}{group.title}</h2>
               <div>
-                {group.items.map(([name, detail, color]) => (
+                {group.items.map(([name, detail, , icon]) => (
                   <div key={name} className="tech-item">
-                    <i style={{ background: color }} />
+                    <img src={icon} alt="" />
                     <div>
                       <strong>{name}</strong>
                       <span>{detail}</span>
@@ -41,7 +41,6 @@ export default function Technologies() {
           </ul>
         </div>
       </section>
-      <CtaBand />
     </>
   )
 }

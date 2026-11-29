@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { aiServices } from '../data'
-import { CtaBand, PageHero, useTitle } from '../components/Shared'
+import { PageHero, useTitle } from '../components/Shared'
 import NotFound from './NotFound'
 
 export default function AiDetail() {
@@ -40,7 +40,6 @@ export default function AiDetail() {
           </div>
         </section>
       )}
-      <CtaBand />
     </>
   )
 }

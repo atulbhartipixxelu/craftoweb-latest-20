@@ -20,10 +20,16 @@ import Legal from './pages/Legal'
 import NotFound from './pages/NotFound'
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
+    if (hash) {
+      const frame = requestAnimationFrame(() => {
+        document.querySelector(hash)?.scrollIntoView()
+      })
+      return () => cancelAnimationFrame(frame)
+    }
     window.scrollTo(0, 0)
-  }, [pathname])
+  }, [pathname, hash])
   return null
 }
 

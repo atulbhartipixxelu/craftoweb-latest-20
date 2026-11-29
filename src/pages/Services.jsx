@@ -1,7 +1,5 @@
-import { Link } from 'react-router-dom'
 import { serviceFaqs, serviceFit, services } from '../data'
-import { servicePath } from '../data'
-import { CtaBand, FaqList, PageHero, Process, useTitle } from '../components/Shared'
+import { FaqList, PageHero, Process, ServiceCard, useTitle } from '../components/Shared'
 
 export default function Services() {
   useTitle('Services | Design, Development & Marketing')
@@ -14,17 +12,14 @@ export default function Services() {
       />
       <section className="section">
         <div className="container">
-          <h2>
-            Six services, one <em>studio.</em>
-          </h2>
-          <div className="service-list">
+          <div className="blog-intro">
+            <h2>
+              Six services, one <em>studio.</em>
+            </h2>
+          </div>
+          <div className="blog-grid">
             {services.map((service, index) => (
-              <Link key={service.slug} to={servicePath(service)}>
-                <span>{String(index + 1).padStart(2, '0')} {service.code}</span>
-                {service.hot && <em>Most requested</em>}
-                <h3>{service.title}</h3>
-                <p>{service.blurb}</p>
-              </Link>
+              <ServiceCard key={service.slug} service={service} index={index} />
             ))}
           </div>
         </div>
@@ -58,7 +53,6 @@ export default function Services() {
       </section>
       <Process />
       <FaqList items={serviceFaqs} title={<>Choosing a service: <em>your questions.</em></>} intro="Short answers before you book a call." />
-      <CtaBand />
     </>
   )
 }

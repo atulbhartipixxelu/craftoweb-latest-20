@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { stats } from '../data'
-import { CtaBand, PageHero, Process, useTitle } from '../components/Shared'
+import { PageHero, Process, useTitle } from '../components/Shared'
 
 const story = [
   { year: '01', title: 'Design', text: 'Craftoweb starts with web design and graphic design. You see the layouts, the colours and the brand pieces before a line of production code is written.' },
@@ -77,7 +77,6 @@ export default function About() {
         </div>
       </section>
       <Process />
-      <CtaBand />
     </>
   )
 }

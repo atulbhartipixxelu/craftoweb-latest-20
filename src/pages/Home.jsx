@@ -1,29 +1,25 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  aiPillars,
-  industries,
-  needs,
-  partners,
   reviews,
   services,
   stats,
-  techGroups,
+  guides,
 } from '../data'
 import { servicePath } from '../data'
 import HeroWave from '../components/HeroWave'
 import { Arrow, openCallback } from '../components/Logo'
-import { CtaBand, FaqList, Process, useTitle } from '../components/Shared'
+import { FaqList, useTitle } from '../components/Shared'
 
 const tools = [
+  { name: 'Figma', src: '/brand/figma.svg' },
   { name: 'React', src: '/brand/react.svg' },
   { name: 'Next.js', src: '/brand/nextjs.svg' },
   { name: 'Node.js', src: '/brand/nodejs.svg' },
-  { name: 'Figma', src: '/brand/figma.svg' },
-  { name: 'Google', src: '/brand/google.svg' },
   { name: 'WordPress', src: '/brand/wordpress.svg' },
   { name: 'Laravel', src: '/brand/laravel.svg' },
   { name: 'Shopify', src: '/brand/shopify.svg' },
+  { name: 'Google', src: '/brand/google.svg' },
   { name: 'Meta', src: '/brand/meta.svg' },
   { name: 'ChatGPT', src: '/brand/openai.svg' },
   { name: 'Claude', src: '/brand/claude.svg' },
@@ -33,34 +29,395 @@ const tools = [
 ]
 
 const orbit = [
-  { name: 'React', src: '/brand/react.svg', style: { left: '4.2%', top: '13%' } },
-  { name: 'Next.js', src: '/brand/nextjs.svg', style: { left: '10%', top: '25%' } },
-  { name: 'Node.js', src: '/brand/nodejs.svg', style: { left: '3.6%', top: '37%' } },
-  { name: 'Figma', src: '/brand/figma.svg', style: { right: '4%', top: '14%' } },
-  { name: 'SEO', src: '/brand/google.svg', style: { right: '11%', top: '28%' } },
-  { name: 'WordPress', src: '/brand/wordpress.svg', style: { right: '3.4%', top: '42%' } },
-  { name: 'Laravel', src: '/brand/laravel.svg', style: { right: '18px', top: '58%' } },
-  { name: 'Ads', src: '/brand/meta.svg', style: { right: '18px', top: '72%' } },
-  { name: 'Shopify', src: '/brand/shopify.svg', style: { right: '18px', top: '86%' } },
+  { name: 'Shopify', src: '/brand/shopify.svg', style: { left: '3%', top: '22px' } },
+  { name: 'Next.js', src: '/brand/nextjs.svg', style: { left: '8%', top: '112px' } },
+  { name: 'Laravel', src: '/brand/laravel.svg', style: { left: '2%', top: '206px' } },
+  { name: 'Node.js', src: '/brand/nodejs.svg', style: { left: '10%', top: '292px' } },
+  { name: 'Figma', src: '/brand/figma.svg', style: { left: '4.5%', top: '378px' } },
+  { name: 'WordPress', src: '/brand/wordpress.svg', style: { right: '3.5%', top: '28px' } },
+  { name: 'React', src: '/brand/react.svg', style: { right: '9%', top: '124px' } },
+  { name: 'SEO', src: '/brand/google.svg', style: { right: '2.2%', top: '218px' } },
+  { name: 'Ads', src: '/brand/meta.svg', style: { right: '7.5%', top: '314px' } },
 ]
 
 const prompts = [
-  { label: 'Business website', tag: 'web', reply: 'A designed, fast website with the pages, forms and CMS your team needs. A standard business site is often ready in 2–4 weeks.' },
-  { label: 'Full stack app', tag: 'stack', reply: 'Screens, API and database together: logins, dashboards and an admin. We scope it on a call before we build.' },
-  { label: 'SEO & marketing', tag: 'growth', reply: 'Search setup on the site, then ongoing SEO or campaigns if you want enquiries after launch.' },
-  { label: 'Graphic design', tag: 'brand', reply: 'Logo, colours and social graphics, aligned with the website so the brand looks like one studio made it.' },
+  { label: 'A business website', tag: '2–4 wks', reply: 'Pages, forms and a CMS your team can edit. You approve the design first. A typical business site is ready in 2–4 weeks, with a free estimate before we start.' },
+  { label: 'A redesign', tag: 'Look', reply: 'We keep what already works and replace the look, the layout and the slow pages. The new site is designed to match the way you actually sell.' },
+  { label: 'An online store', tag: 'Sell', reply: 'Product pages, a short path to checkout and a store your team can run. Design and build stay with the same Craftoweb team.' },
+  { label: 'A custom web app', tag: 'Build', reply: 'Logins, dashboards and an admin, scoped on a call before we build. You see the screens before a line of production code is written.' },
 ]
 
-function ServiceCard({ service }) {
+const serviceShots = {
+  'fullstack-development': '/studio/fullstack.jpg?v=2',
+  'web-development': '/studio/web-development.jpg?v=2',
+  'web-design': '/studio/web-design.jpg?v=2',
+  'graphic-design': '/studio/graphic-design.jpg?v=2',
+  seo: '/studio/seo.jpg?v=2',
+  'digital-marketing': '/studio/marketing.jpg?v=2',
+}
+
+const folioShots = [
+  { slug: 'company-website', title: 'Company website', src: '/studio/web-design.jpg?v=2' },
+  { slug: 'product-dashboard', title: 'Product dashboard', src: '/studio/fullstack.jpg?v=2' },
+  { slug: 'brand-refresh', title: 'Brand refresh', src: '/studio/graphic-design.jpg?v=2' },
+  { slug: 'search-launch', title: 'Search-ready launch', src: '/studio/seo.jpg?v=2' },
+  { slug: 'campaign-site', title: 'Campaign site', src: '/studio/marketing.jpg?v=2' },
+  { slug: 'storefront', title: 'Online storefront', src: '/studio/web-development.jpg?v=2' },
+]
+
+const portfolioPieces = [
+  {
+    slug: 'company-website',
+    kind: 'Web development',
+    title: 'Company website',
+    text: 'A business site with a home page, service pages and a clear way to enquire. The design is signed off first. After launch, the team edits the pages themselves.',
+    points: [
+      'Home, services and a contact path',
+      'A CMS, so updates do not wait on us',
+      'Search structure set before the site goes live',
+    ],
+    image: '/studio/web-design.jpg?v=2',
+    video: '/work/company-website.mp4',
+    tags: ['Web design', 'Development', 'CMS'],
+  },
+  {
+    slug: 'storefront',
+    kind: 'Web design',
+    title: 'Online storefront',
+    text: 'A store laid out around the products: large photos, the price, and a short path to checkout. The graphics match the pages, so the shop does not look dropped onto a template.',
+    points: [
+      'Product photos with a clear price',
+      'A short path from the page to checkout',
+      'Brand graphics that match the store',
+    ],
+    image: '/studio/marketing.jpg?v=2',
+    video: '/work/storefront.mp4',
+    tags: ['Web design', 'Store', 'Graphics'],
+  },
+]
+
+const aboutFlow = [
+  'Craftoweb', 'is', 'a', 'design,',
+  { icon: '/brand/figma.svg', name: 'Figma' },
+  'build', 'and', 'marketing', 'studio.',
+  { icon: '/brand/gemini.svg', name: 'Gemini' },
+  'We', 'shape', 'websites,',
+  { icon: '/brand/nextjs.svg', name: 'Next.js' },
+  'products', 'and', 'brand', 'graphics', 'for', 'businesses', 'that', 'want', 'one', 'team', 'on', 'the', 'work,', 'from', 'the', 'first', 'layout', 'to', 'launch.',
+  { emoji: '✦' },
+  'Design', 'sets', 'the', 'look,', 'development', 'and', 'full', 'stack', 'make', 'it', 'real,',
+  { icon: '/brand/google.svg', name: 'Google' },
+  'and', 'SEO', 'and', 'marketing', 'stay', 'with', 'the', 'same', 'studio', 'so', 'the', 'site', 'and', 'the', 'campaigns', 'still', 'feel', 'like', 'one', 'piece', 'of', 'work.',
+  { icon: '/brand/perplexity.svg', name: 'Perplexity' },
+]
+
+const aboutStats = [
+  ['6', 'Services in one studio, from web design to digital marketing.'],
+  ['1', 'Team from the first layout to the campaigns after launch.'],
+  ['3', 'Stages on the work: design, build and grow.'],
+  ['2–4', 'Weeks for a typical business site, once the scope is clear.'],
+]
+
+function AboutScroll() {
+  const ref = useRef(null)
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) {
+      setProgress(1)
+      return undefined
+    }
+    let frame = 0
+    const update = () => {
+      const copy = ref.current?.querySelector('.about-copy')
+      if (!copy) return
+      const rect = copy.getBoundingClientRect()
+      const view = window.innerHeight
+      const start = view * 0.86
+      const distance = (start - view * 0.3) + rect.height * 0.72
+      const raw = (start - rect.top) / distance
+      setProgress(Math.min(1, Math.max(0, raw)))
+    }
+    const onScroll = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
   return (
-    <Link to={servicePath(service)} className="shot-card">
-      <div className={`scene scene-${service.slug}`}>
-        {service.hot && <em>Most requested</em>}
+    <section className="about-scroll" ref={ref} aria-label="About Craftoweb">
+      <div className="about-sticky">
+        <div className="container">
+          <div className="about-card">
+            <Link className="about-pill" to="/about-us">
+              <i />
+              About Us
+            </Link>
+            <p className="about-copy">
+              {aboutFlow.map((bit, index) => {
+                const place = index / (aboutFlow.length - 1)
+                const reveal = Math.min(1, Math.max(0, (progress * 1.12 - place) / 0.1))
+                const isMark = typeof bit !== 'string'
+                const opacity = isMark ? reveal : 0.28 + reveal * 0.72
+                const style = { '--o': opacity.toFixed(3) }
+                if (typeof bit === 'string') {
+                  return (
+                    <span key={index} style={style}>
+                      {bit}{' '}
+                    </span>
+                  )
+                }
+                if (bit.emoji) {
+                  return (
+                    <span key={index} className="about-ico about-emoji" style={style} aria-hidden="true">
+                      {bit.emoji}
+                    </span>
+                  )
+                }
+                return (
+                  <span key={index} className="about-ico" style={style}>
+                    <img src={bit.icon} alt="" />
+                    <span className="sr">{bit.name}</span>
+                  </span>
+                )
+              })}
+            </p>
+            <div className="about-stats" style={{ '--o': Math.min(1, Math.max(0, (progress - 0.78) / 0.22)).toFixed(3) }}>
+              {aboutStats.map(([value, label]) => (
+                <article key={value}>
+                  <strong>{value}</strong>
+                  <span>{label}</span>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
-      <h3>{service.title}</h3>
-      <p>{service.blurb}</p>
-      <span className="go" aria-hidden="true">→</span>
+    </section>
+  )
+}
+
+function StudioBoard() {
+  const pinRef = useRef(null)
+  const trackRef = useRef(null)
+  const [shift, setShift] = useState(0)
+
+  useEffect(() => {
+    const pin = pinRef.current
+    const track = trackRef.current
+    if (!pin || !track) return undefined
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const narrow = () => window.matchMedia('(max-width: 800px)').matches
+    let frame = 0
+    const measure = () => {
+      const sticky = pin.querySelector('.studio-sticky')
+      if (reduce || narrow() || !sticky) {
+        pin.style.height = 'auto'
+        setShift(0)
+        return 0
+      }
+      const distance = Math.max(0, track.scrollWidth - window.innerWidth)
+      pin.style.height = `${sticky.offsetHeight + distance}px`
+      return distance
+    }
+    const update = () => {
+      if (reduce || narrow()) return
+      const distance = Math.max(0, track.scrollWidth - window.innerWidth)
+      const header = window.matchMedia('(max-width: 1240px)').matches ? 69 : 85
+      const scrolled = Math.min(distance, Math.max(0, header - pin.getBoundingClientRect().top))
+      setShift(-scrolled)
+    }
+    const onScroll = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(update)
+    }
+    const onResize = () => {
+      measure()
+      update()
+    }
+    measure()
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [])
+
+  return (
+    <div className="studio-pin" ref={pinRef}>
+      <div className="studio-sticky">
+        <div className="container studio-head">
+          <div>
+            <p className="kicker">What we do</p>
+            <h2>
+              Six services,
+              <br />
+              one <em>Craftoweb</em> team.
+            </h2>
+          </div>
+          <div>
+            <p>Web design and graphic design set the look. Development builds it. SEO and digital marketing stay with the same team after launch.</p>
+            <Link className="studio-more" to="/our-services">
+              See every service <Arrow />
+            </Link>
+          </div>
+        </div>
+        <div className="studio-rail">
+          <div
+            className="studio-row"
+            ref={trackRef}
+            style={{ transform: `translate3d(${shift}px, 0, 0)` }}
+          >
+            {services.map((service, index) => (
+              <ServiceCard key={service.slug} service={service} index={index + 1} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function ServiceCard({ service, index }) {
+  return (
+    <Link to={servicePath(service)} className="studio-card">
+      <span className="studio-photo">
+        <img src={serviceShots[service.slug]} alt="" />
+      </span>
+      <span className="studio-copy">
+        <span className="studio-meta">
+          <i>{String(index).padStart(2, '0')}</i>
+          {service.hot && <span className="studio-hot">Most requested</span>}
+        </span>
+        <h3>{service.title}</h3>
+        <p>{service.blurb}</p>
+        <span className="studio-go" aria-hidden="true"><Arrow /></span>
+      </span>
     </Link>
+  )
+}
+
+function FolioCase({ piece, flip }) {
+  const videoRef = useRef(null)
+  const [playing, setPlaying] = useState(false)
+
+  const play = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const video = videoRef.current
+    if (!video) return
+    setPlaying(true)
+    video.play().catch(() => setPlaying(false))
+  }
+
+  const stop = () => {
+    setPlaying(false)
+    const video = videoRef.current
+    if (!video) return
+    video.pause()
+  }
+
+  return (
+    <article
+      className={`folio-case${flip ? ' is-flip' : ''}${playing ? ' is-on' : ''}`}
+      onMouseEnter={play}
+      onMouseLeave={stop}
+    >
+      <div className="folio-media">
+        <img src={piece.image} alt="" />
+        <video ref={videoRef} src={piece.video} poster={piece.image} muted loop playsInline preload="metadata" />
+      </div>
+      <div className="folio-copy">
+        <p className="folio-kind">{piece.kind}</p>
+        <h3>{piece.title}</h3>
+        <p className="folio-lead">{piece.text}</p>
+        <ul className="folio-points">
+          {piece.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+        <div className="folio-foot">
+          <div className="folio-tags">
+            {piece.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </div>
+          <Link to={`/case-studies/${piece.slug}`}>View case study <Arrow /></Link>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function QuoteCards({ items, copy }) {
+  return items.map((review, index) => (
+    <li key={`${copy}-${review.name}`} className={`quotes-card tone-${index % 5}`}>
+      <span className="quotes-mark" aria-hidden="true">“</span>
+      <p>{review.quote}</p>
+      <footer>
+        <b>{review.initials}</b>
+        <div>
+          <strong>{review.name}</strong>
+          <span>{review.role}</span>
+        </div>
+        <i>{review.kind}</i>
+      </footer>
+    </li>
+  ))
+}
+
+function QuoteRow({ items, reverse }) {
+  return (
+    <div className="quotes-marquee">
+      <div className={`quotes-track${reverse ? ' is-back' : ''}`}>
+        <ul>
+          <QuoteCards items={items} copy="a" />
+        </ul>
+        <ul aria-hidden="true">
+          <QuoteCards items={items} copy="b" />
+        </ul>
+      </div>
+    </div>
+  )
+}
+
+function QuoteBoard() {
+  const forward = reviews
+  const backward = [...reviews].reverse()
+
+  return (
+    <section className="section quotes" id="reviews" aria-labelledby="quotes-title">
+      <div className="container quotes-head">
+        <div>
+          <p className="quotes-kicker">Testimonials</p>
+          <h2 id="quotes-title">
+            What we stand by,
+            <br />
+            <em>before the work starts.</em>
+          </h2>
+        </div>
+        <p className="quotes-note">
+          <b>CW</b>
+          <span>
+            <strong>One team</strong>
+            Design, build, SEO and marketing
+          </span>
+        </p>
+      </div>
+      <QuoteRow items={forward} />
+      <QuoteRow items={backward} reverse />
+    </section>
   )
 }
 
@@ -68,23 +425,11 @@ export default function Home() {
   useTitle('')
   const [prompt, setPrompt] = useState(null)
   const [draft, setDraft] = useState('')
-  const [sent, setSent] = useState('')
-  const [industry, setIndustry] = useState(industries[0])
-  const [screen, setScreen] = useState('Design')
-  const needsRef = useRef(null)
-  const reviewsRef = useRef(null)
 
   const ask = (value) => {
-    const text = value.trim()
-    if (!text) return
-    const hit = prompts.find((item) => text.toLowerCase().includes(item.label.toLowerCase().split(' ')[0].toLowerCase()))
-    setSent(hit ? hit.reply : 'Tell us the product, the audience and the deadline. We reply within one business day with next steps and a free estimate.')
+    if (!value.trim()) return
     setDraft('')
     setPrompt(null)
-  }
-
-  const scrollRow = (ref, dir) => {
-    ref.current?.scrollBy({ left: dir * 340, behavior: 'smooth' })
   }
 
   return (
@@ -106,20 +451,22 @@ export default function Home() {
         </div>
         <div className="container hero-center">
           <p className="hero-pill">
-            Design, build and market with <em className="shine">one studio.</em>
+            <i aria-hidden="true" />
+            <span>Design, development and marketing</span>
+            <em className="shine">one studio</em>
           </p>
           <h1>
-            <span>Websites, design & <b>growth</b></span>
-            <span>Full stack studio <i>for</i></span>
-            <span className="grow">Ambitious Brands</span>
+            <span>Websites, products</span>
+            <span>and the work <b>after</b> launch</span>
+            <span className="grow">From one Craftoweb team.</span>
           </h1>
           <p className="hero-lead">
-            Craftoweb does web design, web development, full stack development, graphic design, SEO and digital marketing. One team from the first layout to the campaigns after launch.
+            We design the pages, build the site or product, and set up SEO and marketing once it is live. You approve the design before development, and you receive a written estimate before any work begins.
           </p>
           <div className="hero-dock">
             <aside className="assistant">
-              <p className="kicker">✦ CRAFTOWEB</p>
-              <h2>What can we build for you?</h2>
+              <p className="kicker">Craftoweb</p>
+              <h2>What are you planning?</h2>
               <div className="prompt-list">
                 {prompts.map((item) => (
                   <button
@@ -129,7 +476,6 @@ export default function Home() {
                     onClick={() => {
                       setPrompt(item.label)
                       setDraft(item.label)
-                      setSent(item.reply)
                     }}
                   >
                     <span>{item.label}</span>
@@ -137,9 +483,6 @@ export default function Home() {
                   </button>
                 ))}
               </div>
-              <p className="assistant-note">Design · build · grow</p>
-            </aside>
-            <div className="hero-dock-main">
               <form
                 className="ask"
                 onSubmit={(event) => {
@@ -147,24 +490,39 @@ export default function Home() {
                   ask(draft)
                 }}
               >
-                <span className="ask-bot" aria-hidden="true">✦</span>
                 <input
                   value={draft}
-                  placeholder="Tell us what you want to build..."
+                  placeholder="Describe the website or product..."
                   onChange={(event) => setDraft(event.target.value)}
                   aria-label="Tell us what you want to build"
                 />
                 <button type="submit" aria-label="Send">→</button>
               </form>
-              {sent && <p className="assistant-reply ask-reply">{sent}</p>}
+              <p className="assistant-note">A written estimate before work begins</p>
+            </aside>
+            <div className="hero-dock-main">
               <div className="cta-row hero-cta">
                 <button className="btn-light" type="button" onClick={openCallback}>
-                  Get a free quote <Arrow />
+                  Request an estimate <Arrow />
                 </button>
                 <Link className="btn btn-ghost" to="/our-services">
                   Explore our services <Arrow />
                 </Link>
               </div>
+              <ol className="hero-path">
+                <li>
+                  <strong>01</strong>
+                  <span>A written estimate before any work starts</span>
+                </li>
+                <li>
+                  <strong>02</strong>
+                  <span>You approve the design before we build</span>
+                </li>
+                <li>
+                  <strong>03</strong>
+                  <span>SEO and marketing stay with the same team</span>
+                </li>
+              </ol>
               <div className="hero-stats">
                 {stats.map((stat) => (
                   <article key={stat.label}>
@@ -176,9 +534,7 @@ export default function Home() {
               <div className="pill-row">
                 {[
                   ['#services', 'Services'],
-                  ['#industries', 'Industries'],
-                  ['#technologies', 'Technologies'],
-                  ['#process', 'How we work'],
+                  ['/technologies', 'Technologies'],
                   ['#reviews', 'Reviews'],
                   ['#faq', 'FAQ'],
                 ].map(([href, label]) => (
@@ -190,347 +546,106 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="trust" aria-label="Tools we use">
-        <div className="trust-row">
-          <div className="marquee">
-            <ul>
-              {[...tools, ...tools].map((tool, index) => (
-                <li key={`${tool.name}-${index}`}>
-                  <img src={tool.src} alt="" />
-                  <span>{tool.name}</span>
+      <section className="folio" aria-label="Selected work">
+        <div className="folio-mask">
+          <ul>
+            {[0, 1].map((copy) =>
+              folioShots.map((shot) => (
+                <li key={`${copy}-${shot.slug}`}>
+                  <Link to={`/case-studies/${shot.slug}`}>
+                    <img src={shot.src} alt={shot.title} />
+                  </Link>
                 </li>
-              ))}
-            </ul>
-          </div>
+              )),
+            )}
+          </ul>
         </div>
       </section>
 
-      <section className="section">
+      <AboutScroll />
+
+      <section className="section studio" id="services">
+        <StudioBoard />
+      </section>
+
+      <section className="trust" aria-label="Tools we use">
         <div className="container">
-          <div className="ai-shell">
-            <div className="ai-top">
-              <div>
-                <p className="kicker">What we do</p>
-                <h2>
-                  Design, build and
-                  <br />
-                  <em>grow in one place.</em>
-                </h2>
-              </div>
-              <div>
-                <p>Web design and graphic design set the look. Web development and full stack build it. SEO and digital marketing keep it working after launch.</p>
-                <div className="logo-pills">
-                  {['Web design', 'Full stack', 'SEO', 'Graphics', 'Marketing'].map((name) => (
-                    <span key={name}>{name}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <div className="pillar-grid">
-              {aiPillars.map((item) => (
-                <article key={item.n}>
-                  <span>{item.spark ? '✦' : item.n}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
+          <p className="kicker">Tools we build with</p>
+          <ul>
+            {tools.map((tool) => (
+              <li key={tool.name}>
+                <img src={tool.src} alt="" />
+                <span>{tool.name}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="section" id="services">
+      <section className="section home-work" aria-labelledby="home-work-title">
         <div className="container">
-          <div className="svc-top">
-            <div className="svc-intro">
-              <p className="dash">What we do</p>
-<h2>
-              Six services,
+          <div className="blog-intro">
+            <p className="blog-pill"><span>+</span> Case Studies</p>
+            <h2 id="home-work-title">
+              Selected work.
               <br />
-              one <em>Craftoweb team.</em>
+              <em>The kind we build.</em>
             </h2>
-            <p>Full stack development, web development, web design, graphic design, SEO and digital marketing.</p>
-            </div>
-            {services.slice(0, 2).map((service) => (
-              <ServiceCard key={service.slug} service={service} />
-            ))}
+            <p>
+              A company site and a store, shown as the kind of project the studio takes on. These are examples of the work, not client names.
+            </p>
           </div>
-          <div className="svc-rest">
-            {services.slice(2).map((service) => (
-              <ServiceCard key={service.slug} service={service} />
+          <div className="folio-list">
+            {portfolioPieces.map((piece, index) => (
+              <FolioCase key={piece.slug} piece={piece} flip={index % 2 === 1} />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section product-section">
-        <div className="container product-grid">
-          <div>
-            <p className="kicker">How a project runs</p>
-            <h2>
-              From the first screen <em>to launch.</em>
+      <section className="section home-blog" aria-labelledby="home-blog-title">
+        <div className="container">
+          <div className="blog-intro">
+            <p className="blog-pill"><span>+</span> Our Blog</p>
+            <h2 id="home-blog-title">
+              Notes on design, the build,
+              <br />
+              <em>and what happens after launch.</em>
             </h2>
-            <p className="lead">Design is approved before code. Development follows those screens. SEO and marketing can continue after the site is live.</p>
-            <ul className="check-list">
-              {['Web design on desktop and mobile', 'Full stack when you need a back end', 'Graphic design that matches the site', 'SEO built into the pages', 'Digital marketing after launch', 'One point of contact'].map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <div className="cta-row">
-              <Link className="btn" to="/contact">Start a project</Link>
-              <Link className="btn btn-ghost" to="/our-services">See the services</Link>
-            </div>
+            <p>
+              Short guides on <strong>web design</strong>, <strong>development</strong> and <strong>SEO</strong>, written the way a project actually runs, so you can see what the studio does from the <strong>first screen to launch</strong>.
+            </p>
           </div>
-          <div className="device" id="demo">
-            <div className="device-tabs">
-              {['Design', 'Build', 'SEO', 'Marketing'].map((name) => (
-                <button key={name} type="button" className={screen === name ? 'on' : ''} onClick={() => setScreen(name)}>
-                  {name}
-                </button>
-              ))}
-            </div>
-            <div className="device-screen">
-              <div className="browser-bar">craftoweb.com</div>
-              {screen === 'Design' && (
-                <div className="widgets">
-                  <div><small>Layout</small><strong>Approved</strong></div>
-                  <div><small>Mobile</small><strong>Ready</strong></div>
-                  <div><small>Brand</small><strong>Navy + gold</strong></div>
-                  <div><small>Pages</small><strong>6</strong></div>
+          <div className="blog-grid">
+            {guides.slice(0, 3).map((guide, index) => (
+              <Link key={guide.slug} className="blog-card" to={`/guides/${guide.slug}`}>
+                <div className="blog-shot">
+                  <img src={guide.image} alt="" />
+                  <b>{String(index + 1).padStart(2, '0')}</b>
                 </div>
-              )}
-              {screen === 'Build' && (
-                <div className="sheet">
-                  <p>Full stack</p>
-                  <div><span>Front end</span><b>React</b></div>
-                  <div><span>API</span><b>Node</b></div>
-                  <div><span>CMS</span><b>Included</b></div>
+                <div className="blog-body">
+                  <div className="blog-tags">
+                    {guide.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                  <h3>{guide.title}</h3>
+                  <p className="blog-quote">{guide.quote}</p>
+                  <p>{guide.text}</p>
+                  <span className="blog-read">Read the note</span>
                 </div>
-              )}
-              {screen === 'SEO' && (
-                <div className="sheet">
-                  <p>Search</p>
-                  <div><span>Structure</span><b>Set</b></div>
-                  <div><span>Speed</span><b>Checked</b></div>
-                  <div><span>Metadata</span><b>Written</b></div>
-                </div>
-              )}
-              {screen === 'Marketing' && (
-                <div className="sheet">
-                  <p>Growth</p>
-                  <div><span>Content</span><b>Live</b></div>
-                  <div><span>Ads</span><b>Tracked</b></div>
-                  <div><span>Report</span><b>Monthly</b></div>
-                </div>
-              )}
-            </div>
-            <div className="phone">
-              <small>9:41</small>
-              <strong>Craftoweb</strong>
-              <p>✓ Design approved, build in progress</p>
-            </div>
+              </Link>
+            ))}
           </div>
-        </div>
-        <div className="container more-products">
-          <p>
-            <strong>Need all of it?</strong> Design, development and marketing can sit on one proposal.{' '}
-            <Link to="/contact">Book a Discovery Call →</Link>
+          <p className="blog-foot">
+            <Link className="blog-more" to="/guides">All guides <Arrow /></Link>
           </p>
         </div>
       </section>
 
-      <section className="section" id="technologies">
-        <div className="container">
-          <p className="kicker">Our technology stack</p>
-          <div className="section-head">
-            <h2>
-              Built with the tools
-              <br />
-              that <em>power the modern web.</em>
-            </h2>
-          </div>
-          <div className="tech-groups">
-            {techGroups.map((group) => (
-              <article key={group.id} id={group.id}>
-                <h3>{group.spark ? '✦ ' : ''}{group.title}</h3>
-                <div>
-                  {group.items.map(([name, detail, color]) => (
-                    <div key={name} className="tech-item">
-                      <i style={{ background: color }} />
-                      <div>
-                        <strong>{name}</strong>
-                        <span>{detail}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-          <Link className="text-link" to="/technologies">
-            How we choose the right technology for your project <Arrow />
-          </Link>
-        </div>
-      </section>
-
-      <section className="section" id="industries">
-        <div className="container">
-          <p className="kicker">Industries</p>
-          <div className="section-head">
-            <h2>
-              Industries we <em>serve.</em>
-            </h2>
-            <p>Pick a starting point and see what Craftoweb would usually deliver.</p>
-          </div>
-          <div className="industry-board">
-            <div className="industry-tabs">
-              {industries.map((item) => (
-                <button key={item.id} type="button" className={industry.id === item.id ? 'on' : ''} onClick={() => setIndustry(item)}>
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            <div className="industry-chat">
-              <div className="chat-head">
-                <span>✦</span>
-                <div>
-                  <strong>Craftoweb</strong>
-                  <small>Online</small>
-                </div>
-              </div>
-              <p className="you-line">{industry.prompt}</p>
-              <div className="bot-line">
-                <p>{industry.lead}</p>
-                <ul>
-                  {industry.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-                <Link to="/contact">Book a Discovery Call →</Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div id="process">
-        <Process />
-      </div>
-
-      <section className="section impact">
-        <div className="container">
-          <p className="kicker">Impact</p>
-          <h2>
-            Real results for <em>real businesses.</em>
-          </h2>
-          <div className="impact-grid">
-            <article>
-              <div className="shot shot-store" />
-              <strong>Design</strong>
-              <span>Web design and graphics</span>
-            </article>
-            <article>
-              <div className="shot shot-app" />
-              <strong>Build</strong>
-              <span>Web and full stack</span>
-            </article>
-            <article>
-              <div className="shot shot-people" />
-              <strong>Grow</strong>
-              <span>SEO and marketing</span>
-            </article>
-          </div>
-          <Link className="text-link" to="/about-us">
-            About Craftoweb: how the studio works <Arrow />
-          </Link>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="split-head">
-            <h2>
-              Everything your business needs,
-              <br />
-              built and supported <em>in one place.</em>
-            </h2>
-            <div className="arrow-btns">
-              <button type="button" aria-label="Previous" onClick={() => scrollRow(needsRef, -1)}>←</button>
-              <button type="button" aria-label="Next" onClick={() => scrollRow(needsRef, 1)}>→</button>
-            </div>
-          </div>
-          <div className="h-scroll" ref={needsRef}>
-            {needs.map((card) => (
-              <article key={card.title}>
-                <h3>{card.title}</h3>
-                {card.chat ? (
-                  <div className="mini-chat">
-                    <p>Hi! How can I help you today?</p>
-                    <p className="me">I need a quote for a new website.</p>
-                    <p>Sure. Share a short brief and we will reply with a timeline.</p>
-                  </div>
-                ) : (
-                  <div className="chips">
-                    {card.chips.map((chip) => (
-                      <em key={chip}>{chip}</em>
-                    ))}
-                  </div>
-                )}
-                <Link to={card.href}>{card.link} →</Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="reviews">
-        <div className="container">
-          <p className="kicker">Customer voices</p>
-          <div className="split-head">
-            <h2>
-              Work that covers <em>design, build and growth.</em>
-            </h2>
-            <div className="arrow-btns">
-              <button type="button" aria-label="Previous reviews" onClick={() => scrollRow(reviewsRef, -1)}>←</button>
-              <button type="button" aria-label="Next reviews" onClick={() => scrollRow(reviewsRef, 1)}>→</button>
-            </div>
-          </div>
-          <p className="google-line">Web design, development, graphics, SEO and marketing, handled together.</p>
-          <div className="h-scroll reviews" ref={reviewsRef}>
-            {reviews.map((review) => (
-              <article key={review.name}>
-                <p className="stars">★★★★★ <span>Google</span></p>
-                <blockquote>{review.quote}</blockquote>
-                <footer>
-                  <i>{review.initials}</i>
-                  <div>
-                    <strong>{review.name}</strong>
-                    <span>{review.role}</span>
-                  </div>
-                  <em>{review.kind}</em>
-                </footer>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section partners">
-        <div className="container">
-          <p className="kicker">Partners & listings</p>
-          <h2>
-            Partners and listings on the platforms <em>your business runs on.</em>
-          </h2>
-          <div className="partner-row">
-            {partners.map((name) => (
-              <span key={name}>{name}</span>
-            ))}
-          </div>
-        </div>
-      </section>
+      <QuoteBoard />
 
       <FaqList />
-      <CtaBand />
     </>
   )
 }

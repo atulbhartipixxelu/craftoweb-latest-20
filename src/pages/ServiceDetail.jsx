@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
-import { services, servicePath } from '../data'
-import { CtaBand, PageHero, Process, useTitle } from '../components/Shared'
+import { services } from '../data'
+import { PageHero, Process, ServiceCard, useTitle } from '../components/Shared'
 import NotFound from './NotFound'
 
 export default function ServiceDetail() {
@@ -14,7 +14,7 @@ export default function ServiceDetail() {
   return (
     <>
       <PageHero kicker={service.code} title={service.title} text={service.blurb}>
-        <p className="timeline">Typical timeline: {service.timeline}</p>
+        <p>Typical timeline: {service.timeline}</p>
         <Link className="btn" to="/contact">Get a free quote</Link>
       </PageHero>
       <section className="section">
@@ -42,17 +42,13 @@ export default function ServiceDetail() {
       <section className="section">
         <div className="container">
           <h2>Related services</h2>
-          <div className="three">
+          <div className="blog-grid">
             {others.map((item) => (
-              <Link key={item.slug} className="plain-card" to={servicePath(item)}>
-                <h3>{item.title}</h3>
-                <p>{item.blurb}</p>
-              </Link>
+              <ServiceCard key={item.slug} service={item} />
             ))}
           </div>
         </div>
       </section>
-      <CtaBand />
     </>
   )
 }

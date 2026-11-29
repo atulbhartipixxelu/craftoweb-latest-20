@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { projects } from '../data'
-import { CtaBand, PageHero, useTitle } from '../components/Shared'
+import { PageHero, WorkCard, workShots, useTitle } from '../components/Shared'
 import NotFound from './NotFound'
 
 export default function ProjectDetail() {
@@ -17,9 +17,8 @@ export default function ProjectDetail() {
       </PageHero>
       <section className="section">
         <div className="container two">
-          <div className={`case-visual hue-${project.slug.length % 6}`}>
-            <strong>{project.title}</strong>
-            <span>{project.type}</span>
+          <div className="blog-shot case-shot">
+            <img src={workShots[project.type] || '/studio/web-design.jpg?v=2'} alt="" />
           </div>
           <div>
             <h2>The brief</h2>
@@ -39,18 +38,13 @@ export default function ProjectDetail() {
       <section className="section">
         <div className="container">
           <h2>More work</h2>
-          <div className="three">
+          <div className="blog-grid">
             {more.map((item) => (
-              <Link key={item.slug} className="plain-card" to={`/case-studies/${item.slug}`}>
-                <span>{item.type}</span>
-                <h3>{item.title}</h3>
-                <p>{item.summary}</p>
-              </Link>
+              <WorkCard key={item.slug} project={item} />
             ))}
           </div>
         </div>
       </section>
-      <CtaBand />
     </>
   )
 }

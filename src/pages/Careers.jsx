@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { jobs } from '../data'
-import { CtaBand, PageHero, useTitle } from '../components/Shared'
+import { PageHero, useTitle } from '../components/Shared'
 
 export default function Careers() {
   useTitle('Careers')
@@ -25,7 +25,6 @@ export default function Careers() {
           ))}
         </div>
       </section>
-      <CtaBand />
     </>
   )
 }
