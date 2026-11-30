@@ -1,8 +1,9 @@
 import { Link, Navigate } from 'react-router-dom'
-import { services } from '../data'
 import { PageHero, ServiceCard, useTitle } from '../components/Shared'
+import { useSiteContent } from '../content'
 
 export default function AiSolutions() {
+  const { services } = useSiteContent()
   useTitle('Craftoweb services')
   return (
     <>

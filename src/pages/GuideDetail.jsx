@@ -1,10 +1,11 @@
 import { Link, useParams } from 'react-router-dom'
-import { guides } from '../data'
 import { useTitle } from '../components/Shared'
+import { useSiteContent } from '../content'
 import NotFound from './NotFound'
 
 export default function GuideDetail() {
   const { slug } = useParams()
+  const { guides } = useSiteContent()
   const guide = guides.find((item) => item.slug === slug)
   useTitle(guide ? guide.title : 'Guide')
   if (!guide) return <NotFound />
@@ -24,6 +25,11 @@ export default function GuideDetail() {
             <h1>{guide.title}</h1>
             <p className="blog-quote">{guide.quote}</p>
             <p>{guide.text}</p>
+            {guide.points?.length > 0 && (
+              <ul className="check-list">
+                {guide.points.map((point) => <li key={point}>{point}</li>)}
+              </ul>
+            )}
             <p>
               If you want this applied to your own project, send a note. We will tell you whether it is web design, web development, full stack, SEO or marketing, and what the first step looks like.
             </p>

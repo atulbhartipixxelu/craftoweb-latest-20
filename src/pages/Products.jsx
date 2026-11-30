@@ -1,7 +1,8 @@
-import { services } from '../data'
 import { PageHero, ServiceCard, useTitle } from '../components/Shared'
+import { useSiteContent } from '../content'
 
 export default function Products() {
+  const { services } = useSiteContent()
   useTitle('What Craftoweb delivers')
   return (
     <>

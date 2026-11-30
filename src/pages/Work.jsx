@@ -1,15 +1,16 @@
 import { useMemo, useState } from 'react'
-import { projects } from '../data'
+import { useSiteContent } from '../content'
 import { PageHero, WorkCard, useTitle } from '../components/Shared'
 
 const filters = ['All', 'Web Development', 'Full Stack', 'Web Design', 'Graphic Design', 'SEO', 'Digital Marketing']
 
 export default function Work() {
   useTitle('Our Work | Websites, Design & Growth')
+  const { projects } = useSiteContent()
   const [filter, setFilter] = useState('All')
   const work = useMemo(
     () => projects.filter((item) => item.group === 'work' && (filter === 'All' || item.type === filter)),
-    [filter],
+    [filter, projects],
   )
   const concepts = projects.filter((item) => item.group === 'concept')
 

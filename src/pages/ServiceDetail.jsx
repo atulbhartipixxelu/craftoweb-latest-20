@@ -1,10 +1,11 @@
 import { Link, useParams } from 'react-router-dom'
-import { services } from '../data'
 import { PageHero, Process, ServiceCard, useTitle } from '../components/Shared'
+import { useSiteContent } from '../content'
 import NotFound from './NotFound'
 
 export default function ServiceDetail() {
   const { slug } = useParams()
+  const { services } = useSiteContent()
   const service = services.find((item) => item.slug === slug)
   useTitle(service ? service.title : 'Service')
   if (!service) return <NotFound />

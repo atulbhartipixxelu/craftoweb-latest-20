@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
-import { guides } from '../data'
 import { useTitle } from '../components/Shared'
+import { useSiteContent } from '../content'
 
 export default function Guides() {
+  const { guides } = useSiteContent()
   useTitle('Blog')
   return (
     <section className="section home-blog" aria-labelledby="blog-title">

@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { budgets, services } from '../data'
+import { budgets } from '../data'
 import { useTitle } from '../components/Shared'
-
-const serviceOptions = services.map((service) => service.title)
+import { useSiteContent } from '../content'
 
 const facts = [
   {
@@ -45,6 +44,8 @@ function Arrow() {
 }
 
 export default function Contact() {
+  const { services } = useSiteContent()
+  const serviceOptions = services.map((service) => service.title)
   useTitle('Contact Craftoweb')
   const [params] = useSearchParams()
   const career = params.get('topic') === 'career'

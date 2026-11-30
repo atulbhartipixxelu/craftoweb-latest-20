@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { services, servicePath } from '../data'
+import { servicePath } from '../data'
+import { useSiteContent } from '../content'
 import { openCallback } from './Logo'
 
 const studioLinks = [
@@ -34,6 +35,7 @@ const socials = [
 ]
 
 export default function Footer() {
+  const { services } = useSiteContent()
   const [cookies, setCookies] = useState(() => {
     try {
       return !localStorage.getItem('dz-cookies')

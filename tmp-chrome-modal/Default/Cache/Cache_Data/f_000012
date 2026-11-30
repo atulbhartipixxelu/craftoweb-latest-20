@@ -1,0 +1,682 @@
+export const stats = [
+	{
+		value: "Design",
+		label: "Web & graphic design"
+	},
+	{
+		value: "Build",
+		label: "Full stack & websites"
+	},
+	{
+		value: "Grow",
+		label: "SEO & marketing"
+	}
+];
+export const clients = [
+	"Web Design",
+	"Full Stack",
+	"Web Development",
+	"SEO",
+	"Digital Marketing",
+	"Graphic Design",
+	"Brand Identity",
+	"UI Design",
+	"Landing Pages",
+	"Online Stores"
+];
+export const aiPillars = [
+	{
+		n: "01",
+		title: "Web Design",
+		text: "Page layouts, UI and responsive screens that look sharp and are easy to use."
+	},
+	{
+		n: "02",
+		title: "Full Stack Development",
+		text: "Front end, back end and database, built as one product your team can run."
+	},
+	{
+		n: "03",
+		title: "SEO",
+		text: "Structure, speed and content so search can find the pages that bring enquiries."
+	},
+	{
+		n: "04",
+		title: "Graphic Design",
+		text: "Logos, social creatives and brand assets that match the website.",
+		spark: true
+	}
+];
+export const services = [
+	{
+		slug: "fullstack-development",
+		code: "STACK",
+		title: "Full Stack Development",
+		hot: true,
+		blurb: "Front end, back end and database in one build: dashboards, portals and custom web apps.",
+		points: [
+			"React and Next.js interfaces",
+			"Node.js or Laravel APIs",
+			"Databases, auth and admin tools"
+		],
+		timeline: "Scoped after a discovery call, often 4–8 weeks"
+	},
+	{
+		slug: "web-development",
+		code: "WEB",
+		title: "Web Development",
+		blurb: "Fast, reliable websites and web apps, built to load quickly and stay easy to update.",
+		points: [
+			"Marketing sites and web applications",
+			"CMS so your team can edit content",
+			"Forms, speed and mobile layouts"
+		],
+		timeline: "2–4 weeks for a standard business website"
+	},
+	{
+		slug: "web-design",
+		code: "UI",
+		title: "Web Design",
+		blurb: "Clear page design, from the first wireframe to a polished interface ready to build.",
+		points: [
+			"Wireframes you can approve",
+			"Desktop and mobile layouts",
+			"Design files handed to development"
+		],
+		timeline: "Set in the proposal before development starts"
+	},
+	{
+		slug: "graphic-design",
+		code: "BRAND",
+		title: "Graphic Design",
+		blurb: "Logos, social posts, banners and brand graphics that match your website.",
+		points: [
+			"Logo and colour system",
+			"Social and ad creatives",
+			"Decks, banners and print-ready files"
+		],
+		timeline: "Depends on how many pieces you need"
+	},
+	{
+		slug: "seo",
+		code: "SEO",
+		title: "SEO",
+		blurb: "Technical SEO, page structure and content so the right people can find you on search.",
+		points: [
+			"Site structure and metadata",
+			"Speed and mobile checks",
+			"Page plans aimed at real searches"
+		],
+		timeline: "An ongoing monthly engagement"
+	},
+	{
+		slug: "digital-marketing",
+		code: "GROWTH",
+		title: "Digital Marketing",
+		blurb: "Campaigns, content and ads with tracking, so you can see what brings enquiries.",
+		points: [
+			"Search and social campaigns",
+			"Content that matches the site",
+			"Plain-language monthly reports"
+		],
+		timeline: "An ongoing monthly engagement"
+	}
+];
+export const serviceFit = [
+	[
+		"A company website with a custom look",
+		"Web design + web development",
+		"2–4 weeks for a standard site",
+		"Page list and content, before design"
+	],
+	[
+		"A product with logins, dashboards or an admin",
+		"Full stack development",
+		"4–8 weeks or more",
+		"A discovery call, then a written scope"
+	],
+	[
+		"A logo, social posts or campaign visuals",
+		"Graphic design",
+		"Set from the number of pieces",
+		"Your current brand, if you have one"
+	],
+	[
+		"More visits from Google",
+		"SEO",
+		"Monthly",
+		"A review of the current site"
+	],
+	[
+		"Ads, content and a steady flow of enquiries",
+		"Digital marketing",
+		"Monthly",
+		"Where your audience already spends time"
+	]
+];
+export const techGroups = [
+	{
+		id: "frontend",
+		title: "Design & frontend",
+		spark: true,
+		items: [
+			[
+				"Figma",
+				"Interface design",
+				"#F5B942",
+				"/brand/figma.svg"
+			],
+			[
+				"React",
+				"UI library",
+				"#0B1F3A",
+				"/brand/react.svg"
+			],
+			[
+				"Next.js",
+				"React framework",
+				"#0B1F3A",
+				"/brand/nextjs.svg"
+			],
+			[
+				"TypeScript",
+				"Typed JS",
+				"#3178C6",
+				"/brand/typescript.svg"
+			],
+			[
+				"CSS",
+				"Layout & motion",
+				"#1572B6",
+				"/brand/css.svg"
+			]
+		]
+	},
+	{
+		id: "backend",
+		title: "Full stack & data",
+		items: [
+			[
+				"Node.js",
+				"APIs & servers",
+				"#6cc24a",
+				"/brand/nodejs.svg"
+			],
+			[
+				"Laravel",
+				"PHP framework",
+				"#FF2D20",
+				"/brand/laravel.svg"
+			],
+			[
+				"MySQL",
+				"Database",
+				"#4479A1",
+				"/brand/mysql.svg"
+			],
+			[
+				"PostgreSQL",
+				"Database",
+				"#4169E1",
+				"/brand/postgresql.svg"
+			],
+			[
+				"MongoDB",
+				"NoSQL database",
+				"#47A248",
+				"/brand/mongodb.svg"
+			]
+		]
+	},
+	{
+		id: "platforms",
+		title: "Websites & stores",
+		items: [
+			[
+				"WordPress",
+				"Websites & CMS",
+				"#21759B",
+				"/brand/wordpress.svg"
+			],
+			[
+				"Shopify",
+				"Online stores",
+				"#95BF47",
+				"/brand/shopify.svg"
+			],
+			[
+				"Webflow",
+				"Marketing sites",
+				"#4353FF",
+				"/brand/webflow.svg"
+			]
+		]
+	},
+	{
+		id: "growth",
+		title: "SEO & marketing",
+		items: [
+			[
+				"SEO",
+				"Search visibility",
+				"#4285F4",
+				"/brand/google.svg"
+			],
+			[
+				"Google Ads",
+				"Paid search",
+				"#4285F4",
+				"/brand/googleads.svg"
+			],
+			[
+				"Analytics",
+				"Traffic & goals",
+				"#E37400",
+				"/brand/analytics.svg"
+			],
+			[
+				"Meta",
+				"Social ads",
+				"#0668E1",
+				"/brand/meta.svg"
+			]
+		]
+	}
+];
+export const industries = [
+	{
+		id: "business",
+		label: "Growing businesses",
+		prompt: "We need a website that brings enquiries. What would you build?",
+		lead: "A site people understand in a few seconds. We would typically deliver:",
+		points: [
+			"Web design and a fast build",
+			"Clear service pages and a contact form",
+			"Basic SEO so the pages can be found"
+		]
+	},
+	{
+		id: "store",
+		label: "Online stores",
+		prompt: "We sell online. What can you build?",
+		lead: "A store that is easy to browse and easy for your team to run:",
+		points: [
+			"Store design and development",
+			"Product pages that explain the offer",
+			"Tracking so you see what sells"
+		]
+	},
+	{
+		id: "startup",
+		label: "Startups",
+		prompt: "We are launching. What should we start with?",
+		lead: "A focused first version, not a pile of features:",
+		points: [
+			"A landing site or a small web app",
+			"Brand graphics for the launch",
+			"SEO and marketing once the offer is clear"
+		]
+	},
+	{
+		id: "brand",
+		label: "Rebrands",
+		prompt: "Our brand looks dated. Where do you start?",
+		lead: "Look and website together, so they match:",
+		points: [
+			"Graphic design and a simple brand system",
+			"Web design based on that system",
+			"A rebuild of the key pages"
+		]
+	}
+];
+export const steps = [
+	{
+		n: "01",
+		title: "Discover",
+		text: "We learn the offer, the audience and what a good result looks like.",
+		tags: [
+			"Call",
+			"Scope",
+			"Estimate"
+		]
+	},
+	{
+		n: "02",
+		title: "Design",
+		text: "Web design and graphics you can see before development starts.",
+		tags: [
+			"Wireframes",
+			"UI",
+			"Brand"
+		]
+	},
+	{
+		n: "03",
+		title: "Build",
+		text: "Web development or full stack, depending on what the product needs.",
+		tags: [
+			"Web",
+			"Full stack",
+			"CMS"
+		]
+	},
+	{
+		n: "04",
+		title: "Optimise",
+		text: "SEO, speed and the tracking you need before launch.",
+		tags: [
+			"SEO",
+			"Speed",
+			"Analytics"
+		]
+	},
+	{
+		n: "05",
+		title: "Grow",
+		text: "Digital marketing and updates after the site is live.",
+		tags: [
+			"Content",
+			"Ads",
+			"Support"
+		]
+	}
+];
+export const needs = [
+	{
+		title: "Launch a website that sells",
+		href: "/services/web-development",
+		link: "Web development",
+		chips: [
+			"Web design",
+			"CMS",
+			"Forms",
+			"Mobile",
+			"Speed"
+		]
+	},
+	{
+		title: "A product with a real back end",
+		href: "/services/fullstack-development",
+		link: "Full stack development",
+		chips: [
+			"React",
+			"API",
+			"Database",
+			"Admin",
+			"Auth"
+		]
+	},
+	{
+		title: "Get found on search",
+		href: "/services/seo",
+		link: "SEO",
+		chips: [
+			"Structure",
+			"Content",
+			"Speed",
+			"Metadata"
+		]
+	},
+	{
+		title: "Get found and grow every month",
+		href: "/services/digital-marketing",
+		link: "Digital marketing",
+		chips: [
+			"SEO",
+			"Ads",
+			"Social",
+			"Reports"
+		]
+	},
+	{
+		title: "A brand people remember",
+		href: "/services/graphic-design",
+		link: "Graphic design",
+		chips: [
+			"Logo",
+			"Colours",
+			"Social",
+			"Templates"
+		]
+	}
+];
+export const reviews = [
+	{
+		initials: "WD",
+		name: "Web design",
+		role: "Look and layout",
+		kind: "Service",
+		quote: "Pages are designed before they are built, so you approve the look on desktop and mobile first."
+	},
+	{
+		initials: "FS",
+		name: "Full stack",
+		role: "Product builds",
+		kind: "Service",
+		quote: "When a brochure site is not enough, we build the interface, the API and the admin in one team."
+	},
+	{
+		initials: "SE",
+		name: "SEO",
+		role: "Search",
+		kind: "Service",
+		quote: "We treat search as part of the build: structure, speed and pages written for the queries you want."
+	},
+	{
+		initials: "DM",
+		name: "Marketing",
+		role: "After launch",
+		kind: "Service",
+		quote: "Design, site and campaigns stay together, so ads and posts match the website people land on."
+	},
+	{
+		initials: "GD",
+		name: "Graphic design",
+		role: "Brand assets",
+		kind: "Service",
+		quote: "Logo, social creatives and web design share one colour system, so the brand does not split across vendors."
+	}
+];
+export const faqs = [
+	{
+		q: "What does Craftoweb do?",
+		a: "Craftoweb is a design and development studio. We do web design, web development, full stack development, graphic design, SEO and digital marketing. One team can take a project from the first layout to launch and the marketing after it."
+	},
+	{
+		q: "Do you only build websites?",
+		a: "Websites are the centre of the work. Around them we design the brand graphics, build custom web apps when you need a back end, and run SEO and digital marketing so the site keeps bringing people in."
+	},
+	{
+		q: "What is included in full stack development?",
+		a: "A full stack build covers the screens people use, the server and API behind them, and the database. Typical pieces are logins, dashboards, forms that save data, and an admin your team can use."
+	},
+	{
+		q: "Can you redesign a site we already have?",
+		a: "Yes. We can redesign the interface, rebuild the pages, and keep the content that already works. SEO is part of that move so important URLs are not dropped on the floor."
+	},
+	{
+		q: "How does SEO fit with a new website?",
+		a: "The build includes clean structure, fast pages and room for the content you want to rank. Ongoing SEO is a separate monthly engagement if you want search work after launch."
+	},
+	{
+		q: "How do we start?",
+		a: "Tell us what you need on the contact page, or book a call. We reply with a scope, a timeline and a price. Design is shown before development starts."
+	}
+];
+export const contactFaqs = [
+	{
+		q: "What services do you offer?",
+		a: "Full stack development, web development, web design, graphic design, SEO and digital marketing."
+	},
+	{
+		q: "How long does a website take?",
+		a: "A standard business website is often 2–4 weeks after the content and design are agreed. A full stack product takes longer and is timed in the proposal."
+	},
+	{
+		q: "Can one team do design and development?",
+		a: "Yes. Web design, graphic design and development sit together, so the site is built from the layouts we already agreed."
+	},
+	{
+		q: "Do you offer marketing after launch?",
+		a: "Yes. SEO and digital marketing can continue as a monthly service once the site is live."
+	},
+	{
+		q: "Will the site work on phones?",
+		a: "Yes. Every website and web design we ship is laid out for desktop and mobile."
+	}
+];
+export const serviceFaqs = faqs;
+export const projects = [
+	{
+		slug: "company-website",
+		title: "Company website",
+		type: "Web Development",
+		summary: "A multi-page business site with service pages, a contact path and a CMS.",
+		group: "work"
+	},
+	{
+		slug: "product-dashboard",
+		title: "Product dashboard",
+		type: "Full Stack",
+		summary: "A signed-in web app with an API, roles and an admin the team uses daily.",
+		group: "work"
+	},
+	{
+		slug: "brand-refresh",
+		title: "Brand refresh",
+		type: "Graphic Design",
+		summary: "A logo, colour system and social templates, then a website designed to match.",
+		group: "work"
+	},
+	{
+		slug: "search-launch",
+		title: "Search-ready launch",
+		type: "SEO",
+		summary: "Page structure, metadata and content outlines prepared before the site goes live.",
+		group: "work"
+	},
+	{
+		slug: "campaign-site",
+		title: "Campaign site",
+		type: "Digital Marketing",
+		summary: "A landing page plus the ads and tracking around a single offer.",
+		group: "work"
+	},
+	{
+		slug: "storefront",
+		title: "Online storefront",
+		type: "Web Design",
+		summary: "A store layout focused on product photos, trust and a short path to checkout.",
+		group: "concept"
+	}
+];
+export const aiServices = [];
+export const courses = [{
+	title: "Web design basics",
+	text: "Layout, type and colour for people who need to brief or review website design.",
+	length: "Workshop"
+}, {
+	title: "SEO for site owners",
+	text: "How pages, speed and content affect search, without the jargon.",
+	length: "Workshop"
+}];
+export const jobs = [
+	{
+		title: "Full stack developer",
+		place: "Remote · Project based",
+		text: "React or Next.js on the front, Node or Laravel on the back. You ship with designers and write things clients can maintain."
+	},
+	{
+		title: "Web designer",
+		place: "Remote · Project based",
+		text: "Web design from wireframe to final UI, in the same navy and gold clarity we expect on the live site."
+	},
+	{
+		title: "SEO & marketing executive",
+		place: "Remote · Project based",
+		text: "Search, content and simple reporting for the sites the studio builds."
+	}
+];
+export const guides = [
+	{
+		slug: "website-or-web-app",
+		title: "Website or full stack app?",
+		text: "A website explains and captures enquiries. A full stack build is for logins, dashboards and data your team edits every day.",
+		image: "/studio/web-development.jpg?v=2",
+		quote: "Build only what the business actually needs to run.",
+		tags: ["Development", "Full stack"]
+	},
+	{
+		slug: "design-before-code",
+		title: "Why design comes before code",
+		text: "Web design and graphic design are approved first. Development then follows those screens, so the build does not invent the brand.",
+		image: "/studio/web-design.jpg?v=2",
+		quote: "Approve the screens before a line of code is written.",
+		tags: ["Web design"]
+	},
+	{
+		slug: "seo-at-launch",
+		title: "SEO on the day you launch",
+		text: "Titles, structure, speed and internal links are cheaper to set during the build than to repair later.",
+		image: "/studio/seo.jpg?v=2",
+		quote: "Search should read the page you already designed.",
+		tags: ["SEO"]
+	},
+	{
+		slug: "one-team",
+		title: "Design, build and marketing in one place",
+		text: "The people who design the pages can also build them and run the campaigns, so the message stays the same.",
+		image: "/studio/marketing.jpg?v=2",
+		quote: "One team keeps the message the same after launch.",
+		tags: ["Marketing"]
+	}
+];
+export const offices = [{
+	flag: "",
+	region: "Studio",
+	lines: ["Craftoweb · design, development and marketing"],
+	hours: "We reply within one business day",
+	phone: "info@craftoweb.com",
+	tel: "",
+	map: "",
+	mapLabel: "Email the studio"
+}];
+export const budgets = [
+	"Under $2K",
+	"$2K – $5K",
+	"$5K – $10K",
+	"$10K – $20K",
+	"$20K+",
+	"Not sure yet"
+];
+export const partners = [
+	{
+		name: "Web Design",
+		src: "/brand/figma.svg"
+	},
+	{
+		name: "Web Development",
+		src: "/brand/wordpress.svg"
+	},
+	{
+		name: "Full Stack",
+		src: "/brand/nodejs.svg"
+	},
+	{
+		name: "Graphic Design",
+		src: "/brand/dribbble.svg"
+	},
+	{
+		name: "SEO",
+		src: "/brand/google.svg"
+	},
+	{
+		name: "Digital Marketing",
+		src: "/brand/meta.svg"
+	}
+];
+export function servicePath(service) {
+	return service.path || `/services/${service.slug}`;
+}
+
+//# sourceMappingURL=data:application/json;base64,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a0I7QUFDdEQ7QUFFQSxPQUFPLFNBQVMsWUFBWSxTQUFTO0NBQ25DLE9BQU8sUUFBUSxRQUFRLGFBQWEsUUFBUTtBQUM5QyIsIm5hbWVzIjpbXSwic291cmNlcyI6WyJkYXRhLmpzIl0sInZlcnNpb24iOjMsInNvdXJjZXNDb250ZW50IjpbImV4cG9ydCBjb25zdCBzdGF0cyA9IFtcclxuICB7IHZhbHVlOiAnRGVzaWduJywgbGFiZWw6ICdXZWIgJiBncmFwaGljIGRlc2lnbicgfSxcclxuICB7IHZhbHVlOiAnQnVpbGQnLCBsYWJlbDogJ0Z1bGwgc3RhY2sgJiB3ZWJzaXRlcycgfSxcclxuICB7IHZhbHVlOiAnR3JvdycsIGxhYmVsOiAnU0VPICYgbWFya2V0aW5nJyB9LFxyXG5dXHJcblxyXG5leHBvcnQgY29uc3QgY2xpZW50cyA9IFtcclxuICAnV2ViIERlc2lnbicsXHJcbiAgJ0Z1bGwgU3RhY2snLFxyXG4gICdXZWIgRGV2ZWxvcG1lbnQnLFxyXG4gICdTRU8nLFxyXG4gICdEaWdpdGFsIE1hcmtldGluZycsXHJcbiAgJ0dyYXBoaWMgRGVzaWduJyxcclxuICAnQnJhbmQgSWRlbnRpdHknLFxyXG4gICdVSSBEZXNpZ24nLFxyXG4gICdMYW5kaW5nIFBhZ2VzJyxcclxuICAnT25saW5lIFN0b3JlcycsXHJcbl1cclxuXHJcbmV4cG9ydCBjb25zdCBhaVBpbGxhcnMgPSBbXHJcbiAgeyBuOiAnMDEnLCB0aXRsZTogJ1dlYiBEZXNpZ24nLCB0ZXh0OiAnUGFnZSBsYXlvdXRzLCBVSSBhbmQgcmVzcG9uc2l2ZSBzY3JlZW5zIHRoYXQgbG9vayBzaGFycCBhbmQgYXJlIGVhc3kgdG8gdXNlLicgfSxcclxuICB7IG46ICcwMicsIHRpdGxlOiAnRnVsbCBTdGFjayBEZXZlbG9wbWVudCcsIHRleHQ6ICdGcm9udCBlbmQsIGJhY2sgZW5kIGFuZCBkYXRhYmFzZSwgYnVpbHQgYXMgb25lIHByb2R1Y3QgeW91ciB0ZWFtIGNhbiBydW4uJyB9LFxyXG4gIHsgbjogJzAzJywgdGl0bGU6ICdTRU8nLCB0ZXh0OiAnU3RydWN0dXJlLCBzcGVlZCBhbmQgY29udGVudCBzbyBzZWFyY2ggY2FuIGZpbmQgdGhlIHBhZ2VzIHRoYXQgYnJpbmcgZW5xdWlyaWVzLicgfSxcclxuICB7IG46ICcwNCcsIHRpdGxlOiAnR3JhcGhpYyBEZXNpZ24nLCB0ZXh0OiAnTG9nb3MsIHNvY2lhbCBjcmVhdGl2ZXMgYW5kIGJyYW5kIGFzc2V0cyB0aGF0IG1hdGNoIHRoZSB3ZWJzaXRlLicsIHNwYXJrOiB0cnVlIH0sXHJcbl1cclxuXHJcbmV4cG9ydCBjb25zdCBzZXJ2aWNlcyA9IFtcclxuICB7XHJcbiAgICBzbHVnOiAnZnVsbHN0YWNrLWRldmVsb3BtZW50JyxcclxuICAgIGNvZGU6ICdTVEFDSycsXHJcbiAgICB0aXRsZTogJ0Z1bGwgU3RhY2sgRGV2ZWxvcG1lbnQnLFxyXG4gICAgaG90OiB0cnVlLFxyXG4gICAgYmx1cmI6ICdGcm9udCBlbmQsIGJhY2sgZW5kIGFuZCBkYXRhYmFzZSBpbiBvbmUgYnVpbGQ6IGRhc2hib2FyZHMsIHBvcnRhbHMgYW5kIGN1c3RvbSB3ZWIgYXBwcy4nLFxyXG4gICAgcG9pbnRzOiBbJ1JlYWN0IGFuZCBOZXh0LmpzIGludGVyZmFjZXMnLCAnTm9kZS5qcyBvciBMYXJhdmVsIEFQSXMnLCAnRGF0YWJhc2VzLCBhdXRoIGFuZCBhZG1pbiB0b29scyddLFxyXG4gICAgdGltZWxpbmU6ICdTY29wZWQgYWZ0ZXIgYSBkaXNjb3ZlcnkgY2FsbCwgb2Z0ZW4gNOKAkzggd2Vla3MnLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgc2x1ZzogJ3dlYi1kZXZlbG9wbWVudCcsXHJcbiAgICBjb2RlOiAnV0VCJyxcclxuICAgIHRpdGxlOiAnV2ViIERldmVsb3BtZW50JyxcclxuICAgIGJsdXJiOiAnRmFzdCwgcmVsaWFibGUgd2Vic2l0ZXMgYW5kIHdlYiBhcHBzLCBidWlsdCB0byBsb2FkIHF1aWNrbHkgYW5kIHN0YXkgZWFzeSB0byB1cGRhdGUuJyxcclxuICAgIHBvaW50czogWydNYXJrZXRpbmcgc2l0ZXMgYW5kIHdlYiBhcHBsaWNhdGlvbnMnLCAnQ01TIHNvIHlvdXIgdGVhbSBjYW4gZWRpdCBjb250ZW50JywgJ0Zvcm1zLCBzcGVlZCBhbmQgbW9iaWxlIGxheW91dHMnXSxcclxuICAgIHRpbWVsaW5lOiAnMuKAkzQgd2Vla3MgZm9yIGEgc3RhbmRhcmQgYnVzaW5lc3Mgd2Vic2l0ZScsXHJcbiAgfSxcclxuICB7XHJcbiAgICBzbHVnOiAnd2ViLWRlc2lnbicsXHJcbiAgICBjb2RlOiAnVUknLFxyXG4gICAgdGl0bGU6ICdXZWIgRGVzaWduJyxcclxuICAgIGJsdXJiOiAnQ2xlYXIgcGFnZSBkZXNpZ24sIGZyb20gdGhlIGZpcnN0IHdpcmVmcmFtZSB0byBhIHBvbGlzaGVkIGludGVyZmFjZSByZWFkeSB0byBidWlsZC4nLFxyXG4gICAgcG9pbnRzOiBbJ1dpcmVmcmFtZXMgeW91IGNhbiBhcHByb3ZlJywgJ0Rlc2t0b3AgYW5kIG1vYmlsZSBsYXlvdXRzJywgJ0Rlc2lnbiBmaWxlcyBoYW5kZWQgdG8gZGV2ZWxvcG1lbnQnXSxcclxuICAgIHRpbWVsaW5lOiAnU2V0IGluIHRoZSBwcm9wb3NhbCBiZWZvcmUgZGV2ZWxvcG1lbnQgc3RhcnRzJyxcclxuICB9LFxyXG4gIHtcclxuICAgIHNsdWc6ICdncmFwaGljLWRlc2lnbicsXHJcbiAgICBjb2RlOiAnQlJBTkQnLFxyXG4gICAgdGl0bGU6ICdHcmFwaGljIERlc2lnbicsXHJcbiAgICBibHVyYjogJ0xvZ29zLCBzb2NpYWwgcG9zdHMsIGJhbm5lcnMgYW5kIGJyYW5kIGdyYXBoaWNzIHRoYXQgbWF0Y2ggeW91ciB3ZWJzaXRlLicsXHJcbiAgICBwb2ludHM6IFsnTG9nbyBhbmQgY29sb3VyIHN5c3RlbScsICdTb2NpYWwgYW5kIGFkIGNyZWF0aXZlcycsICdEZWNrcywgYmFubmVycyBhbmQgcHJpbnQtcmVhZHkgZmlsZXMnXSxcclxuICAgIHRpbWVsaW5lOiAnRGVwZW5kcyBvbiBob3cgbWFueSBwaWVjZXMgeW91IG5lZWQnLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgc2x1ZzogJ3NlbycsXHJcbiAgICBjb2RlOiAnU0VPJyxcclxuICAgIHRpdGxlOiAnU0VPJyxcclxuICAgIGJsdXJiOiAnVGVjaG5pY2FsIFNFTywgcGFnZSBzdHJ1Y3R1cmUgYW5kIGNvbnRlbnQgc28gdGhlIHJpZ2h0IHBlb3BsZSBjYW4gZmluZCB5b3Ugb24gc2VhcmNoLicsXHJcbiAgICBwb2ludHM6IFsnU2l0ZSBzdHJ1Y3R1cmUgYW5kIG1ldGFkYXRhJywgJ1NwZWVkIGFuZCBtb2JpbGUgY2hlY2tzJywgJ1BhZ2UgcGxhbnMgYWltZWQgYXQgcmVhbCBzZWFyY2hlcyddLFxyXG4gICAgdGltZWxpbmU6ICdBbiBvbmdvaW5nIG1vbnRobHkgZW5nYWdlbWVudCcsXHJcbiAgfSxcclxuICB7XHJcbiAgICBzbHVnOiAnZGlnaXRhbC1tYXJrZXRpbmcnLFxyXG4gICAgY29kZTogJ0dST1dUSCcsXHJcbiAgICB0aXRsZTogJ0RpZ2l0YWwgTWFya2V0aW5nJyxcclxuICAgIGJsdXJiOiAnQ2FtcGFpZ25zLCBjb250ZW50IGFuZCBhZHMgd2l0aCB0cmFja2luZywgc28geW91IGNhbiBzZWUgd2hhdCBicmluZ3MgZW5xdWlyaWVzLicsXHJcbiAgICBwb2ludHM6IFsnU2VhcmNoIGFuZCBzb2NpYWwgY2FtcGFpZ25zJywgJ0NvbnRlbnQgdGhhdCBtYXRjaGVzIHRoZSBzaXRlJywgJ1BsYWluLWxhbmd1YWdlIG1vbnRobHkgcmVwb3J0cyddLFxyXG4gICAgdGltZWxpbmU6ICdBbiBvbmdvaW5nIG1vbnRobHkgZW5nYWdlbWVudCcsXHJcbiAgfSxcclxuXVxyXG5cclxuZXhwb3J0IGNvbnN0IHNlcnZpY2VGaXQgPSBbXHJcbiAgWydBIGNvbXBhbnkgd2Vic2l0ZSB3aXRoIGEgY3VzdG9tIGxvb2snLCAnV2ViIGRlc2lnbiArIHdlYiBkZXZlbG9wbWVudCcsICcy4oCTNCB3ZWVrcyBmb3IgYSBzdGFuZGFyZCBzaXRlJywgJ1BhZ2UgbGlzdCBhbmQgY29udGVudCwgYmVmb3JlIGRlc2lnbiddLFxyXG4gIFsnQSBwcm9kdWN0IHdpdGggbG9naW5zLCBkYXNoYm9hcmRzIG9yIGFuIGFkbWluJywgJ0Z1bGwgc3RhY2sgZGV2ZWxvcG1lbnQnLCAnNOKAkzggd2Vla3Mgb3IgbW9yZScsICdBIGRpc2NvdmVyeSBjYWxsLCB0aGVuIGEgd3JpdHRlbiBzY29wZSddLFxyXG4gIFsnQSBsb2dvLCBzb2NpYWwgcG9zdHMgb3IgY2FtcGFpZ24gdmlzdWFscycsICdHcmFwaGljIGRlc2lnbicsICdTZXQgZnJvbSB0aGUgbnVtYmVyIG9mIHBpZWNlcycsICdZb3VyIGN1cnJlbnQgYnJhbmQsIGlmIHlvdSBoYXZlIG9uZSddLFxyXG4gIFsnTW9yZSB2aXNpdHMgZnJvbSBHb29nbGUnLCAnU0VPJywgJ01vbnRobHknLCAnQSByZXZpZXcgb2YgdGhlIGN1cnJlbnQgc2l0ZSddLFxyXG4gIFsnQWRzLCBjb250ZW50IGFuZCBhIHN0ZWFkeSBmbG93IG9mIGVucXVpcmllcycsICdEaWdpdGFsIG1hcmtldGluZycsICdNb250aGx5JywgJ1doZXJlIHlvdXIgYXVkaWVuY2UgYWxyZWFkeSBzcGVuZHMgdGltZSddLFxyXG5dXHJcblxyXG5leHBvcnQgY29uc3QgdGVjaEdyb3VwcyA9IFtcclxuICB7XHJcbiAgICBpZDogJ2Zyb250ZW5kJyxcclxuICAgIHRpdGxlOiAnRGVzaWduICYgZnJvbnRlbmQnLFxyXG4gICAgc3Bhcms6IHRydWUsXHJcbiAgICBpdGVtczogW1xyXG4gICAgICBbJ0ZpZ21hJywgJ0ludGVyZmFjZSBkZXNpZ24nLCAnI0Y1Qjk0MicsICcvYnJhbmQvZmlnbWEuc3ZnJ10sXHJcbiAgICAgIFsnUmVhY3QnLCAnVUkgbGlicmFyeScsICcjMEIxRjNBJywgJy9icmFuZC9yZWFjdC5zdmcnXSxcclxuICAgICAgWydOZXh0LmpzJywgJ1JlYWN0IGZyYW1ld29yaycsICcjMEIxRjNBJywgJy9icmFuZC9uZXh0anMuc3ZnJ10sXHJcbiAgICAgIFsnVHlwZVNjcmlwdCcsICdUeXBlZCBKUycsICcjMzE3OEM2JywgJy9icmFuZC90eXBlc2NyaXB0LnN2ZyddLFxyXG4gICAgICBbJ0NTUycsICdMYXlvdXQgJiBtb3Rpb24nLCAnIzE1NzJCNicsICcvYnJhbmQvY3NzLnN2ZyddLFxyXG4gICAgXSxcclxuICB9LFxyXG4gIHtcclxuICAgIGlkOiAnYmFja2VuZCcsXHJcbiAgICB0aXRsZTogJ0Z1bGwgc3RhY2sgJiBkYXRhJyxcclxuICAgIGl0ZW1zOiBbXHJcbiAgICAgIFsnTm9kZS5qcycsICdBUElzICYgc2VydmVycycsICcjNmNjMjRhJywgJy9icmFuZC9ub2RlanMuc3ZnJ10sXHJcbiAgICAgIFsnTGFyYXZlbCcsICdQSFAgZnJhbWV3b3JrJywgJyNGRjJEMjAnLCAnL2JyYW5kL2xhcmF2ZWwuc3ZnJ10sXHJcbiAgICAgIFsnTXlTUUwnLCAnRGF0YWJhc2UnLCAnIzQ0NzlBMScsICcvYnJhbmQvbXlzcWwuc3ZnJ10sXHJcbiAgICAgIFsnUG9zdGdyZVNRTCcsICdEYXRhYmFzZScsICcjNDE2OUUxJywgJy9icmFuZC9wb3N0Z3Jlc3FsLnN2ZyddLFxyXG4gICAgICBbJ01vbmdvREInLCAnTm9TUUwgZGF0YWJhc2UnLCAnIzQ3QTI0OCcsICcvYnJhbmQvbW9uZ29kYi5zdmcnXSxcclxuICAgIF0sXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ3BsYXRmb3JtcycsXHJcbiAgICB0aXRsZTogJ1dlYnNpdGVzICYgc3RvcmVzJyxcclxuICAgIGl0ZW1zOiBbXHJcbiAgICAgIFsnV29yZFByZXNzJywgJ1dlYnNpdGVzICYgQ01TJywgJyMyMTc1OUInLCAnL2JyYW5kL3dvcmRwcmVzcy5zdmcnXSxcclxuICAgICAgWydTaG9waWZ5JywgJ09ubGluZSBzdG9yZXMnLCAnIzk1QkY0NycsICcvYnJhbmQvc2hvcGlmeS5zdmcnXSxcclxuICAgICAgWydXZWJmbG93JywgJ01hcmtldGluZyBzaXRlcycsICcjNDM1M0ZGJywgJy9icmFuZC93ZWJmbG93LnN2ZyddLFxyXG4gICAgXSxcclxuICB9LFxyXG4gIHtcclxuICAgIGlkOiAnZ3Jvd3RoJyxcclxuICAgIHRpdGxlOiAnU0VPICYgbWFya2V0aW5nJyxcclxuICAgIGl0ZW1zOiBbXHJcbiAgICAgIFsnU0VPJywgJ1NlYXJjaCB2aXNpYmlsaXR5JywgJyM0Mjg1RjQnLCAnL2JyYW5kL2dvb2dsZS5zdmcnXSxcclxuICAgICAgWydHb29nbGUgQWRzJywgJ1BhaWQgc2VhcmNoJywgJyM0Mjg1RjQnLCAnL2JyYW5kL2dvb2dsZWFkcy5zdmcnXSxcclxuICAgICAgWydBbmFseXRpY3MnLCAnVHJhZmZpYyAmIGdvYWxzJywgJyNFMzc0MDAnLCAnL2JyYW5kL2FuYWx5dGljcy5zdmcnXSxcclxuICAgICAgWydNZXRhJywgJ1NvY2lhbCBhZHMnLCAnIzA2NjhFMScsICcvYnJhbmQvbWV0YS5zdmcnXSxcclxuICAgIF0sXHJcbiAgfSxcclxuXVxyXG5cclxuZXhwb3J0IGNvbnN0IGluZHVzdHJpZXMgPSBbXHJcbiAge1xyXG4gICAgaWQ6ICdidXNpbmVzcycsXHJcbiAgICBsYWJlbDogJ0dyb3dpbmcgYnVzaW5lc3NlcycsXHJcbiAgICBwcm9tcHQ6ICdXZSBuZWVkIGEgd2Vic2l0ZSB0aGF0IGJyaW5ncyBlbnF1aXJpZXMuIFdoYXQgd291bGQgeW91IGJ1aWxkPycsXHJcbiAgICBsZWFkOiAnQSBzaXRlIHBlb3BsZSB1bmRlcnN0YW5kIGluIGEgZmV3IHNlY29uZHMuIFdlIHdvdWxkIHR5cGljYWxseSBkZWxpdmVyOicsXHJcbiAgICBwb2ludHM6IFsnV2ViIGRlc2lnbiBhbmQgYSBmYXN0IGJ1aWxkJywgJ0NsZWFyIHNlcnZpY2UgcGFnZXMgYW5kIGEgY29udGFjdCBmb3JtJywgJ0Jhc2ljIFNFTyBzbyB0aGUgcGFnZXMgY2FuIGJlIGZvdW5kJ10sXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ3N0b3JlJyxcclxuICAgIGxhYmVsOiAnT25saW5lIHN0b3JlcycsXHJcbiAgICBwcm9tcHQ6ICdXZSBzZWxsIG9ubGluZS4gV2hhdCBjYW4geW91IGJ1aWxkPycsXHJcbiAgICBsZWFkOiAnQSBzdG9yZSB0aGF0IGlzIGVhc3kgdG8gYnJvd3NlIGFuZCBlYXN5IGZvciB5b3VyIHRlYW0gdG8gcnVuOicsXHJcbiAgICBwb2ludHM6IFsnU3RvcmUgZGVzaWduIGFuZCBkZXZlbG9wbWVudCcsICdQcm9kdWN0IHBhZ2VzIHRoYXQgZXhwbGFpbiB0aGUgb2ZmZXInLCAnVHJhY2tpbmcgc28geW91IHNlZSB3aGF0IHNlbGxzJ10sXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ3N0YXJ0dXAnLFxyXG4gICAgbGFiZWw6ICdTdGFydHVwcycsXHJcbiAgICBwcm9tcHQ6ICdXZSBhcmUgbGF1bmNoaW5nLiBXaGF0IHNob3VsZCB3ZSBzdGFydCB3aXRoPycsXHJcbiAgICBsZWFkOiAnQSBmb2N1c2VkIGZpcnN0IHZlcnNpb24sIG5vdCBhIHBpbGUgb2YgZmVhdHVyZXM6JyxcclxuICAgIHBvaW50czogWydBIGxhbmRpbmcgc2l0ZSBvciBhIHNtYWxsIHdlYiBhcHAnLCAnQnJhbmQgZ3JhcGhpY3MgZm9yIHRoZSBsYXVuY2gnLCAnU0VPIGFuZCBtYXJrZXRpbmcgb25jZSB0aGUgb2ZmZXIgaXMgY2xlYXInXSxcclxuICB9LFxyXG4gIHtcclxuICAgIGlkOiAnYnJhbmQnLFxyXG4gICAgbGFiZWw6ICdSZWJyYW5kcycsXHJcbiAgICBwcm9tcHQ6ICdPdXIgYnJhbmQgbG9va3MgZGF0ZWQuIFdoZXJlIGRvIHlvdSBzdGFydD8nLFxyXG4gICAgbGVhZDogJ0xvb2sgYW5kIHdlYnNpdGUgdG9nZXRoZXIsIHNvIHRoZXkgbWF0Y2g6JyxcclxuICAgIHBvaW50czogWydHcmFwaGljIGRlc2lnbiBhbmQgYSBzaW1wbGUgYnJhbmQgc3lzdGVtJywgJ1dlYiBkZXNpZ24gYmFzZWQgb24gdGhhdCBzeXN0ZW0nLCAnQSByZWJ1aWxkIG9mIHRoZSBrZXkgcGFnZXMnXSxcclxuICB9LFxyXG5dXHJcblxyXG5leHBvcnQgY29uc3Qgc3RlcHMgPSBbXHJcbiAgeyBuOiAnMDEnLCB0aXRsZTogJ0Rpc2NvdmVyJywgdGV4dDogJ1dlIGxlYXJuIHRoZSBvZmZlciwgdGhlIGF1ZGllbmNlIGFuZCB3aGF0IGEgZ29vZCByZXN1bHQgbG9va3MgbGlrZS4nLCB0YWdzOiBbJ0NhbGwnLCAnU2NvcGUnLCAnRXN0aW1hdGUnXSB9LFxyXG4gIHsgbjogJzAyJywgdGl0bGU6ICdEZXNpZ24nLCB0ZXh0OiAnV2ViIGRlc2lnbiBhbmQgZ3JhcGhpY3MgeW91IGNhbiBzZWUgYmVmb3JlIGRldmVsb3BtZW50IHN0YXJ0cy4nLCB0YWdzOiBbJ1dpcmVmcmFtZXMnLCAnVUknLCAnQnJhbmQnXSB9LFxyXG4gIHsgbjogJzAzJywgdGl0bGU6ICdCdWlsZCcsIHRleHQ6ICdXZWIgZGV2ZWxvcG1lbnQgb3IgZnVsbCBzdGFjaywgZGVwZW5kaW5nIG9uIHdoYXQgdGhlIHByb2R1Y3QgbmVlZHMuJywgdGFnczogWydXZWInLCAnRnVsbCBzdGFjaycsICdDTVMnXSB9LFxyXG4gIHsgbjogJzA0JywgdGl0bGU6ICdPcHRpbWlzZScsIHRleHQ6ICdTRU8sIHNwZWVkIGFuZCB0aGUgdHJhY2tpbmcgeW91IG5lZWQgYmVmb3JlIGxhdW5jaC4nLCB0YWdzOiBbJ1NFTycsICdTcGVlZCcsICdBbmFseXRpY3MnXSB9LFxyXG4gIHsgbjogJzA1JywgdGl0bGU6ICdHcm93JywgdGV4dDogJ0RpZ2l0YWwgbWFya2V0aW5nIGFuZCB1cGRhdGVzIGFmdGVyIHRoZSBzaXRlIGlzIGxpdmUuJywgdGFnczogWydDb250ZW50JywgJ0FkcycsICdTdXBwb3J0J10gfSxcclxuXVxyXG5cclxuZXhwb3J0IGNvbnN0IG5lZWRzID0gW1xyXG4gIHsgdGl0bGU6ICdMYXVuY2ggYSB3ZWJzaXRlIHRoYXQgc2VsbHMnLCBocmVmOiAnL3NlcnZpY2VzL3dlYi1kZXZlbG9wbWVudCcsIGxpbms6ICdXZWIgZGV2ZWxvcG1lbnQnLCBjaGlwczogWydXZWIgZGVzaWduJywgJ0NNUycsICdGb3JtcycsICdNb2JpbGUnLCAnU3BlZWQnXSB9LFxyXG4gIHsgdGl0bGU6ICdBIHByb2R1Y3Qgd2l0aCBhIHJlYWwgYmFjayBlbmQnLCBocmVmOiAnL3NlcnZpY2VzL2Z1bGxzdGFjay1kZXZlbG9wbWVudCcsIGxpbms6ICdGdWxsIHN0YWNrIGRldmVsb3BtZW50JywgY2hpcHM6IFsnUmVhY3QnLCAnQVBJJywgJ0RhdGFiYXNlJywgJ0FkbWluJywgJ0F1dGgnXSB9LFxyXG4gIHsgdGl0bGU6ICdHZXQgZm91bmQgb24gc2VhcmNoJywgaHJlZjogJy9zZXJ2aWNlcy9zZW8nLCBsaW5rOiAnU0VPJywgY2hpcHM6IFsnU3RydWN0dXJlJywgJ0NvbnRlbnQnLCAnU3BlZWQnLCAnTWV0YWRhdGEnXSB9LFxyXG4gIHsgdGl0bGU6ICdHZXQgZm91bmQgYW5kIGdyb3cgZXZlcnkgbW9udGgnLCBocmVmOiAnL3NlcnZpY2VzL2RpZ2l0YWwtbWFya2V0aW5nJywgbGluazogJ0RpZ2l0YWwgbWFya2V0aW5nJywgY2hpcHM6IFsnU0VPJywgJ0FkcycsICdTb2NpYWwnLCAnUmVwb3J0cyddIH0sXHJcbiAgeyB0aXRsZTogJ0EgYnJhbmQgcGVvcGxlIHJlbWVtYmVyJywgaHJlZjogJy9zZXJ2aWNlcy9ncmFwaGljLWRlc2lnbicsIGxpbms6ICdHcmFwaGljIGRlc2lnbicsIGNoaXBzOiBbJ0xvZ28nLCAnQ29sb3VycycsICdTb2NpYWwnLCAnVGVtcGxhdGVzJ10gfSxcclxuXVxyXG5cclxuZXhwb3J0IGNvbnN0IHJldmlld3MgPSBbXHJcbiAgeyBpbml0aWFsczogJ1dEJywgbmFtZTogJ1dlYiBkZXNpZ24nLCByb2xlOiAnTG9vayBhbmQgbGF5b3V0Jywga2luZDogJ1NlcnZpY2UnLCBxdW90ZTogJ1BhZ2VzIGFyZSBkZXNpZ25lZCBiZWZvcmUgdGhleSBhcmUgYnVpbHQsIHNvIHlvdSBhcHByb3ZlIHRoZSBsb29rIG9uIGRlc2t0b3AgYW5kIG1vYmlsZSBmaXJzdC4nIH0sXHJcbiAgeyBpbml0aWFsczogJ0ZTJywgbmFtZTogJ0Z1bGwgc3RhY2snLCByb2xlOiAnUHJvZHVjdCBidWlsZHMnLCBraW5kOiAnU2VydmljZScsIHF1b3RlOiAnV2hlbiBhIGJyb2NodXJlIHNpdGUgaXMgbm90IGVub3VnaCwgd2UgYnVpbGQgdGhlIGludGVyZmFjZSwgdGhlIEFQSSBhbmQgdGhlIGFkbWluIGluIG9uZSB0ZWFtLicgfSxcclxuICB7IGluaXRpYWxzOiAnU0UnLCBuYW1lOiAnU0VPJywgcm9sZTogJ1NlYXJjaCcsIGtpbmQ6ICdTZXJ2aWNlJywgcXVvdGU6ICdXZSB0cmVhdCBzZWFyY2ggYXMgcGFydCBvZiB0aGUgYnVpbGQ6IHN0cnVjdHVyZSwgc3BlZWQgYW5kIHBhZ2VzIHdyaXR0ZW4gZm9yIHRoZSBxdWVyaWVzIHlvdSB3YW50LicgfSxcclxuICB7IGluaXRpYWxzOiAnRE0nLCBuYW1lOiAnTWFya2V0aW5nJywgcm9sZTogJ0FmdGVyIGxhdW5jaCcsIGtpbmQ6ICdTZXJ2aWNlJywgcXVvdGU6ICdEZXNpZ24sIHNpdGUgYW5kIGNhbXBhaWducyBzdGF5IHRvZ2V0aGVyLCBzbyBhZHMgYW5kIHBvc3RzIG1hdGNoIHRoZSB3ZWJzaXRlIHBlb3BsZSBsYW5kIG9uLicgfSxcclxuICB7IGluaXRpYWxzOiAnR0QnLCBuYW1lOiAnR3JhcGhpYyBkZXNpZ24nLCByb2xlOiAnQnJhbmQgYXNzZXRzJywga2luZDogJ1NlcnZpY2UnLCBxdW90ZTogJ0xvZ28sIHNvY2lhbCBjcmVhdGl2ZXMgYW5kIHdlYiBkZXNpZ24gc2hhcmUgb25lIGNvbG91ciBzeXN0ZW0sIHNvIHRoZSBicmFuZCBkb2VzIG5vdCBzcGxpdCBhY3Jvc3MgdmVuZG9ycy4nIH0sXHJcbl1cclxuXHJcbmV4cG9ydCBjb25zdCBmYXFzID0gW1xyXG4gIHsgcTogJ1doYXQgZG9lcyBDcmFmdG93ZWIgZG8/JywgYTogJ0NyYWZ0b3dlYiBpcyBhIGRlc2lnbiBhbmQgZGV2ZWxvcG1lbnQgc3R1ZGlvLiBXZSBkbyB3ZWIgZGVzaWduLCB3ZWIgZGV2ZWxvcG1lbnQsIGZ1bGwgc3RhY2sgZGV2ZWxvcG1lbnQsIGdyYXBoaWMgZGVzaWduLCBTRU8gYW5kIGRpZ2l0YWwgbWFya2V0aW5nLiBPbmUgdGVhbSBjYW4gdGFrZSBhIHByb2plY3QgZnJvbSB0aGUgZmlyc3QgbGF5b3V0IHRvIGxhdW5jaCBhbmQgdGhlIG1hcmtldGluZyBhZnRlciBpdC4nIH0sXHJcbiAgeyBxOiAnRG8geW91IG9ubHkgYnVpbGQgd2Vic2l0ZXM/JywgYTogJ1dlYnNpdGVzIGFyZSB0aGUgY2VudHJlIG9mIHRoZSB3b3JrLiBBcm91bmQgdGhlbSB3ZSBkZXNpZ24gdGhlIGJyYW5kIGdyYXBoaWNzLCBidWlsZCBjdXN0b20gd2ViIGFwcHMgd2hlbiB5b3UgbmVlZCBhIGJhY2sgZW5kLCBhbmQgcnVuIFNFTyBhbmQgZGlnaXRhbCBtYXJrZXRpbmcgc28gdGhlIHNpdGUga2VlcHMgYnJpbmdpbmcgcGVvcGxlIGluLicgfSxcclxuICB7IHE6ICdXaGF0IGlzIGluY2x1ZGVkIGluIGZ1bGwgc3RhY2sgZGV2ZWxvcG1lbnQ/JywgYTogJ0EgZnVsbCBzdGFjayBidWlsZCBjb3ZlcnMgdGhlIHNjcmVlbnMgcGVvcGxlIHVzZSwgdGhlIHNlcnZlciBhbmQgQVBJIGJlaGluZCB0aGVtLCBhbmQgdGhlIGRhdGFiYXNlLiBUeXBpY2FsIHBpZWNlcyBhcmUgbG9naW5zLCBkYXNoYm9hcmRzLCBmb3JtcyB0aGF0IHNhdmUgZGF0YSwgYW5kIGFuIGFkbWluIHlvdXIgdGVhbSBjYW4gdXNlLicgfSxcclxuICB7IHE6ICdDYW4geW91IHJlZGVzaWduIGEgc2l0ZSB3ZSBhbHJlYWR5IGhhdmU/JywgYTogJ1llcy4gV2UgY2FuIHJlZGVzaWduIHRoZSBpbnRlcmZhY2UsIHJlYnVpbGQgdGhlIHBhZ2VzLCBhbmQga2VlcCB0aGUgY29udGVudCB0aGF0IGFscmVhZHkgd29ya3MuIFNFTyBpcyBwYXJ0IG9mIHRoYXQgbW92ZSBzbyBpbXBvcnRhbnQgVVJMcyBhcmUgbm90IGRyb3BwZWQgb24gdGhlIGZsb29yLicgfSxcclxuICB7IHE6ICdIb3cgZG9lcyBTRU8gZml0IHdpdGggYSBuZXcgd2Vic2l0ZT8nLCBhOiAnVGhlIGJ1aWxkIGluY2x1ZGVzIGNsZWFuIHN0cnVjdHVyZSwgZmFzdCBwYWdlcyBhbmQgcm9vbSBmb3IgdGhlIGNvbnRlbnQgeW91IHdhbnQgdG8gcmFuay4gT25nb2luZyBTRU8gaXMgYSBzZXBhcmF0ZSBtb250aGx5IGVuZ2FnZW1lbnQgaWYgeW91IHdhbnQgc2VhcmNoIHdvcmsgYWZ0ZXIgbGF1bmNoLicgfSxcclxuICB7IHE6ICdIb3cgZG8gd2Ugc3RhcnQ/JywgYTogJ1RlbGwgdXMgd2hhdCB5b3UgbmVlZCBvbiB0aGUgY29udGFjdCBwYWdlLCBvciBib29rIGEgY2FsbC4gV2UgcmVwbHkgd2l0aCBhIHNjb3BlLCBhIHRpbWVsaW5lIGFuZCBhIHByaWNlLiBEZXNpZ24gaXMgc2hvd24gYmVmb3JlIGRldmVsb3BtZW50IHN0YXJ0cy4nIH0sXHJcbl1cclxuXHJcbmV4cG9ydCBjb25zdCBjb250YWN0RmFxcyA9IFtcclxuICB7IHE6ICdXaGF0IHNlcnZpY2VzIGRvIHlvdSBvZmZlcj8nLCBhOiAnRnVsbCBzdGFjayBkZXZlbG9wbWVudCwgd2ViIGRldmVsb3BtZW50LCB3ZWIgZGVzaWduLCBncmFwaGljIGRlc2lnbiwgU0VPIGFuZCBkaWdpdGFsIG1hcmtldGluZy4nIH0sXHJcbiAgeyBxOiAnSG93IGxvbmcgZG9lcyBhIHdlYnNpdGUgdGFrZT8nLCBhOiAnQSBzdGFuZGFyZCBidXNpbmVzcyB3ZWJzaXRlIGlzIG9mdGVuIDLigJM0IHdlZWtzIGFmdGVyIHRoZSBjb250ZW50IGFuZCBkZXNpZ24gYXJlIGFncmVlZC4gQSBmdWxsIHN0YWNrIHByb2R1Y3QgdGFrZXMgbG9uZ2VyIGFuZCBpcyB0aW1lZCBpbiB0aGUgcHJvcG9zYWwuJyB9LFxyXG4gIHsgcTogJ0NhbiBvbmUgdGVhbSBkbyBkZXNpZ24gYW5kIGRldmVsb3BtZW50PycsIGE6ICdZZXMuIFdlYiBkZXNpZ24sIGdyYXBoaWMgZGVzaWduIGFuZCBkZXZlbG9wbWVudCBzaXQgdG9nZXRoZXIsIHNvIHRoZSBzaXRlIGlzIGJ1aWx0IGZyb20gdGhlIGxheW91dHMgd2UgYWxyZWFkeSBhZ3JlZWQuJyB9LFxyXG4gIHsgcTogJ0RvIHlvdSBvZmZlciBtYXJrZXRpbmcgYWZ0ZXIgbGF1bmNoPycsIGE6ICdZZXMuIFNFTyBhbmQgZGlnaXRhbCBtYXJrZXRpbmcgY2FuIGNvbnRpbnVlIGFzIGEgbW9udGhseSBzZXJ2aWNlIG9uY2UgdGhlIHNpdGUgaXMgbGl2ZS4nIH0sXHJcbiAgeyBxOiAnV2lsbCB0aGUgc2l0ZSB3b3JrIG9uIHBob25lcz8nLCBhOiAnWWVzLiBFdmVyeSB3ZWJzaXRlIGFuZCB3ZWIgZGVzaWduIHdlIHNoaXAgaXMgbGFpZCBvdXQgZm9yIGRlc2t0b3AgYW5kIG1vYmlsZS4nIH0sXHJcbl1cclxuXHJcbmV4cG9ydCBjb25zdCBzZXJ2aWNlRmFxcyA9IGZhcXNcclxuXHJcbmV4cG9ydCBjb25zdCBwcm9qZWN0cyA9IFtcclxuICB7IHNsdWc6ICdjb21wYW55LXdlYnNpdGUnLCB0aXRsZTogJ0NvbXBhbnkgd2Vic2l0ZScsIHR5cGU6ICdXZWIgRGV2ZWxvcG1lbnQnLCBzdW1tYXJ5OiAnQSBtdWx0aS1wYWdlIGJ1c2luZXNzIHNpdGUgd2l0aCBzZXJ2aWNlIHBhZ2VzLCBhIGNvbnRhY3QgcGF0aCBhbmQgYSBDTVMuJywgZ3JvdXA6ICd3b3JrJyB9LFxyXG4gIHsgc2x1ZzogJ3Byb2R1Y3QtZGFzaGJvYXJkJywgdGl0bGU6ICdQcm9kdWN0IGRhc2hib2FyZCcsIHR5cGU6ICdGdWxsIFN0YWNrJywgc3VtbWFyeTogJ0Egc2lnbmVkLWluIHdlYiBhcHAgd2l0aCBhbiBBUEksIHJvbGVzIGFuZCBhbiBhZG1pbiB0aGUgdGVhbSB1c2VzIGRhaWx5LicsIGdyb3VwOiAnd29yaycgfSxcclxuICB7IHNsdWc6ICdicmFuZC1yZWZyZXNoJywgdGl0bGU6ICdCcmFuZCByZWZyZXNoJywgdHlwZTogJ0dyYXBoaWMgRGVzaWduJywgc3VtbWFyeTogJ0EgbG9nbywgY29sb3VyIHN5c3RlbSBhbmQgc29jaWFsIHRlbXBsYXRlcywgdGhlbiBhIHdlYnNpdGUgZGVzaWduZWQgdG8gbWF0Y2guJywgZ3JvdXA6ICd3b3JrJyB9LFxyXG4gIHsgc2x1ZzogJ3NlYXJjaC1sYXVuY2gnLCB0aXRsZTogJ1NlYXJjaC1yZWFkeSBsYXVuY2gnLCB0eXBlOiAnU0VPJywgc3VtbWFyeTogJ1BhZ2Ugc3RydWN0dXJlLCBtZXRhZGF0YSBhbmQgY29udGVudCBvdXRsaW5lcyBwcmVwYXJlZCBiZWZvcmUgdGhlIHNpdGUgZ29lcyBsaXZlLicsIGdyb3VwOiAnd29yaycgfSxcclxuICB7IHNsdWc6ICdjYW1wYWlnbi1zaXRlJywgdGl0bGU6ICdDYW1wYWlnbiBzaXRlJywgdHlwZTogJ0RpZ2l0YWwgTWFya2V0aW5nJywgc3VtbWFyeTogJ0EgbGFuZGluZyBwYWdlIHBsdXMgdGhlIGFkcyBhbmQgdHJhY2tpbmcgYXJvdW5kIGEgc2luZ2xlIG9mZmVyLicsIGdyb3VwOiAnd29yaycgfSxcclxuICB7IHNsdWc6ICdzdG9yZWZyb250JywgdGl0bGU6ICdPbmxpbmUgc3RvcmVmcm9udCcsIHR5cGU6ICdXZWIgRGVzaWduJywgc3VtbWFyeTogJ0Egc3RvcmUgbGF5b3V0IGZvY3VzZWQgb24gcHJvZHVjdCBwaG90b3MsIHRydXN0IGFuZCBhIHNob3J0IHBhdGggdG8gY2hlY2tvdXQuJywgZ3JvdXA6ICdjb25jZXB0JyB9LFxyXG5dXHJcblxyXG5leHBvcnQgY29uc3QgYWlTZXJ2aWNlcyA9IFtdXHJcblxyXG5leHBvcnQgY29uc3QgY291cnNlcyA9IFtcclxuICB7IHRpdGxlOiAnV2ViIGRlc2lnbiBiYXNpY3MnLCB0ZXh0OiAnTGF5b3V0LCB0eXBlIGFuZCBjb2xvdXIgZm9yIHBlb3BsZSB3aG8gbmVlZCB0byBicmllZiBvciByZXZpZXcgd2Vic2l0ZSBkZXNpZ24uJywgbGVuZ3RoOiAnV29ya3Nob3AnIH0sXHJcbiAgeyB0aXRsZTogJ1NFTyBmb3Igc2l0ZSBvd25lcnMnLCB0ZXh0OiAnSG93IHBhZ2VzLCBzcGVlZCBhbmQgY29udGVudCBhZmZlY3Qgc2VhcmNoLCB3aXRob3V0IHRoZSBqYXJnb24uJywgbGVuZ3RoOiAnV29ya3Nob3AnIH0sXHJcbl1cclxuXHJcbmV4cG9ydCBjb25zdCBqb2JzID0gW1xyXG4gIHsgdGl0bGU6ICdGdWxsIHN0YWNrIGRldmVsb3BlcicsIHBsYWNlOiAnUmVtb3RlIMK3IFByb2plY3QgYmFzZWQnLCB0ZXh0OiAnUmVhY3Qgb3IgTmV4dC5qcyBvbiB0aGUgZnJvbnQsIE5vZGUgb3IgTGFyYXZlbCBvbiB0aGUgYmFjay4gWW91IHNoaXAgd2l0aCBkZXNpZ25lcnMgYW5kIHdyaXRlIHRoaW5ncyBjbGllbnRzIGNhbiBtYWludGFpbi4nIH0sXHJcbiAgeyB0aXRsZTogJ1dlYiBkZXNpZ25lcicsIHBsYWNlOiAnUmVtb3RlIMK3IFByb2plY3QgYmFzZWQnLCB0ZXh0OiAnV2ViIGRlc2lnbiBmcm9tIHdpcmVmcmFtZSB0byBmaW5hbCBVSSwgaW4gdGhlIHNhbWUgbmF2eSBhbmQgZ29sZCBjbGFyaXR5IHdlIGV4cGVjdCBvbiB0aGUgbGl2ZSBzaXRlLicgfSxcclxuICB7IHRpdGxlOiAnU0VPICYgbWFya2V0aW5nIGV4ZWN1dGl2ZScsIHBsYWNlOiAnUmVtb3RlIMK3IFByb2plY3QgYmFzZWQnLCB0ZXh0OiAnU2VhcmNoLCBjb250ZW50IGFuZCBzaW1wbGUgcmVwb3J0aW5nIGZvciB0aGUgc2l0ZXMgdGhlIHN0dWRpbyBidWlsZHMuJyB9LFxyXG5dXHJcblxyXG5leHBvcnQgY29uc3QgZ3VpZGVzID0gW1xyXG4gIHtcclxuICAgIHNsdWc6ICd3ZWJzaXRlLW9yLXdlYi1hcHAnLFxyXG4gICAgdGl0bGU6ICdXZWJzaXRlIG9yIGZ1bGwgc3RhY2sgYXBwPycsXHJcbiAgICB0ZXh0OiAnQSB3ZWJzaXRlIGV4cGxhaW5zIGFuZCBjYXB0dXJlcyBlbnF1aXJpZXMuIEEgZnVsbCBzdGFjayBidWlsZCBpcyBmb3IgbG9naW5zLCBkYXNoYm9hcmRzIGFuZCBkYXRhIHlvdXIgdGVhbSBlZGl0cyBldmVyeSBkYXkuJyxcclxuICAgIGltYWdlOiAnL3N0dWRpby93ZWItZGV2ZWxvcG1lbnQuanBnP3Y9MicsXHJcbiAgICBxdW90ZTogJ0J1aWxkIG9ubHkgd2hhdCB0aGUgYnVzaW5lc3MgYWN0dWFsbHkgbmVlZHMgdG8gcnVuLicsXHJcbiAgICB0YWdzOiBbJ0RldmVsb3BtZW50JywgJ0Z1bGwgc3RhY2snXSxcclxuICB9LFxyXG4gIHtcclxuICAgIHNsdWc6ICdkZXNpZ24tYmVmb3JlLWNvZGUnLFxyXG4gICAgdGl0bGU6ICdXaHkgZGVzaWduIGNvbWVzIGJlZm9yZSBjb2RlJyxcclxuICAgIHRleHQ6ICdXZWIgZGVzaWduIGFuZCBncmFwaGljIGRlc2lnbiBhcmUgYXBwcm92ZWQgZmlyc3QuIERldmVsb3BtZW50IHRoZW4gZm9sbG93cyB0aG9zZSBzY3JlZW5zLCBzbyB0aGUgYnVpbGQgZG9lcyBub3QgaW52ZW50IHRoZSBicmFuZC4nLFxyXG4gICAgaW1hZ2U6ICcvc3R1ZGlvL3dlYi1kZXNpZ24uanBnP3Y9MicsXHJcbiAgICBxdW90ZTogJ0FwcHJvdmUgdGhlIHNjcmVlbnMgYmVmb3JlIGEgbGluZSBvZiBjb2RlIGlzIHdyaXR0ZW4uJyxcclxuICAgIHRhZ3M6IFsnV2ViIGRlc2lnbiddLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgc2x1ZzogJ3Nlby1hdC1sYXVuY2gnLFxyXG4gICAgdGl0bGU6ICdTRU8gb24gdGhlIGRheSB5b3UgbGF1bmNoJyxcclxuICAgIHRleHQ6ICdUaXRsZXMsIHN0cnVjdHVyZSwgc3BlZWQgYW5kIGludGVybmFsIGxpbmtzIGFyZSBjaGVhcGVyIHRvIHNldCBkdXJpbmcgdGhlIGJ1aWxkIHRoYW4gdG8gcmVwYWlyIGxhdGVyLicsXHJcbiAgICBpbWFnZTogJy9zdHVkaW8vc2VvLmpwZz92PTInLFxyXG4gICAgcXVvdGU6ICdTZWFyY2ggc2hvdWxkIHJlYWQgdGhlIHBhZ2UgeW91IGFscmVhZHkgZGVzaWduZWQuJyxcclxuICAgIHRhZ3M6IFsnU0VPJ10sXHJcbiAgfSxcclxuICB7XHJcbiAgICBzbHVnOiAnb25lLXRlYW0nLFxyXG4gICAgdGl0bGU6ICdEZXNpZ24sIGJ1aWxkIGFuZCBtYXJrZXRpbmcgaW4gb25lIHBsYWNlJyxcclxuICAgIHRleHQ6ICdUaGUgcGVvcGxlIHdobyBkZXNpZ24gdGhlIHBhZ2VzIGNhbiBhbHNvIGJ1aWxkIHRoZW0gYW5kIHJ1biB0aGUgY2FtcGFpZ25zLCBzbyB0aGUgbWVzc2FnZSBzdGF5cyB0aGUgc2FtZS4nLFxyXG4gICAgaW1hZ2U6ICcvc3R1ZGlvL21hcmtldGluZy5qcGc/dj0yJyxcclxuICAgIHF1b3RlOiAnT25lIHRlYW0ga2VlcHMgdGhlIG1lc3NhZ2UgdGhlIHNhbWUgYWZ0ZXIgbGF1bmNoLicsXHJcbiAgICB0YWdzOiBbJ01hcmtldGluZyddLFxyXG4gIH0sXHJcbl1cclxuXHJcbmV4cG9ydCBjb25zdCBvZmZpY2VzID0gW1xyXG4gIHtcclxuICAgIGZsYWc6ICcnLFxyXG4gICAgcmVnaW9uOiAnU3R1ZGlvJyxcclxuICAgIGxpbmVzOiBbJ0NyYWZ0b3dlYiDCtyBkZXNpZ24sIGRldmVsb3BtZW50IGFuZCBtYXJrZXRpbmcnXSxcclxuICAgIGhvdXJzOiAnV2UgcmVwbHkgd2l0aGluIG9uZSBidXNpbmVzcyBkYXknLFxyXG4gICAgcGhvbmU6ICdpbmZvQGNyYWZ0b3dlYi5jb20nLFxyXG4gICAgdGVsOiAnJyxcclxuICAgIG1hcDogJycsXHJcbiAgICBtYXBMYWJlbDogJ0VtYWlsIHRoZSBzdHVkaW8nLFxyXG4gIH0sXHJcbl1cclxuXHJcbmV4cG9ydCBjb25zdCBidWRnZXRzID0gWydVbmRlciAkMksnLCAnJDJLIOKAkyAkNUsnLCAnJDVLIOKAkyAkMTBLJywgJyQxMEsg4oCTICQyMEsnLCAnJDIwSysnLCAnTm90IHN1cmUgeWV0J11cclxuXHJcbmV4cG9ydCBjb25zdCBwYXJ0bmVycyA9IFtcclxuICB7IG5hbWU6ICdXZWIgRGVzaWduJywgc3JjOiAnL2JyYW5kL2ZpZ21hLnN2ZycgfSxcclxuICB7IG5hbWU6ICdXZWIgRGV2ZWxvcG1lbnQnLCBzcmM6ICcvYnJhbmQvd29yZHByZXNzLnN2ZycgfSxcclxuICB7IG5hbWU6ICdGdWxsIFN0YWNrJywgc3JjOiAnL2JyYW5kL25vZGVqcy5zdmcnIH0sXHJcbiAgeyBuYW1lOiAnR3JhcGhpYyBEZXNpZ24nLCBzcmM6ICcvYnJhbmQvZHJpYmJibGUuc3ZnJyB9LFxyXG4gIHsgbmFtZTogJ1NFTycsIHNyYzogJy9icmFuZC9nb29nbGUuc3ZnJyB9LFxyXG4gIHsgbmFtZTogJ0RpZ2l0YWwgTWFya2V0aW5nJywgc3JjOiAnL2JyYW5kL21ldGEuc3ZnJyB9LFxyXG5dXHJcblxyXG5leHBvcnQgZnVuY3Rpb24gc2VydmljZVBhdGgoc2VydmljZSkge1xyXG4gIHJldHVybiBzZXJ2aWNlLnBhdGggfHwgYC9zZXJ2aWNlcy8ke3NlcnZpY2Uuc2x1Z31gXHJcbn1cclxuIl19

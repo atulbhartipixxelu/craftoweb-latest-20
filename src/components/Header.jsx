@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, NavLink } from 'react-router-dom'
-import { services, techGroups } from '../data'
+import { techGroups } from '../data'
+import { useSiteContent } from '../content'
 import { servicePath } from '../data'
 import { Arrow, Caret, Logo, openCallback } from './Logo'
 
@@ -159,6 +160,7 @@ function Chevron({ left }) {
 }
 
 export default function Header() {
+  const { services } = useSiteContent()
   const [open, setOpen] = useState(false)
   const [panel, setPanel] = useState('main')
   const [scrolled, setScrolled] = useState(false)

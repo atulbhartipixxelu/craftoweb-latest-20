@@ -1,7 +1,9 @@
-import { serviceFaqs, serviceFit, services } from '../data'
+import { serviceFaqs, serviceFit } from '../data'
+import { useSiteContent } from '../content'
 import { FaqList, PageHero, Process, ServiceCard, useTitle } from '../components/Shared'
 
 export default function Services() {
+  const { services } = useSiteContent()
   useTitle('Services | Design, Development & Marketing')
   return (
     <>

@@ -68,7 +68,7 @@ export function WorkCard({ project, index }) {
   return (
     <Link className="blog-card" to={`/case-studies/${project.slug}`}>
       <div className="blog-shot">
-        <img src={workShots[project.type] || '/studio/web-design.jpg?v=2'} alt="" />
+        <img src={project.image || workShots[project.type] || '/studio/web-design.jpg?v=2'} alt="" />
         {index != null && <b>{String(index + 1).padStart(2, '0')}</b>}
       </div>
       <div className="blog-body">

@@ -18,6 +18,8 @@ import Guides from './pages/Guides'
 import GuideDetail from './pages/GuideDetail'
 import Legal from './pages/Legal'
 import NotFound from './pages/NotFound'
+import Dashboard, { DashLogin } from './pages/dashboard/Dashboard'
+import { SiteContentProvider } from './content'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -35,9 +37,11 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <>
+    <SiteContentProvider>
       <ScrollToTop />
       <Routes>
+        <Route path="dashboard/login" element={<DashLogin />} />
+        <Route path="dashboard" element={<Dashboard />} />
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="about-us" element={<About />} />
@@ -60,6 +64,6 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-    </>
+    </SiteContentProvider>
   )
 }

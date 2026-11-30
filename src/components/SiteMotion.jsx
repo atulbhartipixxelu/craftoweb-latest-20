@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 
 function canScrollInside(start, delta) {
   let node = start
@@ -16,8 +16,6 @@ function canScrollInside(start, delta) {
 }
 
 export default function SiteMotion() {
-  const dot = useRef(null)
-
   useEffect(() => {
     const fine = window.matchMedia('(pointer: fine)').matches
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -31,10 +29,6 @@ export default function SiteMotion() {
     let ownedAt = 0
 
     const maxScroll = () => Math.max(0, root.scrollHeight - window.innerHeight)
-    const place = (px, py) => {
-      if (!dot.current) return
-      dot.current.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%)`
-    }
 
     const draw = () => {
       if (smoothing) {
@@ -48,25 +42,6 @@ export default function SiteMotion() {
         window.scrollTo(0, current)
       }
       frame = requestAnimationFrame(draw)
-    }
-
-    const onMove = (event) => {
-      place(event.clientX, event.clientY)
-      root.classList.add('cursor-on')
-      const hot = event.target instanceof Element && event.target.closest('a, button')
-      root.classList.toggle('cursor-hot', Boolean(hot))
-    }
-
-    const onLeave = () => root.classList.remove('cursor-on', 'cursor-hot')
-
-    const onDown = (event) => {
-      if (event.button !== 0) return
-      const burst = document.createElement('span')
-      burst.className = 'cursor-burst'
-      burst.style.left = `${event.clientX}px`
-      burst.style.top = `${event.clientY}px`
-      document.body.appendChild(burst)
-      window.setTimeout(() => burst.remove(), 500)
     }
 
     const onWheel = (event) => {
@@ -90,28 +65,17 @@ export default function SiteMotion() {
       root.classList.remove('is-smoothing')
     }
 
-    window.addEventListener('pointermove', onMove)
-    window.addEventListener('pointerdown', onDown, true)
-    document.addEventListener('mouseleave', onLeave)
     window.addEventListener('wheel', onWheel, { passive: false })
     window.addEventListener('scroll', onScroll, { passive: true })
     frame = requestAnimationFrame(draw)
 
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerdown', onDown, true)
-      document.removeEventListener('mouseleave', onLeave)
-      document.querySelectorAll('.cursor-burst').forEach((node) => node.remove())
       window.removeEventListener('wheel', onWheel)
       window.removeEventListener('scroll', onScroll)
-      root.classList.remove('cursor-on', 'cursor-hot', 'is-smoothing')
+      root.classList.remove('is-smoothing', 'cursor-on', 'cursor-hot')
     }
   }, [])
 
-  return (
-    <>
-      <span className="cursor-dot" ref={dot} aria-hidden="true" />
-    </>
-  )
+  return null
 }

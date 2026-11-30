@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  reviews,
-  services,
-  stats,
-  guides,
-} from '../data'
+import { stats } from '../data'
+import { useSiteContent } from '../content'
 import { servicePath } from '../data'
 import HeroWave from '../components/HeroWave'
 import { Arrow, openCallback } from '../components/Logo'
@@ -207,6 +203,7 @@ function AboutScroll() {
 }
 
 function StudioBoard() {
+  const { services } = useSiteContent()
   const pinRef = useRef(null)
   const trackRef = useRef(null)
   const [shift, setShift] = useState(0)
@@ -365,6 +362,11 @@ function QuoteCards({ items, copy }) {
     <li key={`${copy}-${review.name}`} className={`quotes-card tone-${index % 5}`}>
       <span className="quotes-mark" aria-hidden="true">“</span>
       <p>{review.quote}</p>
+      {review.points?.length > 0 && (
+        <ul className="quotes-points">
+          {review.points.map((point) => <li key={point}>{point}</li>)}
+        </ul>
+      )}
       <footer>
         <b>{review.initials}</b>
         <div>
@@ -393,6 +395,7 @@ function QuoteRow({ items, reverse }) {
 }
 
 function QuoteBoard() {
+  const { reviews } = useSiteContent()
   const forward = reviews
   const backward = [...reviews].reverse()
 
@@ -422,6 +425,7 @@ function QuoteBoard() {
 }
 
 export default function Home() {
+  const { guides } = useSiteContent()
   useTitle('')
   const [prompt, setPrompt] = useState(null)
   const [draft, setDraft] = useState('')
