@@ -20,6 +20,24 @@ function nextId(db, table) {
   return id
 }
 
+function ensureSeo(db) {
+  if (!db.seos) db.seos = []
+  if (!db.seq.seos) db.seq.seos = 1
+  if (!db.seo_settings) {
+    db.seo_settings = {
+      id: 1,
+      site_title: 'Web Design, Development & Marketing | Craftoweb',
+      site_description: 'Craftoweb does web design, web development, full stack development, graphic design, SEO and digital marketing.',
+      meta_keywords: 'web design, web development, full stack, SEO, digital marketing, graphic design',
+      og_image: '',
+      canonical_url: '',
+      google_analytics: '',
+      search_console: '',
+      no_index: 0,
+    }
+  }
+}
+
 function byId(rows, id) {
   return rows.find((row) => Number(row.id) === Number(id))
 }
@@ -98,12 +116,14 @@ export async function createLocalQuery() {
     }
     write(db)
   }
+  ensureSeo(db)
 
   const save = () => write(db)
 
   return async function query(sql, params = []) {
     const text = sql.replace(/\s+/g, ' ').trim()
     const published = (rows) => rows.filter((row) => Number(row.published) === 1)
+    ensureSeo(db)
 
     if (text.startsWith('SELECT COUNT(*)')) {
       const table = text.match(/FROM (\w+)/)[1]
@@ -131,9 +151,10 @@ export async function createLocalQuery() {
     if (text.startsWith('SELECT * FROM portfolio')) return [[...db.portfolio].sort((a, b) => a.sort_order - b.sort_order || a.id - b.id)]
 
     if (text.startsWith('INSERT INTO posts')) {
-      db.posts.push({ id: nextId(db, 'posts'), slug: params[0], title: params[1], excerpt: params[2], quote: params[3], body: params[4], image: params[5], tags: params[6], points: params[7], published: Number(params[8]) })
+      const id = nextId(db, 'posts')
+      db.posts.push({ id, slug: params[0], title: params[1], excerpt: params[2], quote: params[3], body: params[4], image: params[5], tags: params[6], points: params[7], published: Number(params[8]) })
       save()
-      return [[{ ok: 1 }]]
+      return [{ insertId: id }]
     }
     if (text.startsWith('UPDATE posts')) {
       const row = byId(db.posts, params[9])
@@ -147,9 +168,10 @@ export async function createLocalQuery() {
       return [[{ ok: 1 }]]
     }
     if (text.startsWith('INSERT INTO services')) {
-      db.services.push({ id: nextId(db, 'services'), slug: params[0], code: params[1], title: params[2], blurb: params[3], points: params[4], timeline: params[5], hot: Number(params[6]), sort_order: Number(params[7]), published: Number(params[8]) })
+      const id = nextId(db, 'services')
+      db.services.push({ id, slug: params[0], code: params[1], title: params[2], blurb: params[3], points: params[4], timeline: params[5], hot: Number(params[6]), sort_order: Number(params[7]), published: Number(params[8]) })
       save()
-      return [[{ ok: 1 }]]
+      return [{ insertId: id }]
     }
     if (text.startsWith('UPDATE services')) {
       const row = byId(db.services, params[9])
@@ -179,9 +201,10 @@ export async function createLocalQuery() {
       return [[{ ok: 1 }]]
     }
     if (text.startsWith('INSERT INTO portfolio')) {
-      db.portfolio.push({ id: nextId(db, 'portfolio'), slug: params[0], title: params[1], type: params[2], summary: params[3], group_name: params[4], image: params[5], points: params[6], sort_order: Number(params[7]), published: Number(params[8]) })
+      const id = nextId(db, 'portfolio')
+      db.portfolio.push({ id, slug: params[0], title: params[1], type: params[2], summary: params[3], group_name: params[4], image: params[5], points: params[6], sort_order: Number(params[7]), published: Number(params[8]) })
       save()
-      return [[{ ok: 1 }]]
+      return [{ insertId: id }]
     }
     if (text.startsWith('UPDATE portfolio')) {
       const row = byId(db.portfolio, params[9])
@@ -203,6 +226,85 @@ export async function createLocalQuery() {
       db.users.push({ id: nextId(db, 'users'), name: params[0], email: params[1], password_hash: params[2], role: params[3], created_at: new Date().toISOString() })
       save()
       return [[{ ok: 1 }]]
+    }
+    if (text.startsWith('SELECT * FROM seos WHERE seoable_type')) {
+      return [db.seos.filter((row) => row.seoable_type === params[0])]
+    }
+    if (text.startsWith('SELECT id FROM seos WHERE seoable_type')) {
+      const row = db.seos.find((item) => item.seoable_type === params[0] && Number(item.seoable_id) === Number(params[1]))
+      return [row ? [{ id: row.id }] : []]
+    }
+    if (text.startsWith('UPDATE seos SET')) {
+      const row = byId(db.seos, params[6])
+      if (row) {
+        Object.assign(row, {
+          meta_title: params[0],
+          meta_description: params[1],
+          meta_keywords: params[2],
+          og_image: params[3],
+          canonical_url: params[4],
+          no_index: Number(params[5]),
+        })
+      }
+      save()
+      return [{ ok: 1 }]
+    }
+    if (text.startsWith('INSERT INTO seos')) {
+      db.seos.push({
+        id: nextId(db, 'seos'),
+        seoable_type: params[0],
+        seoable_id: Number(params[1]),
+        meta_title: params[2],
+        meta_description: params[3],
+        meta_keywords: params[4],
+        og_image: params[5],
+        canonical_url: params[6],
+        no_index: Number(params[7]),
+      })
+      save()
+      return [{ insertId: db.seq.seos - 1 }]
+    }
+    if (text.startsWith('DELETE FROM seos')) {
+      db.seos = db.seos.filter((row) => !(row.seoable_type === params[0] && Number(row.seoable_id) === Number(params[1])))
+      save()
+      return [{ ok: 1 }]
+    }
+    if (text.startsWith('SELECT id FROM seo_settings')) {
+      return [db.seo_settings?.id ? [{ id: 1 }] : []]
+    }
+    if (text.startsWith('SELECT * FROM seo_settings')) {
+      return [[db.seo_settings].filter(Boolean)]
+    }
+    if (text.startsWith('INSERT INTO seo_settings')) {
+      db.seo_settings = {
+        id: 1,
+        site_title: params[0],
+        site_description: params[1],
+        meta_keywords: params[2],
+        og_image: params[3],
+        canonical_url: params[4],
+        google_analytics: params[5],
+        search_console: params[6],
+        no_index: Number(params[7] || 0),
+      }
+      save()
+      return [{ insertId: 1 }]
+    }
+    if (text.startsWith('UPDATE seo_settings')) {
+      db.seo_settings = {
+        ...db.seo_settings,
+        id: 1,
+        site_title: params[0],
+        site_description: params[1],
+        meta_keywords: params[2],
+        og_image: params[3],
+        canonical_url: params[4],
+        google_analytics: params[5],
+        search_console: params[6],
+        no_index: Number(params[7]),
+      }
+      save()
+      return [{ ok: 1 }]
     }
     if (text.startsWith('DELETE FROM users')) {
       db.users = db.users.filter((row) => Number(row.id) !== Number(params[0]))

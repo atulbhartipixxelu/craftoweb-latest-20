@@ -6,6 +6,7 @@ const SiteContent = createContext({
   guides,
   reviews,
   projects,
+  site: null,
   ready: false,
 })
 
@@ -15,6 +16,7 @@ export function SiteContentProvider({ children }) {
     guides,
     reviews,
     projects,
+    site: null,
     ready: false,
   })
 
@@ -29,6 +31,7 @@ export function SiteContentProvider({ children }) {
           guides: json.posts?.length ? json.posts : guides,
           reviews: json.testimonials?.length ? json.testimonials : reviews,
           projects: json.portfolio?.length ? json.portfolio : projects,
+          site: json.site || null,
           ready: true,
         })
       })

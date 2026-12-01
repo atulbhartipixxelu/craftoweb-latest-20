@@ -3620,7 +3620,32 @@ main { padding-top: 85px; }
   border-radius: 22px;
   box-shadow: 0 12px 30px #10233f0d;
 }
-.dash-form .wide, .dash-lines, .dash-actions, .dash-form .dash-check { grid-column: 1 / -1; }
+.dash-form .wide, .dash-lines, .dash-actions, .dash-form .dash-check, .seo-box { grid-column: 1 / -1; }
+.seo-box {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #e4ebf5;
+  border-radius: 16px;
+  background: #f7f9fc;
+}
+.seo-box legend { padding: 0 6px; font-weight: 750; color: #0b1f3a; }
+.seo-preview {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e6ebf3;
+}
+.seo-preview small { color: #6a7890; font-size: 12px; }
+.seo-preview strong { color: #1a0dab; font-size: 18px; font-weight: 500; }
+.seo-preview em { color: #0b7a43; font-style: normal; font-size: 13px; }
+.seo-preview p { margin: 0; color: #3c4043; font-size: 13px; line-height: 1.45; }
+.seo-box label small { color: #6a7890; font-weight: 600; }
+.seo-box label small.over { color: #9b2c2c; }
+.seo-page { max-width: 820px; }
 .dash-lines { display: grid; gap: 8px; padding: 12px; border-radius: 16px; background: #f4f7fb; }
 .dash-lines > span { font-size: 13px; font-weight: 750; }
 .dash-lines p { margin: 0; color: #66768d; font-size: 13px; }

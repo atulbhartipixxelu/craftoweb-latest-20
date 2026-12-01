@@ -101,6 +101,7 @@ function Icon({ name }) {
     testimonials: 'M5 6.5h10a3 3 0 0 1 3 3V16H8l-3 3z',
     portfolio: 'M4 6.5h16v12H4zM4 10.5h16M8 6.5V4.5h8v2',
     users: 'M12 12a3.2 3.2 0 1 0-3.2-3.2A3.2 3.2 0 0 0 12 12zM5.5 19.2a6.5 6.5 0 0 1 13 0',
+    seo: 'M11 18.5a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zM16.8 16.8 21 21',
     site: 'M5 12h14M13 6l6 6-6 6',
     out: 'M10 6H6.5v12H10M10 12h8M15 9l3 3-3 3',
   }
@@ -158,7 +159,7 @@ function initials(value = '') {
   return letters.toUpperCase() || 'C'
 }
 
-function ImageField({ value, onChange }) {
+function ImageField({ value, onChange, label = 'Image' }) {
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   const onFile = async (event) => {
@@ -182,7 +183,7 @@ function ImageField({ value, onChange }) {
   }
   return (
     <div className="dash-upload">
-      <span>Image</span>
+      <span>{label}</span>
       {value ? <img src={value} alt="" /> : <i>No image yet</i>}
       <label>
         {busy ? 'Uploading…' : value ? 'Replace image' : 'Upload image'}
@@ -190,6 +191,60 @@ function ImageField({ value, onChange }) {
       </label>
       {err && <p className="dash-error">{err}</p>}
     </div>
+  )
+}
+
+const blankSeo = {
+  meta_title: '',
+  meta_description: '',
+  meta_keywords: '',
+  og_image: '',
+  canonical_url: '',
+  no_index: false,
+}
+
+function SeoFields({ form, setForm, fallback }) {
+  const title = form.meta_title || fallback || 'Page title'
+  const description = form.meta_description || 'The meta description shows here in Google.'
+  const titleCount = String(form.meta_title || '').length
+  const descCount = String(form.meta_description || '').length
+  const set = (key) => (event) => {
+    const value = event.target.type === 'checkbox' ? event.target.checked : event.target.value
+    setForm((current) => ({ ...current, [key]: value }))
+  }
+  return (
+    <fieldset className="seo-box">
+      <legend>SEO settings</legend>
+      <div className="seo-preview">
+        <small>Google preview</small>
+        <strong>{title}</strong>
+        <em>craftoweb.com</em>
+        <p>{description}</p>
+      </div>
+      <label>
+        Meta title
+        <input maxLength={70} value={form.meta_title || ''} onChange={set('meta_title')} placeholder={fallback || 'Page title'} />
+        <small className={titleCount > 60 ? 'over' : ''}>{titleCount}/60</small>
+      </label>
+      <label>
+        Meta description
+        <textarea maxLength={180} rows={3} value={form.meta_description || ''} onChange={set('meta_description')} />
+        <small className={descCount > 160 ? 'over' : ''}>{descCount}/160</small>
+      </label>
+      <label>
+        Keywords
+        <input value={form.meta_keywords || ''} onChange={set('meta_keywords')} placeholder="web design, SEO" />
+      </label>
+      <label>
+        Canonical URL
+        <input value={form.canonical_url || ''} onChange={set('canonical_url')} placeholder="https://craftoweb.com/..." />
+      </label>
+      <ImageField label="Social image" value={form.og_image || ''} onChange={(og_image) => setForm((current) => ({ ...current, og_image }))} />
+      <label className="dash-check">
+        <input type="checkbox" checked={Boolean(form.no_index)} onChange={set('no_index')} />
+        Keep this page out of Google (noindex)
+      </label>
+    </fieldset>
   )
 }
 
@@ -207,10 +262,11 @@ function Gauge({ value, max }) {
 }
 
 const empty = {
-  posts: { title: '', slug: '', excerpt: '', quote: '', body: '', image: '', tags: [], points: [], published: true },
-  services: { title: '', slug: '', code: '', blurb: '', points: [], timeline: '', hot: false, published: true },
+  posts: { title: '', slug: '', excerpt: '', quote: '', body: '', image: '', tags: [], points: [], published: true, ...blankSeo },
+  services: { title: '', slug: '', code: '', blurb: '', points: [], timeline: '', hot: false, published: true, ...blankSeo },
   testimonials: { name: '', initials: '', role: '', kind: 'Service', quote: '', points: [], published: true },
-  portfolio: { title: '', slug: '', type: '', summary: '', group: 'work', image: '', points: [], published: true },
+  portfolio: { title: '', slug: '', type: '', summary: '', group: 'work', image: '', points: [], published: true, ...blankSeo },
+  seo: { site_title: '', site_description: '', meta_keywords: '', og_image: '', canonical_url: '', google_analytics: '', search_console: '', no_index: false },
   users: { name: '', email: '', password: '', role: 'admin' },
 }
 
@@ -256,6 +312,10 @@ export default function Dashboard() {
     setQuery('')
     setError('')
     setNotice('')
+    if (tab === 'seo') {
+      api('/api/settings/seo').then(setForm).catch((err) => setError(err.message))
+      return
+    }
     if (tab === 'overview') {
       const jobs = ['posts', 'services', 'testimonials', 'portfolio']
       if (user.role === 'superadmin') jobs.push('users')
@@ -287,10 +347,11 @@ export default function Dashboard() {
   const edit = (row) => {
     setCompose(true)
     setEditing(row.id)
+    const seo = { ...blankSeo, ...(row.seo || {}) }
     if (tab === 'posts') {
-      setForm({ ...row, excerpt: row.excerpt || row.text || '', tags: row.tags || [], points: row.points || [] })
+      setForm({ ...row, ...seo, excerpt: row.excerpt || row.text || '', tags: row.tags || [], points: row.points || [] })
     } else if (tab === 'services' || tab === 'portfolio') {
-      setForm({ ...row, points: row.points || [], group: row.group || 'work' })
+      setForm({ ...row, ...seo, points: row.points || [], group: row.group || 'work' })
     } else {
       setForm(row)
     }
@@ -307,6 +368,11 @@ export default function Dashboard() {
     }
     if (tab === 'services' || tab === 'portfolio' || tab === 'testimonials') body.points = form.points || []
     try {
+      if (tab === 'seo') {
+        await api('/api/settings/seo', { method: 'PUT', body })
+        setNotice('SEO settings saved.')
+        return
+      }
       await api(editing ? `/api/${tab}/${editing}` : `/api/${tab}`, { method: editing ? 'PUT' : 'POST', body })
       setNotice('Saved.')
       setEditing(null)
@@ -351,6 +417,7 @@ export default function Dashboard() {
     ['services', 'Services', 'services'],
     ['testimonials', 'Testimonials', 'testimonials'],
     ['portfolio', 'Portfolio', 'portfolio'],
+    ['seo', 'SEO', 'seo'],
     ...(user?.role === 'superadmin' ? [['users', 'Admins', 'users']] : []),
   ]
   const current = tabs.find(([id]) => id === tab) || tabs[0]
@@ -501,6 +568,26 @@ export default function Dashboard() {
               </div>
             </article>
           </div>
+        ) : tab === 'seo' ? (
+          <form className="dash-form seo-page" onSubmit={save}>
+            <header className="dash-head wide">
+              <div>
+                <h1>SEO</h1>
+                <p>Site-wide title, description, social image, Analytics and Search Console. Each blog, service and project also has its own SEO box.</p>
+              </div>
+            </header>
+            {error && <p className="dash-error wide">{error}</p>}
+            {notice && <p className="dash-ok wide">{notice}</p>}
+            <label className="wide">Site title<input value={form.site_title || ''} onChange={set('site_title')} /></label>
+            <label className="wide">Default description<textarea rows={3} value={form.site_description || ''} onChange={set('site_description')} /></label>
+            <label>Keywords<input value={form.meta_keywords || ''} onChange={set('meta_keywords')} /></label>
+            <label>Canonical URL<input value={form.canonical_url || ''} onChange={set('canonical_url')} placeholder="https://craftoweb.com" /></label>
+            <ImageField label="Default social image" value={form.og_image || ''} onChange={(og_image) => setForm((current) => ({ ...current, og_image }))} />
+            <label>Google Analytics ID<input value={form.google_analytics || ''} onChange={set('google_analytics')} placeholder="G-XXXXXXXX" /></label>
+            <label>Search Console code<input value={form.search_console || ''} onChange={set('search_console')} /></label>
+            <label className="dash-check"><input type="checkbox" checked={Boolean(form.no_index)} onChange={set('no_index')} /> Hide the whole website from Google</label>
+            <div className="dash-actions"><button type="submit">Save SEO settings</button></div>
+          </form>
         ) : (
           <>
             <header className="dash-head">
@@ -526,6 +613,7 @@ export default function Dashboard() {
               <label className="wide">Article<textarea rows={6} value={form.body || ''} onChange={set('body')} /></label>
               <ListingField label="Tags" hint="Shown on the blog card." items={form.tags} onChange={(tags) => setForm((current) => ({ ...current, tags }))} placeholder="SEO" />
               <ListingField label="Listing" hint="Each line is a point on the article." items={form.points} onChange={(points) => setForm((current) => ({ ...current, points }))} placeholder="Add a point" />
+              <SeoFields form={form} setForm={setForm} fallback={form.title} />
             </>
           )}
           {tab === 'services' && (
@@ -537,6 +625,7 @@ export default function Dashboard() {
               <label className="wide">Summary<textarea required rows={3} value={form.blurb || ''} onChange={set('blurb')} /></label>
               <ListingField label="Listing" hint="Each line is a point on the service page." items={form.points} onChange={(points) => setForm((current) => ({ ...current, points }))} placeholder="Add a point" />
               <label className="dash-check"><input type="checkbox" checked={Boolean(form.hot)} onChange={set('hot')} /> Most requested</label>
+              <SeoFields form={form} setForm={setForm} fallback={form.title} />
             </>
           )}
           {tab === 'testimonials' && (
@@ -563,6 +652,7 @@ export default function Dashboard() {
               <ImageField value={form.image || ''} onChange={(image) => setForm((current) => ({ ...current, image }))} />
               <label className="wide">Summary<textarea required rows={4} value={form.summary || ''} onChange={set('summary')} /></label>
               <ListingField label="Listing" hint="Each line shows on the project page." items={form.points} onChange={(points) => setForm((current) => ({ ...current, points }))} placeholder="Add a point" />
+              <SeoFields form={form} setForm={setForm} fallback={form.title} />
             </>
           )}
           {tab === 'users' && (
