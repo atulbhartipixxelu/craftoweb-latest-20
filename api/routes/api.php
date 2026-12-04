@@ -16,4 +16,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/portfolio', [ContentController::class, 'portfolio']);
     Route::get('/users', [ContentController::class, 'users']);
     Route::get('/health', [ContentController::class, 'health']);
+
+    Route::get('/settings/seo', [ContentController::class, 'seoSettings']);
+    Route::put('/settings/seo', [ContentController::class, 'updateSeoSettings']);
+    Route::get('/settings/contact', [ContentController::class, 'contactSettings']);
+    Route::put('/settings/contact', [ContentController::class, 'updateContactSettings']);
+    Route::post('/upload', [ContentController::class, 'upload']);
 });

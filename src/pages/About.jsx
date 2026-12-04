@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { stats } from '../data'
 import { PageHero, Process, useTitle } from '../components/Shared'
 
 const story = [
@@ -28,16 +27,6 @@ export default function About() {
             <li>Web development and full stack in the same team</li>
             <li>SEO and digital marketing after launch</li>
           </ul>
-        </div>
-      </section>
-      <section className="section tight">
-        <div className="container stat-cards">
-          {stats.map((item) => (
-            <article key={item.label}>
-              <strong>{item.value}</strong>
-              <span>{item.label}</span>
-            </article>
-          ))}
         </div>
       </section>
       <section className="section">
@@ -72,7 +61,6 @@ export default function About() {
               <p>SEO and digital marketing use the same pages and the same brand, so ads and search do not point at a site that looks like someone else made it.</p>
             </article>
           </div>
-          <p className="muted">Figures on this page: {stats.map((item) => item.value).join(' · ')}.</p>
           <Link className="text-link" to="/our-services">Explore what we build →</Link>
         </div>
       </section>

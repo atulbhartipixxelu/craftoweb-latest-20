@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { budgets } from '../data'
 import { useTitle } from '../components/Shared'
-import { useSiteContent } from '../content'
+import { mapEmbedSrc, useSiteContent } from '../content'
 
 const facts = [
   {
@@ -44,7 +44,8 @@ function Arrow() {
 }
 
 export default function Contact() {
-  const { services } = useSiteContent()
+  const { services, contact } = useSiteContent()
+  const mapSrc = mapEmbedSrc(contact?.map_embed, true)
   const serviceOptions = services.map((service) => service.title)
   useTitle('Contact Craftoweb')
   const [params] = useSearchParams()
@@ -212,7 +213,7 @@ export default function Contact() {
           <div className="pxc-map">
             <iframe
               title="Map"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=77.12%2C28.52%2C77.32%2C28.70&layer=mapnik"
+              src={mapSrc}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />

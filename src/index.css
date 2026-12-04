@@ -70,7 +70,7 @@ em {
   text-transform: uppercase;
   margin-bottom: 12px;
 }
-.section { padding: 88px 0; }
+.section { padding: 28px 0; }
 .section.tight { padding-top: 0; }
 .section-head, .split-head {
   display: flex;
@@ -839,7 +839,7 @@ main { padding-top: 74px; }
   .container { width: min(100% - 28px, 1500px); }
   .hero h1, .page-hero h1, .section-head h2, .cta-band h2, .split-head h2, .section h2 { font-size: 32px; }
   .hero-grid > * { min-width: 0; }
-  .section { padding: 56px 0; }
+  .section { padding: 28px 0; }
   .service-grid, .work-grid, .three, .impact-grid, .stat-cards, .office-grid, .contact-chips, .pillar-grid, .feature-grid, .steps, .tech-groups article > div, .form-row {
     grid-template-columns: 1fr;
   }

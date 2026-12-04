@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { workShots } from '../../components/Shared'
-import { useSiteContent } from '../../content'
+import { mapEmbedSrc, useSiteContent } from '../../content'
 
 const tokenKey = 'craftoweb-token'
+const apiBase = import.meta.env.VITE_API_URL || ''
 
 function authHeader() {
   const token = localStorage.getItem(tokenKey)
@@ -11,7 +12,7 @@ function authHeader() {
 }
 
 async function api(path, options = {}) {
-  const response = await fetch(path, {
+  const response = await fetch(`${apiBase}${path}`, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -102,6 +103,7 @@ function Icon({ name }) {
     portfolio: 'M4 6.5h16v12H4zM4 10.5h16M8 6.5V4.5h8v2',
     users: 'M12 12a3.2 3.2 0 1 0-3.2-3.2A3.2 3.2 0 0 0 12 12zM5.5 19.2a6.5 6.5 0 0 1 13 0',
     seo: 'M11 18.5a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zM16.8 16.8 21 21',
+    contact: 'M12 21s-6.2-5.2-6.2-10a6.2 6.2 0 0 1 12.4 0C18.2 15.8 12 21 12 21zM12 11.4a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4z',
     site: 'M5 12h14M13 6l6 6-6 6',
     out: 'M10 6H6.5v12H10M10 12h8M15 9l3 3-3 3',
   }
@@ -171,7 +173,7 @@ function ImageField({ value, onChange, label = 'Image' }) {
     try {
       const body = new FormData()
       body.append('image', file)
-      const response = await fetch('/api/upload', { method: 'POST', headers: authHeader(), body })
+      const response = await fetch(`${apiBase}/api/upload`, { method: 'POST', headers: authHeader(), body })
       const data = await response.json().catch(() => ({}))
       if (!response.ok) throw new Error(data.error || 'Upload failed')
       onChange(data.url)
@@ -267,6 +269,7 @@ const empty = {
   testimonials: { name: '', initials: '', role: '', kind: 'Service', quote: '', points: [], published: true },
   portfolio: { title: '', slug: '', type: '', summary: '', group: 'work', image: '', points: [], published: true, ...blankSeo },
   seo: { site_title: '', site_description: '', meta_keywords: '', og_image: '', canonical_url: '', google_analytics: '', search_console: '', no_index: false },
+  contact: { map_embed: '' },
   users: { name: '', email: '', password: '', role: 'admin' },
 }
 
@@ -314,6 +317,10 @@ export default function Dashboard() {
     setNotice('')
     if (tab === 'seo') {
       api('/api/settings/seo').then(setForm).catch((err) => setError(err.message))
+      return
+    }
+    if (tab === 'contact') {
+      api('/api/settings/contact').then(setForm).catch((err) => setError(err.message))
       return
     }
     if (tab === 'overview') {
@@ -373,6 +380,12 @@ export default function Dashboard() {
         setNotice('SEO settings saved.')
         return
       }
+      if (tab === 'contact') {
+        const saved = await api('/api/settings/contact', { method: 'PUT', body })
+        setForm({ map_embed: saved.map_embed || '' })
+        setNotice('Contact map saved.')
+        return
+      }
       await api(editing ? `/api/${tab}/${editing}` : `/api/${tab}`, { method: editing ? 'PUT' : 'POST', body })
       setNotice('Saved.')
       setEditing(null)
@@ -418,6 +431,7 @@ export default function Dashboard() {
     ['testimonials', 'Testimonials', 'testimonials'],
     ['portfolio', 'Portfolio', 'portfolio'],
     ['seo', 'SEO', 'seo'],
+    ['contact', 'Contact', 'contact'],
     ...(user?.role === 'superadmin' ? [['users', 'Admins', 'users']] : []),
   ]
   const current = tabs.find(([id]) => id === tab) || tabs[0]
@@ -453,7 +467,7 @@ export default function Dashboard() {
   return (
     <main className="dash">
       <aside>
-        <Link to="/" className="dash-brand" aria-label="Craftoweb home">
+        <Link to="/dashboard" className="dash-brand" aria-label="Dashboard">
           <span className="dash-logo"><img src="/logo.png" alt="Craftoweb" /></span>
         </Link>
         <p className="dash-kicker">Menu</p>
@@ -587,6 +601,26 @@ export default function Dashboard() {
             <label>Search Console code<input value={form.search_console || ''} onChange={set('search_console')} /></label>
             <label className="dash-check"><input type="checkbox" checked={Boolean(form.no_index)} onChange={set('no_index')} /> Hide the whole website from Google</label>
             <div className="dash-actions"><button type="submit">Save SEO settings</button></div>
+          </form>
+        ) : tab === 'contact' ? (
+          <form className="dash-form seo-page" onSubmit={save}>
+            <header className="dash-head wide">
+              <div>
+                <h1>Contact map</h1>
+                <p>This map is shown on the contact page. In Google Maps open the place, choose Share, then Embed a map, and paste that link here.</p>
+              </div>
+            </header>
+            {error && <p className="dash-error wide">{error}</p>}
+            {notice && <p className="dash-ok wide">{notice}</p>}
+            <label className="wide">Map embed link
+              <textarea rows={4} value={form.map_embed || ''} onChange={set('map_embed')} placeholder="https://www.google.com/maps/embed?pb=..." />
+            </label>
+            {mapEmbedSrc(form.map_embed) && (
+              <div className="dash-map">
+                <iframe title="Map preview" src={mapEmbedSrc(form.map_embed)} loading="lazy" />
+              </div>
+            )}
+            <div className="dash-actions"><button type="submit">Save map</button></div>
           </form>
         ) : (
           <>
