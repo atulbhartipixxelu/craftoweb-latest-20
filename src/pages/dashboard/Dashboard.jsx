@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { workShots } from '../../components/Shared'
+import { portfolioTypes } from '../../data'
 import { mapEmbedSrc, useSiteContent } from '../../content'
 
 const tokenKey = 'craftoweb-token'
@@ -22,7 +23,7 @@ async function api(path, options = {}) {
     body: options.body ? JSON.stringify(options.body) : undefined,
   })
   const data = await response.json().catch(() => ({}))
-  if (!response.ok) throw new Error(data.error || 'Request failed')
+  if (!response.ok) throw new Error(data.error || data.message || 'Request failed')
   return data
 }
 
@@ -156,6 +157,12 @@ function ListingField({ label, hint, items, onChange, placeholder }) {
   )
 }
 
+const defaultShot = '/studio/web-design.jpg?v=2'
+
+function portfolioShot(row) {
+  return row.image || workShots[row.type] || defaultShot
+}
+
 function initials(value = '') {
   const letters = String(value).trim().split(/\s+/).map((part) => part[0]).join('').slice(0, 2)
   return letters.toUpperCase() || 'C'
@@ -266,7 +273,7 @@ function Gauge({ value, max }) {
 const empty = {
   posts: { title: '', slug: '', excerpt: '', quote: '', body: '', image: '', tags: [], points: [], published: true, ...blankSeo },
   services: { title: '', slug: '', code: '', blurb: '', points: [], timeline: '', hot: false, published: true, ...blankSeo },
-  testimonials: { name: '', initials: '', role: '', kind: 'Service', quote: '', points: [], published: true },
+  testimonials: { name: '', initials: '', role: '', kind: 'Service', quote: '', image: '', points: [], published: true },
   portfolio: { title: '', slug: '', type: '', summary: '', group: 'work', image: '', points: [], published: true, ...blankSeo },
   seo: { site_title: '', site_description: '', meta_keywords: '', og_image: '', canonical_url: '', google_analytics: '', search_console: '', no_index: false },
   contact: { map_embed: '' },
@@ -283,10 +290,12 @@ export default function Dashboard() {
   const [library, setLibrary] = useState({ posts: [], services: [], testimonials: [], portfolio: [], users: [] })
   const [store, setStore] = useState('')
   const [query, setQuery] = useState('')
+  const [page, setPage] = useState(1)
   const [form, setForm] = useState(empty.posts)
   const [editing, setEditing] = useState(null)
   const [compose, setCompose] = useState(false)
   const wantForm = useRef(false)
+  const formRef = useRef(null)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
 
@@ -313,6 +322,7 @@ export default function Dashboard() {
   useEffect(() => {
     if (!user) return
     setQuery('')
+    setPage(1)
     setError('')
     setNotice('')
     if (tab === 'seo') {
@@ -342,7 +352,12 @@ export default function Dashboard() {
     setForm(empty[tab])
     setEditing(null)
     load()
-  }, [tab, user])
+  }, [tab, user?.id])
+
+  useEffect(() => {
+    if (!compose) return
+    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [compose, editing])
 
   if (!localStorage.getItem(tokenKey)) return <Navigate to="/dashboard/login" replace />
 
@@ -352,6 +367,8 @@ export default function Dashboard() {
   }
 
   const edit = (row) => {
+    setError('')
+    setNotice('')
     setCompose(true)
     setEditing(row.id)
     const seo = { ...blankSeo, ...(row.seo || {}) }
@@ -386,11 +403,9 @@ export default function Dashboard() {
         setNotice('Contact map saved.')
         return
       }
-      await api(editing ? `/api/${tab}/${editing}` : `/api/${tab}`, { method: editing ? 'PUT' : 'POST', body })
-      setNotice('Saved.')
-      setEditing(null)
-      setCompose(false)
-      setForm(empty[tab])
+      const saved = await api(editing ? `/api/${tab}/${editing}` : `/api/${tab}`, { method: editing ? 'PUT' : 'POST', body })
+      setNotice(editing ? 'Updated.' : 'Added to the list.')
+      if (!editing && saved?.id) setEditing(saved.id)
       load()
     } catch (err) {
       setError(err.message)
@@ -399,8 +414,16 @@ export default function Dashboard() {
 
   const remove = async (id) => {
     if (!window.confirm('Delete this item?')) return
+    setError('')
+    setNotice('')
     try {
       await api(`/api/${tab}/${id}`, { method: 'DELETE' })
+      if (editing === id) {
+        setCompose(false)
+        setEditing(null)
+        setForm(empty[tab])
+      }
+      setNotice('Deleted.')
       load()
     } catch (err) {
       setError(err.message)
@@ -409,6 +432,8 @@ export default function Dashboard() {
 
   const openSection = (id) => {
     wantForm.current = true
+    setError('')
+    setNotice('')
     if (id === tab) {
       setCompose(true)
       setEditing(null)
@@ -463,6 +488,12 @@ export default function Dashboard() {
     const hay = `${row.title || ''} ${row.name || ''} ${row.email || ''} ${row.slug || ''}`.toLowerCase()
     return hay.includes(query.trim().toLowerCase())
   })
+  const pageSize = 10
+  const paged = tab === 'portfolio' || tab === 'posts' || tab === 'testimonials'
+  const pageCount = paged ? Math.max(1, Math.ceil(shown.length / pageSize)) : 1
+  const currentPage = Math.min(page, pageCount)
+  const visible = paged ? shown.slice((currentPage - 1) * pageSize, currentPage * pageSize) : shown
+  const addLabel = { portfolio: 'Add New Portfolio', posts: 'Add New Blog', testimonials: 'Add New Testimonial' }[tab]
 
   return (
     <main className="dash">
@@ -590,8 +621,6 @@ export default function Dashboard() {
                 <p>Site-wide title, description, social image, Analytics and Search Console. Each blog, service and project also has its own SEO box.</p>
               </div>
             </header>
-            {error && <p className="dash-error wide">{error}</p>}
-            {notice && <p className="dash-ok wide">{notice}</p>}
             <label className="wide">Site title<input value={form.site_title || ''} onChange={set('site_title')} /></label>
             <label className="wide">Default description<textarea rows={3} value={form.site_description || ''} onChange={set('site_description')} /></label>
             <label>Keywords<input value={form.meta_keywords || ''} onChange={set('meta_keywords')} /></label>
@@ -601,6 +630,8 @@ export default function Dashboard() {
             <label>Search Console code<input value={form.search_console || ''} onChange={set('search_console')} /></label>
             <label className="dash-check"><input type="checkbox" checked={Boolean(form.no_index)} onChange={set('no_index')} /> Hide the whole website from Google</label>
             <div className="dash-actions"><button type="submit">Save SEO settings</button></div>
+            {error && <p className="dash-error wide">{error}</p>}
+            {notice && <p className="dash-ok wide">{notice}</p>}
           </form>
         ) : tab === 'contact' ? (
           <form className="dash-form seo-page" onSubmit={save}>
@@ -610,8 +641,6 @@ export default function Dashboard() {
                 <p>This map is shown on the contact page. In Google Maps open the place, choose Share, then Embed a map, and paste that link here.</p>
               </div>
             </header>
-            {error && <p className="dash-error wide">{error}</p>}
-            {notice && <p className="dash-ok wide">{notice}</p>}
             <label className="wide">Map embed link
               <textarea rows={4} value={form.map_embed || ''} onChange={set('map_embed')} placeholder="https://www.google.com/maps/embed?pb=..." />
             </label>
@@ -621,6 +650,8 @@ export default function Dashboard() {
               </div>
             )}
             <div className="dash-actions"><button type="submit">Save map</button></div>
+            {error && <p className="dash-error wide">{error}</p>}
+            {notice && <p className="dash-ok wide">{notice}</p>}
           </form>
         ) : (
           <>
@@ -629,14 +660,16 @@ export default function Dashboard() {
                 <h1>{current[1]}</h1>
                 <p>{tab === 'users' ? 'Create an admin or a super admin.' : 'The list is what appears on the website. Add a line for each point in the listing.'}</p>
               </div>
-              {!compose && (
+              {addLabel ? (
+                <button type="button" className="dash-add" onClick={() => openSection(tab)}>{addLabel}</button>
+              ) : !compose && (
                 <button type="button" className="dash-add" onClick={() => openSection(tab)}>Add</button>
               )}
             </header>
-            {error && <p className="dash-error">{error}</p>}
-            {notice && <p className="dash-ok">{notice}</p>}
+            {!compose && error && <p className="dash-error">{error}</p>}
+            {!compose && notice && <p className="dash-ok">{notice}</p>}
             <div className="dash-board">
-        {compose && <form className="dash-form" onSubmit={save}>
+        {compose && <form ref={formRef} className="dash-form" onSubmit={save}>
           {tab === 'posts' && (
             <>
               <label>Title<input required value={form.title || ''} onChange={set('title')} /></label>
@@ -668,6 +701,7 @@ export default function Dashboard() {
               <label>Initials<input value={form.initials || ''} onChange={set('initials')} /></label>
               <label>Role<input value={form.role || ''} onChange={set('role')} /></label>
               <label>Kind<input value={form.kind || ''} onChange={set('kind')} /></label>
+              <ImageField value={form.image || ''} onChange={(image) => setForm((current) => ({ ...current, image }))} />
               <label className="wide">Quote<textarea required rows={4} value={form.quote || ''} onChange={set('quote')} /></label>
               <ListingField label="Listing" hint="Each line shows under the quote." items={form.points} onChange={(points) => setForm((current) => ({ ...current, points }))} placeholder="Add a point" />
             </>
@@ -676,7 +710,13 @@ export default function Dashboard() {
             <>
               <label>Title<input required value={form.title || ''} onChange={set('title')} /></label>
               <label>Slug<input value={form.slug || ''} onChange={set('slug')} /></label>
-              <label>Type<input value={form.type || ''} onChange={set('type')} placeholder="Web Design" /></label>
+              <label>Type
+                <select value={form.type || ''} onChange={set('type')}>
+                  <option value="">Choose a type</option>
+                  {form.type && !portfolioTypes.includes(form.type) && <option value={form.type}>{form.type}</option>}
+                  {portfolioTypes.map((type) => <option key={type} value={type}>{type}</option>)}
+                </select>
+              </label>
               <label>Group
                 <select value={form.group || 'work'} onChange={set('group')}>
                   <option value="work">Work</option>
@@ -707,18 +747,32 @@ export default function Dashboard() {
           )}
           <div className="dash-actions">
             <button type="submit">{editing ? 'Update' : 'Add to the list'}</button>
-            <button type="button" className="dash-quiet" onClick={() => { setCompose(false); setEditing(null); setForm(empty[tab]) }}>Cancel</button>
+            <button type="button" className="dash-quiet" onClick={() => { setCompose(false); setEditing(null); setForm(empty[tab]); setError(''); setNotice('') }}>Cancel</button>
           </div>
+          {error && <p className="dash-error wide">{error}</p>}
+          {notice && <p className="dash-ok wide">{notice}</p>}
         </form>}
         <article className="dash-card">
           <header>
             <h2>{shown.length} {current[1].toLowerCase()}</h2>
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search" aria-label={`Search ${current[1]}`} />
+            <input value={query} onChange={(event) => { setQuery(event.target.value); setPage(1) }} placeholder="Search" aria-label={`Search ${current[1]}`} />
           </header>
           <ul className="dash-list">
-            {shown.map((row) => (
-              <li key={row.id}>
-                <b>{initials(row.title || row.name || row.email)}</b>
+            {visible.map((row) => (
+              <li key={row.id} className={paged ? 'has-shot' : ''}>
+                {paged ? (
+                  <img
+                    className="dash-shot"
+                    src={tab === 'portfolio' ? portfolioShot(row) : (row.image || defaultShot)}
+                    alt=""
+                    onError={(event) => {
+                      event.currentTarget.onerror = null
+                      event.currentTarget.src = defaultShot
+                    }}
+                  />
+                ) : (
+                  <b>{initials(row.title || row.name || row.email)}</b>
+                )}
                 <div>
                   <strong>{row.title || row.name || row.email}</strong>
                   <span>
@@ -737,6 +791,15 @@ export default function Dashboard() {
             ))}
             {shown.length === 0 && <li className="dash-empty">Nothing matches that search.</li>}
           </ul>
+          {paged && pageCount > 1 && (
+            <nav className="dash-pages" aria-label={`${current[1]} pages`}>
+              <button type="button" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>Previous</button>
+              {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => (
+                <button key={number} type="button" className={number === currentPage ? 'on' : ''} onClick={() => setPage(number)} aria-current={number === currentPage ? 'page' : undefined}>{number}</button>
+              ))}
+              <button type="button" disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)}>Next</button>
+            </nav>
+          )}
         </article>
             </div>
           </>

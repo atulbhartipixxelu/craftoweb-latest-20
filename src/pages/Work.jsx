@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
 import { useSiteContent } from '../content'
+import { portfolioTypes } from '../data'
 import { PageHero, WorkCard, useTitle } from '../components/Shared'
 
-const filters = ['All', 'Web Development', 'Full Stack', 'Web Design', 'Graphic Design', 'SEO', 'Digital Marketing']
+const filters = ['All', ...portfolioTypes]
 
 export default function Work() {
   useTitle('Our Work | Websites, Design & Growth')

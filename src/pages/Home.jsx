@@ -368,7 +368,7 @@ function QuoteCards({ items, copy }) {
         </ul>
       )}
       <footer>
-        <b>{review.initials}</b>
+        {review.image ? <b className="has-photo"><img src={review.image} alt="" /></b> : <b>{review.initials}</b>}
         <div>
           <strong>{review.name}</strong>
           <span>{review.role}</span>

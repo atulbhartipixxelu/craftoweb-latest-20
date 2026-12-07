@@ -6,6 +6,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 
 class ContentController extends Controller
 {
@@ -16,7 +17,7 @@ class ContentController extends Controller
         return response()->json([
             'posts' => $this->withSeo($seo, 'posts', DB::table('posts')->where('published', 1)->orderByDesc('id')->get(), 'post'),
             'services' => $this->withSeo($seo, 'services', DB::table('services')->where('published', 1)->orderBy('sort_order')->orderBy('id')->get(), 'service'),
-            'testimonials' => DB::table('testimonials')->where('published', 1)->orderBy('sort_order')->orderBy('id')->get()->map(fn ($row) => $this->review($row))->values(),
+            'testimonials' => $this->testimonialRows(true),
             'portfolio' => $this->withSeo($seo, 'portfolio', DB::table('portfolio')->where('published', 1)->orderBy('sort_order')->orderBy('id')->get(), 'project'),
             'site' => $this->site(DB::table('seo_settings')->where('id', 1)->first()),
             'contact' => $this->contactSettingsRow(),
@@ -39,9 +40,52 @@ class ContentController extends Controller
 
     public function testimonials()
     {
-        $rows = DB::table('testimonials')->orderBy('sort_order')->orderBy('id')->get();
+        return response()->json($this->testimonialRows(false));
+    }
 
-        return response()->json($rows->map(fn ($row) => $this->review($row))->values());
+    public function storeTestimonial(Request $request)
+    {
+        $data = $this->testimonialData($request);
+        if ($data['name'] === '') {
+            return response()->json(['error' => 'Add a name.'], 422);
+        }
+        if ($data['quote'] === '') {
+            return response()->json(['error' => 'Add a quote.'], 422);
+        }
+
+        $id = DB::table('testimonials')->insertGetId($data);
+
+        return response()->json($this->testimonialItem($id));
+    }
+
+    public function updateTestimonial(Request $request, int $id)
+    {
+        if (! DB::table('testimonials')->where('id', $id)->exists()) {
+            return response()->json(['error' => 'That testimonial was not found.'], 404);
+        }
+
+        $data = $this->testimonialData($request);
+        if ($data['name'] === '') {
+            return response()->json(['error' => 'Add a name.'], 422);
+        }
+        if ($data['quote'] === '') {
+            return response()->json(['error' => 'Add a quote.'], 422);
+        }
+
+        DB::table('testimonials')->where('id', $id)->update($data);
+
+        return response()->json($this->testimonialItem($id));
+    }
+
+    public function destroyTestimonial(int $id)
+    {
+        if (! DB::table('testimonials')->where('id', $id)->exists()) {
+            return response()->json(['error' => 'That testimonial was not found.'], 404);
+        }
+
+        DB::table('testimonials')->where('id', $id)->delete();
+
+        return response()->json(['ok' => true]);
     }
 
     public function portfolio()
@@ -49,6 +93,54 @@ class ContentController extends Controller
         $rows = DB::table('portfolio')->orderBy('sort_order')->orderBy('id')->get();
 
         return response()->json($this->withSeo($this->seoRows(), 'portfolio', $rows, 'project'));
+    }
+
+    public function storePortfolio(Request $request)
+    {
+        $data = $this->portfolioData($request);
+        if ($data['title'] === '') {
+            return response()->json(['error' => 'Add a title.'], 422);
+        }
+        if (DB::table('portfolio')->where('slug', $data['slug'])->exists()) {
+            return response()->json(['error' => 'That slug is already used. Change the slug and try again.'], 422);
+        }
+
+        $id = DB::table('portfolio')->insertGetId($data);
+        $this->saveSeo('portfolio', $id, $request);
+
+        return response()->json($this->portfolioItem($id));
+    }
+
+    public function updatePortfolio(Request $request, int $id)
+    {
+        if (! DB::table('portfolio')->where('id', $id)->exists()) {
+            return response()->json(['error' => 'That project was not found.'], 404);
+        }
+
+        $data = $this->portfolioData($request);
+        if ($data['title'] === '') {
+            return response()->json(['error' => 'Add a title.'], 422);
+        }
+        if (DB::table('portfolio')->where('slug', $data['slug'])->where('id', '!=', $id)->exists()) {
+            return response()->json(['error' => 'That slug is already used. Change the slug and try again.'], 422);
+        }
+
+        DB::table('portfolio')->where('id', $id)->update($data);
+        $this->saveSeo('portfolio', $id, $request);
+
+        return response()->json($this->portfolioItem($id));
+    }
+
+    public function destroyPortfolio(int $id)
+    {
+        if (! DB::table('portfolio')->where('id', $id)->exists()) {
+            return response()->json(['error' => 'That project was not found.'], 404);
+        }
+
+        DB::table('seos')->where('seoable_type', 'portfolio')->where('seoable_id', $id)->delete();
+        DB::table('portfolio')->where('id', $id)->delete();
+
+        return response()->json(['ok' => true]);
     }
 
     public function users(Request $request)
@@ -258,6 +350,56 @@ class ContentController extends Controller
         return $value;
     }
 
+    private function portfolioData(Request $request): array
+    {
+        $title = trim((string) $request->input('title', ''));
+        $slug = Str::slug(trim((string) $request->input('slug', ''))) ?: Str::slug($title) ?: 'project';
+        $points = $request->input('points', []);
+        if (! is_array($points)) {
+            $points = [];
+        }
+        $points = array_values(array_filter(array_map(fn ($point) => trim((string) $point), $points)));
+        $group = $request->input('group') === 'concept' ? 'concept' : 'work';
+
+        return [
+            'slug' => $slug,
+            'title' => $title,
+            'type' => trim((string) $request->input('type', '')),
+            'summary' => trim((string) $request->input('summary', '')),
+            'group_name' => $group,
+            'image' => trim((string) $request->input('image', '')),
+            'published' => $request->boolean('published', true) ? 1 : 0,
+            'points' => json_encode($points),
+        ];
+    }
+
+    private function portfolioItem(int $id): array
+    {
+        $row = DB::table('portfolio')->where('id', $id)->first();
+
+        return $this->withSeo($this->seoRows(), 'portfolio', collect([$row]), 'project')->first();
+    }
+
+    private function saveSeo(string $type, int $id, Request $request): void
+    {
+        $data = [
+            'meta_title' => mb_substr(trim((string) $request->input('meta_title', '')), 0, 70),
+            'meta_description' => mb_substr(trim((string) $request->input('meta_description', '')), 0, 180),
+            'meta_keywords' => mb_substr(trim((string) $request->input('meta_keywords', '')), 0, 255),
+            'og_image' => trim((string) $request->input('og_image', '')),
+            'canonical_url' => trim((string) $request->input('canonical_url', '')),
+            'no_index' => $request->boolean('no_index') ? 1 : 0,
+        ];
+        $match = ['seoable_type' => $type, 'seoable_id' => $id];
+        if (DB::table('seos')->where($match)->exists()) {
+            DB::table('seos')->where($match)->update($data);
+
+            return;
+        }
+
+        DB::table('seos')->insert([...$match, ...$data]);
+    }
+
     private function seoRows()
     {
         return DB::table('seos')->get()->groupBy('seoable_type');
@@ -311,6 +453,66 @@ class ContentController extends Controller
         ];
     }
 
+    private function testimonialRows(bool $publishedOnly)
+    {
+        $this->ensureTestimonialImage();
+        $query = DB::table('testimonials')->orderBy('sort_order')->orderBy('id');
+        if ($publishedOnly) {
+            $query->where('published', 1);
+        }
+
+        return $query->get()->map(fn ($row) => $this->review($row))->values();
+    }
+
+    private function testimonialItem(int $id): array
+    {
+        $this->ensureTestimonialImage();
+        $row = DB::table('testimonials')->where('id', $id)->first();
+
+        return $this->review($row);
+    }
+
+    private function testimonialData(Request $request): array
+    {
+        $this->ensureTestimonialImage();
+        $name = trim((string) $request->input('name', ''));
+        $initials = strtoupper(trim((string) $request->input('initials', '')));
+        if ($initials === '' && $name !== '') {
+            $initials = '';
+            foreach (preg_split('/\s+/', $name) as $part) {
+                $initials .= mb_strtoupper(mb_substr($part, 0, 1));
+            }
+        }
+        $points = $request->input('points', []);
+        if (! is_array($points)) {
+            $points = [];
+        }
+        $points = array_values(array_filter(array_map(fn ($point) => trim((string) $point), $points)));
+
+        return [
+            'name' => $name,
+            'initials' => mb_substr($initials, 0, 8),
+            'role' => trim((string) $request->input('role', '')),
+            'kind' => trim((string) $request->input('kind', '')) ?: 'Service',
+            'quote' => trim((string) $request->input('quote', '')),
+            'image' => trim((string) $request->input('image', '')),
+            'published' => $request->boolean('published', true) ? 1 : 0,
+            'points' => json_encode($points),
+        ];
+    }
+
+    private function ensureTestimonialImage(): void
+    {
+        $rows = DB::select("SHOW COLUMNS FROM `testimonials` LIKE 'image'");
+        if (count($rows) > 0) {
+            return;
+        }
+
+        Schema::table('testimonials', function (Blueprint $table) {
+            $table->string('image', 500)->nullable();
+        });
+    }
+
     private function review($row): array
     {
         return [
@@ -321,6 +523,7 @@ class ContentController extends Controller
             'kind' => $row->kind,
             'quote' => $row->quote,
             'points' => $this->list($row->points ?? null),
+            'image' => $row->image ?? '',
             'published' => (bool) $row->published,
         ];
     }

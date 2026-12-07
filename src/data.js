@@ -4,6 +4,19 @@ export const stats = [
   { value: 'Grow', label: 'SEO & marketing' },
 ]
 
+export const portfolioTypes = [
+  'Figma Design',
+  'Frontend Development',
+  'Wordpress Development',
+  'Squarspace Development',
+  'Wix Development',
+  'React Development',
+  'Laravel Development',
+  'NextJs Development',
+  'SEO',
+  'Digital Marketing',
+]
+
 export const clients = [
   'Web Design',
   'Full Stack',

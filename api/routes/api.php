@@ -13,7 +13,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/posts', [ContentController::class, 'posts']);
     Route::get('/services', [ContentController::class, 'services']);
     Route::get('/testimonials', [ContentController::class, 'testimonials']);
+    Route::post('/testimonials', [ContentController::class, 'storeTestimonial']);
+    Route::put('/testimonials/{id}', [ContentController::class, 'updateTestimonial']);
+    Route::delete('/testimonials/{id}', [ContentController::class, 'destroyTestimonial']);
     Route::get('/portfolio', [ContentController::class, 'portfolio']);
+    Route::post('/portfolio', [ContentController::class, 'storePortfolio']);
+    Route::put('/portfolio/{id}', [ContentController::class, 'updatePortfolio']);
+    Route::delete('/portfolio/{id}', [ContentController::class, 'destroyPortfolio']);
     Route::get('/users', [ContentController::class, 'users']);
     Route::get('/health', [ContentController::class, 'health']);
 
