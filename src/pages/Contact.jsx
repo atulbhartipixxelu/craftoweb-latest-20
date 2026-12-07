@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import { budgets } from '../data'
 import { useTitle } from '../components/Shared'
 import { mapEmbedSrc, useSiteContent } from '../content'
+import { SocialMarks } from '../components/Footer'
 
 const facts = [
   {
@@ -114,11 +115,7 @@ export default function Contact() {
                     </div>
                   </article>
                 ))}
-                <ul className="pxc-social">
-                  <li><Link to="/contact" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.7 3.3a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM3.2 8.6h3v12.2h-3V8.6zm5.1 0h2.9v1.7h.1c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7v7.4h-3v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5v6.7h-3V8.6z" /></svg></Link></li>
-                  <li><Link to="/contact" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M8 3.2h8A4.8 4.8 0 0 1 20.8 8v8a4.8 4.8 0 0 1-4.8 4.8H8A4.8 4.8 0 0 1 3.2 16V8A4.8 4.8 0 0 1 8 3.2zm8 1.6H8A3.2 3.2 0 0 0 4.8 8v8A3.2 3.2 0 0 0 8 19.2h8a3.2 3.2 0 0 0 3.2-3.2V8A3.2 3.2 0 0 0 16 4.8zM12 8.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 1.6A2.2 2.2 0 1 0 14.2 12 2.2 2.2 0 0 0 12 9.8zM17.4 7.3a.9.9 0 1 1-.9.9.9.9 0 0 1 .9-.9z" /></svg></Link></li>
-                  <li><Link to="/contact" aria-label="X"><svg viewBox="0 0 24 24"><path d="M14.7 4h2.4l-5.2 6 6.1 8h-4.8l-3.8-5-4.3 5H2.7l5.6-6.4L2.4 4h4.9l3.4 4.5L14.7 4zm-.8 12.6h1.3L6.2 5.3H4.8l9.1 11.3z" /></svg></Link></li>
-                </ul>
+                <SocialMarks className="pxc-social" asList />
               </div>
             </aside>
 

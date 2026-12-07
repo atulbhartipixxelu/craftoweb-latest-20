@@ -41,6 +41,7 @@ export default function App() {
       <ScrollToTop />
       <Routes>
         <Route path="dashboard/login" element={<DashLogin />} />
+        <Route path="dashboard/reset" element={<DashLogin />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route element={<Layout />}>
           <Route index element={<Home />} />

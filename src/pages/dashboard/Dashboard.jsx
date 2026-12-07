@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { workShots } from '../../components/Shared'
 import { portfolioTypes } from '../../data'
+import { socialNetworks } from '../../socials'
+import { canEdit, canView, roleById, roleOptions } from '../../roles'
 import { mapEmbedSrc, useSiteContent } from '../../content'
 
 const tokenKey = 'craftoweb-token'
@@ -27,21 +29,113 @@ async function api(path, options = {}) {
   return data
 }
 
+function PasswordField({ value, onChange, autoComplete, required }) {
+  const [shown, setShown] = useState(false)
+  return (
+    <span className="pass-field">
+      <input
+        type={shown ? 'text' : 'password'}
+        value={value}
+        autoComplete={autoComplete}
+        required={required}
+        onChange={onChange}
+      />
+      <button
+        type="button"
+        className="pass-eye"
+        aria-label={shown ? 'Hide password' : 'Show password'}
+        aria-pressed={shown}
+        onMouseDown={(event) => event.preventDefault()}
+        onClick={() => setShown((open) => !open)}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {shown ? (
+            <>
+              <path d="M3 3l18 18" />
+              <path d="M10.5 6.2A10.4 10.4 0 0 1 12 6c5.2 0 8.8 4.2 10 6a16 16 0 0 1-2.7 3.1M6.1 8.1C4.2 9.5 2.8 11.1 2 12c1.2 1.8 4.8 6 10 6 1.4 0 2.7-.3 3.9-.8" />
+              <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+            </>
+          ) : (
+            <>
+              <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" />
+              <circle cx="12" cy="12" r="2.6" />
+            </>
+          )}
+        </svg>
+      </button>
+    </span>
+  )
+}
+
 export function DashLogin() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const [params] = useSearchParams()
+  const resetToken = params.get('token') || ''
+  const [mode, setMode] = useState(resetToken ? 'reset' : 'signin')
   const [email, setEmail] = useState(() => localStorage.getItem('craftoweb-email') || '')
   const [password, setPassword] = useState('')
+  const [nextPassword, setNextPassword] = useState('')
+  const [confirm, setConfirm] = useState('')
   const [remember, setRemember] = useState(() => Boolean(localStorage.getItem('craftoweb-email')))
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState(() => location.state?.notice || '')
   const { projects } = useSiteContent()
   const latest = projects.some((item) => item.id)
     ? [...projects].sort((a, b) => Number(b.id) - Number(a.id))[0]
     : projects[projects.length - 1]
   const shot = latest?.image || workShots[latest?.type] || ''
+  const titles = {
+    signin: 'Sign in',
+    forgot: 'Forgot password',
+    sent: 'Check your email',
+    reset: 'New password',
+  }
+  const notes = {
+    signin: 'Blog posts, services, testimonials and portfolio.',
+    forgot: 'Enter the email on your account. We will send a reset link.',
+    sent: 'If that email is on the team, a reset link is on its way. It expires in 60 minutes.',
+    reset: 'Choose a new password for this account.',
+  }
+
+  const showSignIn = () => {
+    setMode('signin')
+    setError('')
+    navigate('/dashboard/login', { replace: true })
+  }
+
+  useEffect(() => {
+    if (location.state?.notice) {
+      setNotice(location.state.notice)
+      setMode('signin')
+    }
+  }, [location.state])
 
   const submit = async (event) => {
     event.preventDefault()
     setError('')
+    setNotice('')
+    if (mode === 'forgot') {
+      try {
+        await api('/api/auth/forgot', { method: 'POST', body: { email } })
+        setMode('sent')
+      } catch (err) {
+        setError(err.message)
+      }
+      return
+    }
+    if (mode === 'reset') {
+      try {
+        await api('/api/auth/reset', { method: 'POST', body: { token: resetToken, password: nextPassword, confirm } })
+        setPassword('')
+        setNextPassword('')
+        setConfirm('')
+        navigate('/dashboard/login', { replace: true, state: { notice: 'Password updated. Sign in with the new one.' } })
+      } catch (err) {
+        setError(err.message)
+      }
+      return
+    }
     if (remember) localStorage.setItem('craftoweb-email', email)
     else localStorage.removeItem('craftoweb-email')
     try {
@@ -72,23 +166,45 @@ export function DashLogin() {
         <Link to="/" className="gate-logo" aria-label="Craftoweb home">
           <span className="gate-mark"><img src="/logo.png" alt="" /></span>
         </Link>
-        <h1>Sign in</h1>
-        <p className="gate-note">Blog posts, services, testimonials and portfolio.</p>
-        <label>
-          Email
-          <input type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
-        </label>
-        <label>
-          Password
-          <input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
-        </label>
-        <label className="gate-check">
-          <input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} />
-          Remember me
-        </label>
+        <h1>{titles[mode]}</h1>
+        <p className="gate-note">{notes[mode]}</p>
+        {mode !== 'reset' && mode !== 'sent' && (
+          <label>
+            Email
+            <input type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
+          </label>
+        )}
+        {mode === 'signin' && (
+          <label>
+            Password
+            <PasswordField autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
+          </label>
+        )}
+        {mode === 'reset' && (
+          <>
+            <label>
+              New password
+              <PasswordField autoComplete="new-password" required value={nextPassword} onChange={(event) => setNextPassword(event.target.value)} />
+            </label>
+            <label>
+              Confirm new password
+              <PasswordField autoComplete="new-password" required value={confirm} onChange={(event) => setConfirm(event.target.value)} />
+            </label>
+          </>
+        )}
+        {mode === 'signin' && (
+          <div className="gate-row">
+            <label className="gate-check">
+              <input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} />
+              Remember me
+            </label>
+            <button type="button" className="gate-link" onClick={() => { setMode('forgot'); setError(''); setNotice('') }}>Forgot password?</button>
+          </div>
+        )}
         {error && <p className="dash-error">{error}</p>}
-        <button type="submit">Sign in</button>
-        <Link to="/">Back to the website</Link>
+        {notice && <p className="dash-ok">{notice}</p>}
+        {mode !== 'sent' && <button type="submit">{mode === 'forgot' ? 'Send reset link' : mode === 'reset' ? 'Update password' : 'Sign in'}</button>}
+        {mode === 'signin' ? <Link to="/">Back to the website</Link> : <button type="button" className="gate-link" onClick={showSignIn}>Back to sign in</button>}
       </form>
       </section>
     </main>
@@ -105,8 +221,11 @@ function Icon({ name }) {
     users: 'M12 12a3.2 3.2 0 1 0-3.2-3.2A3.2 3.2 0 0 0 12 12zM5.5 19.2a6.5 6.5 0 0 1 13 0',
     seo: 'M11 18.5a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zM16.8 16.8 21 21',
     contact: 'M12 21s-6.2-5.2-6.2-10a6.2 6.2 0 0 1 12.4 0C18.2 15.8 12 21 12 21zM12 11.4a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4z',
+    social: 'M8.2 14.4 13.6 17M8.2 9.6 13.6 7M8.6 12a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0zM20.2 6.6a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0zM20.2 17.4a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0z',
     site: 'M5 12h14M13 6l6 6-6 6',
     out: 'M10 6H6.5v12H10M10 12h8M15 9l3 3-3 3',
+    bell: 'M6 16.2V11a6 6 0 0 1 12 0v5.2l1.4 1.6H4.6zM10 19.2a2 2 0 0 0 4 0',
+    chevron: 'M7 10l5 5 5-5',
   }
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -274,7 +393,7 @@ const empty = {
   posts: { title: '', slug: '', excerpt: '', quote: '', body: '', image: '', tags: [], points: [], published: true, ...blankSeo },
   services: { title: '', slug: '', code: '', blurb: '', points: [], timeline: '', hot: false, published: true, ...blankSeo },
   testimonials: { name: '', initials: '', role: '', kind: 'Service', quote: '', image: '', points: [], published: true },
-  portfolio: { title: '', slug: '', type: '', summary: '', group: 'work', image: '', points: [], published: true, ...blankSeo },
+  portfolio: { title: '', slug: '', type: '', summary: '', group: 'work', image: '', assignee_id: '', points: [], published: true, ...blankSeo },
   seo: { site_title: '', site_description: '', meta_keywords: '', og_image: '', canonical_url: '', google_analytics: '', search_console: '', no_index: false },
   contact: { map_embed: '' },
   users: { name: '', email: '', password: '', role: 'admin' },
@@ -298,6 +417,10 @@ export default function Dashboard() {
   const formRef = useRef(null)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const [menu, setMenu] = useState('')
+  const [team, setTeam] = useState([])
+  const [profile, setProfile] = useState({ name: '', current_password: '', password: '', confirm: '' })
+  const toolsRef = useRef(null)
 
   useEffect(() => {
     api('/api/auth/me')
@@ -321,6 +444,10 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (!user) return
+    if (!canView(user.role, tab)) {
+      setTab('overview')
+      return
+    }
     setQuery('')
     setPage(1)
     setError('')
@@ -331,6 +458,21 @@ export default function Dashboard() {
     }
     if (tab === 'contact') {
       api('/api/settings/contact').then(setForm).catch((err) => setError(err.message))
+      return
+    }
+    if (tab === 'social') {
+      api('/api/settings/social')
+        .then((data) => setForm({ accounts: data.accounts?.length ? data.accounts : [{ name: 'LinkedIn', url: '' }] }))
+        .catch((err) => setError(err.message))
+      return
+    }
+    if (tab === 'account') {
+      setProfile({ name: user.name || '', current_password: '', password: '', confirm: '' })
+      setCompose(false)
+      return
+    }
+    if (tab === 'tasks') {
+      setCompose(false)
       return
     }
     if (tab === 'overview') {
@@ -355,9 +497,39 @@ export default function Dashboard() {
   }, [tab, user?.id])
 
   useEffect(() => {
+    if (!user || !['superadmin', 'admin'].includes(user.role)) return undefined
+    api('/api/team').then(setTeam).catch(() => {})
+    return undefined
+  }, [user?.id, user?.role])
+
+  useEffect(() => {
+    if (!user) return undefined
+    const jobs = ['posts', 'services', 'testimonials', 'portfolio']
+    if (user.role === 'superadmin') jobs.push('users')
+    let ignore = false
+    Promise.all(jobs.map((name) => api(`/api/${name}`).then((list) => [name, list])))
+      .then((pairs) => {
+        if (ignore) return
+        const next = { posts: [], services: [], testimonials: [], portfolio: [], users: [] }
+        pairs.forEach(([name, list]) => { next[name] = list })
+        setLibrary(next)
+      })
+      .catch(() => {})
+    return () => { ignore = true }
+  }, [user?.id, user?.role])
+
+  useEffect(() => {
     if (!compose) return
     formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [compose, editing])
+
+  useEffect(() => {
+    const close = (event) => {
+      if (!toolsRef.current?.contains(event.target)) setMenu('')
+    }
+    document.addEventListener('mousedown', close)
+    return () => document.removeEventListener('mousedown', close)
+  }, [])
 
   if (!localStorage.getItem(tokenKey)) return <Navigate to="/dashboard/login" replace />
 
@@ -403,10 +575,32 @@ export default function Dashboard() {
         setNotice('Contact map saved.')
         return
       }
+      if (tab === 'social') {
+        const accounts = (form.accounts || []).filter((account) => String(account.url || '').trim())
+        if (accounts.some((account) => !/^https?:\/\//i.test(String(account.url).trim()))) {
+          setError('Each account needs a full link starting with https://')
+          return
+        }
+        const saved = await api('/api/settings/social', { method: 'PUT', body: { accounts } })
+        setForm({ accounts: saved.accounts?.length ? saved.accounts : [{ name: 'LinkedIn', url: '' }] })
+        setNotice('Social accounts saved.')
+        return
+      }
       const saved = await api(editing ? `/api/${tab}/${editing}` : `/api/${tab}`, { method: editing ? 'PUT' : 'POST', body })
       setNotice(editing ? 'Updated.' : 'Added to the list.')
       if (!editing && saved?.id) setEditing(saved.id)
       load()
+      if (['posts', 'services', 'testimonials', 'portfolio'].includes(tab)) {
+        const jobs = ['posts', 'services', 'testimonials', 'portfolio']
+        if (user?.role === 'superadmin') jobs.push('users')
+        Promise.all(jobs.map((name) => api(`/api/${name}`).then((list) => [name, list])))
+          .then((pairs) => {
+            const next = { posts: [], services: [], testimonials: [], portfolio: [], users: [] }
+            pairs.forEach(([name, list]) => { next[name] = list })
+            setLibrary(next)
+          })
+          .catch(() => {})
+      }
     } catch (err) {
       setError(err.message)
     }
@@ -425,12 +619,27 @@ export default function Dashboard() {
       }
       setNotice('Deleted.')
       load()
+      if (['posts', 'services', 'testimonials', 'portfolio'].includes(tab)) {
+        const jobs = ['posts', 'services', 'testimonials', 'portfolio']
+        if (user?.role === 'superadmin') jobs.push('users')
+        Promise.all(jobs.map((name) => api(`/api/${name}`).then((list) => [name, list])))
+          .then((pairs) => {
+            const next = { posts: [], services: [], testimonials: [], portfolio: [], users: [] }
+            pairs.forEach(([name, list]) => { next[name] = list })
+            setLibrary(next)
+          })
+          .catch(() => {})
+      }
     } catch (err) {
       setError(err.message)
     }
   }
 
   const openSection = (id) => {
+    if (!canEdit(user?.role, id)) {
+      if (canView(user?.role, id)) setTab(id)
+      return
+    }
     wantForm.current = true
     setError('')
     setNotice('')
@@ -457,8 +666,9 @@ export default function Dashboard() {
     ['portfolio', 'Portfolio', 'portfolio'],
     ['seo', 'SEO', 'seo'],
     ['contact', 'Contact', 'contact'],
-    ...(user?.role === 'superadmin' ? [['users', 'Admins', 'users']] : []),
-  ]
+    ['social', 'Social', 'social'],
+    ['users', 'Admins', 'users'],
+  ].filter(([id]) => (user ? canView(user.role, id) : id !== 'users'))
   const current = tabs.find(([id]) => id === tab) || tabs[0]
   const groups = [
     ['posts', 'Blog', library.posts],
@@ -494,6 +704,26 @@ export default function Dashboard() {
   const currentPage = Math.min(page, pageCount)
   const visible = paged ? shown.slice((currentPage - 1) * pageSize, currentPage * pageSize) : shown
   const addLabel = { portfolio: 'Add New Portfolio', posts: 'Add New Blog', testimonials: 'Add New Testimonial' }[tab]
+  const editable = Boolean(user && canEdit(user.role, tab))
+  const notes = drafts.slice(0, 6)
+  const noteCount = drafts.length
+  const myTasks = library.portfolio.filter((item) => Number(item.assignee_id) === Number(user?.id))
+  const pageTitle = tab === 'tasks' ? 'My task' : tab === 'account' ? 'Edit profile' : (current?.[1] || 'Dashboard')
+
+  const saveProfile = async (event) => {
+    event.preventDefault()
+    setError('')
+    setNotice('')
+    try {
+      const saved = await api('/api/profile', { method: 'PUT', body: { ...profile, name: profile.name } })
+      setUser(saved.user)
+      localStorage.setItem('craftoweb-user', JSON.stringify(saved.user))
+      setProfile({ name: saved.user.name || '', current_password: '', password: '', confirm: '' })
+      setNotice(profile.password ? 'Password updated.' : 'Profile saved.')
+    } catch (err) {
+      setError(err.message)
+    }
+  }
 
   return (
     <main className="dash">
@@ -517,12 +747,75 @@ export default function Dashboard() {
             <b>{initials(user?.name)}</b>
             <div>
               <strong>{user?.name || 'Admin'}</strong>
-              <small>{user?.role === 'superadmin' ? 'Super admin' : 'Admin'}</small>
+              <small>{roleById(user?.role).label}</small>
             </div>
           </div>
         </div>
       </aside>
       <section>
+        <header className="dash-topbar">
+          <strong>{pageTitle}</strong>
+          <div className="dash-tools" ref={toolsRef}>
+            <div className="dash-tool">
+              <button
+                type="button"
+                className={menu === 'notes' ? 'on' : ''}
+                aria-label={`Notifications${noteCount ? `, ${noteCount} unpublished` : ''}`}
+                aria-expanded={menu === 'notes'}
+                onClick={() => setMenu((open) => (open === 'notes' ? '' : 'notes'))}
+              >
+                <Icon name="bell" />
+                {noteCount > 0 && <b>{noteCount > 9 ? '9+' : noteCount}</b>}
+              </button>
+              {menu === 'notes' && (
+                <div className="dash-pop">
+                  <p>Unpublished</p>
+                  {notes.length === 0 ? (
+                    <span className="dash-pop-empty">Nothing is waiting.</span>
+                  ) : (
+                    <ul>
+                      {notes.map((item) => (
+                        <li key={item.key}>
+                          <button type="button" onClick={() => { setTab(item.tab); setMenu('') }}>
+                            <strong>{item.title}</strong>
+                            <small>{item.label}</small>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {noteCount > notes.length && <small>{noteCount - notes.length} more unpublished</small>}
+                </div>
+              )}
+            </div>
+            <div className="dash-tool">
+              <button
+                type="button"
+                className={`dash-profile ${menu === 'profile' ? 'on' : ''}`}
+                aria-label="Profile"
+                aria-expanded={menu === 'profile'}
+                onClick={() => setMenu((open) => (open === 'profile' ? '' : 'profile'))}
+              >
+                <b>{initials(user?.name)}</b>
+                <span>
+                  <strong>{user?.name || 'Admin'}</strong>
+                  <small>{roleById(user?.role).label}</small>
+                </span>
+                <Icon name="chevron" />
+              </button>
+              {menu === 'profile' && (
+                <div className="dash-pop">
+                  <p>{user?.email}</p>
+                  <button type="button" onClick={() => { setTab('account'); setMenu('') }}>Edit profile</button>
+                  <button type="button" onClick={() => { setTab('tasks'); setMenu('') }}>My task</button>
+                  <Link to="/" onClick={() => setMenu('')}>Website</Link>
+                  <button type="button" onClick={logout}>Sign out</button>
+                </div>
+              )}
+            </div>
+          </div>
+        </header>
+        <div className="dash-body">
         {tab === 'overview' ? (
           <div className="dash-home">
             <header className="dash-welcome">
@@ -547,7 +840,7 @@ export default function Dashboard() {
                   <small>{label}</small>
                   <strong>{count}</strong>
                   <p>{note}</p>
-                  <button type="button" onClick={() => openSection(id)} aria-label={`Add ${label}`}>+</button>
+                  {canEdit(user?.role, id) && <button type="button" onClick={() => openSection(id)} aria-label={`Add ${label}`}>+</button>}
                 </article>
               ))}
             </div>
@@ -653,21 +946,134 @@ export default function Dashboard() {
             {error && <p className="dash-error wide">{error}</p>}
             {notice && <p className="dash-ok wide">{notice}</p>}
           </form>
+        ) : tab === 'social' ? (
+          <form className="dash-form seo-page" onSubmit={save}>
+            <header className="dash-head wide">
+              <div>
+                <h1>Social accounts</h1>
+                <p>Add a profile link. Saved accounts show in the footer and on the contact page.</p>
+              </div>
+            </header>
+            <div className="dash-social">
+              {(form.accounts || []).map((account, index) => (
+                <div className="dash-social-row" key={index}>
+                  <select
+                    aria-label="Network"
+                    value={account.name}
+                    onChange={(event) => {
+                      const name = event.target.value
+                      setForm((current) => ({
+                        ...current,
+                        accounts: current.accounts.map((item, itemIndex) => (itemIndex === index ? { ...item, name } : item)),
+                      }))
+                    }}
+                  >
+                    {socialNetworks.map((network) => <option key={network.name}>{network.name}</option>)}
+                  </select>
+                  <input
+                    aria-label={`${account.name} link`}
+                    value={account.url}
+                    placeholder="https://"
+                    onChange={(event) => {
+                      const url = event.target.value
+                      setForm((current) => ({
+                        ...current,
+                        accounts: current.accounts.map((item, itemIndex) => (itemIndex === index ? { ...item, url } : item)),
+                      }))
+                    }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setForm((current) => ({
+                      ...current,
+                      accounts: current.accounts.filter((_, itemIndex) => itemIndex !== index),
+                    }))}
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
+              <button
+                type="button"
+                disabled={(form.accounts || []).length >= 8}
+                onClick={() => setForm((current) => ({
+                  ...current,
+                  accounts: [...(current.accounts || []), { name: 'Instagram', url: '' }],
+                }))}
+              >
+                Add account
+              </button>
+            </div>
+            <div className="dash-actions"><button type="submit">Save social accounts</button></div>
+            {error && <p className="dash-error wide">{error}</p>}
+            {notice && <p className="dash-ok wide">{notice}</p>}
+          </form>
+        ) : tab === 'account' ? (
+          <form className="dash-form seo-page" onSubmit={saveProfile}>
+            <header className="dash-head wide">
+              <div>
+                <h1>Edit profile</h1>
+                <p>Change your name or password. Email stays the same.</p>
+              </div>
+            </header>
+            <label>Name<input required value={profile.name} onChange={(event) => setProfile((current) => ({ ...current, name: event.target.value }))} /></label>
+            <label>Email<input value={user?.email || ''} readOnly /></label>
+            <label>Current password<PasswordField value={profile.current_password} autoComplete="current-password" onChange={(event) => setProfile((current) => ({ ...current, current_password: event.target.value }))} /></label>
+            <label>New password<PasswordField value={profile.password} autoComplete="new-password" onChange={(event) => setProfile((current) => ({ ...current, password: event.target.value }))} /></label>
+            <label>Confirm new password<PasswordField value={profile.confirm} autoComplete="new-password" onChange={(event) => setProfile((current) => ({ ...current, confirm: event.target.value }))} /></label>
+            <div className="dash-actions"><button type="submit">Save profile</button></div>
+            {error && <p className="dash-error wide">{error}</p>}
+            {notice && <p className="dash-ok wide">{notice}</p>}
+          </form>
+        ) : tab === 'tasks' ? (
+          <div>
+            <header className="dash-head">
+              <div>
+                <h1>My task</h1>
+                <p>Projects assigned to {user?.name || 'you'}.</p>
+              </div>
+            </header>
+            <article className="dash-card">
+              <header><h2>{myTasks.length} {myTasks.length === 1 ? 'project' : 'projects'}</h2></header>
+              <ul className="dash-list">
+                {myTasks.map((row) => (
+                  <li key={row.id} className="has-shot">
+                    <img className="dash-shot" src={portfolioShot(row)} alt="" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = defaultShot }} />
+                    <div>
+                      <strong>{row.title}</strong>
+                      <span>{[row.type, row.summary].filter(Boolean).join(' · ')}</span>
+                    </div>
+                  </li>
+                ))}
+                {myTasks.length === 0 && <li className="dash-empty">No project is assigned to you yet.</li>}
+              </ul>
+            </article>
+          </div>
         ) : (
           <>
             <header className="dash-head">
               <div>
                 <h1>{current[1]}</h1>
-                <p>{tab === 'users' ? 'Create an admin or a super admin.' : 'The list is what appears on the website. Add a line for each point in the listing.'}</p>
+                <p>{tab === 'users' ? 'Choose a role. The note under each role says what that person can change.' : editable ? 'The list is what appears on the website. Add a line for each point in the listing.' : 'You can view this list. Your role cannot change it.'}</p>
               </div>
-              {addLabel ? (
+              {editable && (addLabel ? (
                 <button type="button" className="dash-add" onClick={() => openSection(tab)}>{addLabel}</button>
               ) : !compose && (
                 <button type="button" className="dash-add" onClick={() => openSection(tab)}>Add</button>
-              )}
+              ))}
             </header>
             {!compose && error && <p className="dash-error">{error}</p>}
             {!compose && notice && <p className="dash-ok">{notice}</p>}
+            {tab === 'users' && (
+              <ul className="dash-roles">
+                {roleOptions.map((role) => (
+                  <li key={role.id}>
+                    <strong>{role.label}</strong>
+                    <span>{role.control}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
             <div className="dash-board">
         {compose && <form ref={formRef} className="dash-form" onSubmit={save}>
           {tab === 'posts' && (
@@ -723,6 +1129,16 @@ export default function Dashboard() {
                   <option value="concept">Concept</option>
                 </select>
               </label>
+              {(user?.role === 'superadmin' || user?.role === 'admin') && (
+                <label>Assigned to
+                  <select value={form.assignee_id || ''} onChange={set('assignee_id')}>
+                    <option value="">Unassigned</option>
+                    {team.map((person) => (
+                      <option key={person.id} value={person.id}>{person.name} · {roleById(person.role).label}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
               <ImageField value={form.image || ''} onChange={(image) => setForm((current) => ({ ...current, image }))} />
               <label className="wide">Summary<textarea required rows={4} value={form.summary || ''} onChange={set('summary')} /></label>
               <ListingField label="Listing" hint="Each line shows on the project page." items={form.points} onChange={(points) => setForm((current) => ({ ...current, points }))} placeholder="Add a point" />
@@ -733,13 +1149,13 @@ export default function Dashboard() {
             <>
               <label>Name<input required value={form.name || ''} onChange={set('name')} /></label>
               <label>Email<input required type="email" value={form.email || ''} onChange={set('email')} /></label>
-              <label>Password<input required={!editing} type="password" value={form.password || ''} onChange={set('password')} /></label>
+              <label>Password<PasswordField required={!editing} value={form.password || ''} onChange={set('password')} /></label>
               <label>Role
                 <select value={form.role || 'admin'} onChange={set('role')}>
-                  <option value="admin">Admin</option>
-                  <option value="superadmin">Super admin</option>
+                  {roleOptions.map((role) => <option key={role.id} value={role.id}>{role.label}</option>)}
                 </select>
               </label>
+              <p className="dash-role-note">{roleById(form.role || 'admin').label}: {roleById(form.role || 'admin').control}</p>
             </>
           )}
           {tab !== 'users' && (
@@ -780,13 +1196,15 @@ export default function Dashboard() {
                     {tab === 'portfolio' && ((row.points || []).join(' · ') || row.summary)}
                     {tab === 'testimonials' && ((row.points || []).join(' · ') || row.quote)}
                     {tab === 'services' && ((row.points || []).join(' · ') || row.blurb)}
-                    {tab === 'users' && row.role}
+                    {tab === 'users' && `${roleById(row.role).label}. ${roleById(row.role).control}`}
                   </span>
                 </div>
-                <div>
-                  {tab !== 'users' && <button type="button" onClick={() => edit(row)}>Edit</button>}
-                  <button type="button" className="dash-quiet" onClick={() => remove(row.id)}>Delete</button>
-                </div>
+                {editable && (
+                  <div>
+                    <button type="button" onClick={() => edit(row)}>Edit</button>
+                    <button type="button" className="dash-quiet" onClick={() => remove(row.id)}>Delete</button>
+                  </div>
+                )}
               </li>
             ))}
             {shown.length === 0 && <li className="dash-empty">Nothing matches that search.</li>}
@@ -804,6 +1222,7 @@ export default function Dashboard() {
             </div>
           </>
         )}
+        </div>
       </section>
     </main>
   )

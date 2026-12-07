@@ -27,6 +27,7 @@ const SiteContent = createContext({
   projects,
   site: null,
   contact: null,
+  social: null,
   ready: false,
 })
 
@@ -38,6 +39,7 @@ export function SiteContentProvider({ children }) {
     projects,
     site: null,
     contact: null,
+    social: null,
     ready: false,
   })
 
@@ -55,6 +57,7 @@ export function SiteContentProvider({ children }) {
           projects: json.portfolio?.length ? json.portfolio : projects,
           site: json.site || null,
           contact: json.contact || null,
+          social: Array.isArray(json.social) ? json.social : null,
           ready: true,
         })
       })

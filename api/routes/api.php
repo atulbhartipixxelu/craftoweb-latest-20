@@ -5,7 +5,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ContentController;
 
 Route::post('/auth/login', [AuthController::class, 'login']);
+Route::post('/auth/forgot', [AuthController::class, 'forgot']);
+Route::post('/auth/reset', [AuthController::class, 'reset']);
 Route::get('/auth/me', [AuthController::class, 'me'])->middleware('auth:sanctum');
+Route::put('/profile', [AuthController::class, 'updateProfile'])->middleware('auth:sanctum');
 
 Route::get('/content', [ContentController::class, 'index']);
 
@@ -20,12 +23,18 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/portfolio', [ContentController::class, 'storePortfolio']);
     Route::put('/portfolio/{id}', [ContentController::class, 'updatePortfolio']);
     Route::delete('/portfolio/{id}', [ContentController::class, 'destroyPortfolio']);
+    Route::get('/team', [ContentController::class, 'team']);
     Route::get('/users', [ContentController::class, 'users']);
+    Route::post('/users', [ContentController::class, 'storeUser']);
+    Route::put('/users/{id}', [ContentController::class, 'updateUser']);
+    Route::delete('/users/{id}', [ContentController::class, 'destroyUser']);
     Route::get('/health', [ContentController::class, 'health']);
 
     Route::get('/settings/seo', [ContentController::class, 'seoSettings']);
     Route::put('/settings/seo', [ContentController::class, 'updateSeoSettings']);
     Route::get('/settings/contact', [ContentController::class, 'contactSettings']);
     Route::put('/settings/contact', [ContentController::class, 'updateContactSettings']);
+    Route::get('/settings/social', [ContentController::class, 'socialSettings']);
+    Route::put('/settings/social', [ContentController::class, 'updateSocialSettings']);
     Route::post('/upload', [ContentController::class, 'upload']);
 });
