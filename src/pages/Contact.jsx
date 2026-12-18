@@ -5,6 +5,8 @@ import { useTitle } from '../components/Shared'
 import { mapEmbedSrc, useSiteContent } from '../content'
 import { SocialMarks } from '../components/Footer'
 
+const apiBase = import.meta.env.VITE_API_URL || ''
+
 const facts = [
   {
     title: 'Email',
@@ -52,6 +54,8 @@ export default function Contact() {
   const [params] = useSearchParams()
   const career = params.get('topic') === 'career'
   const [sent, setSent] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
   const [form, setForm] = useState({
     first: '',
     last: '',
@@ -60,6 +64,7 @@ export default function Contact() {
     services: career ? [] : ['Web Development'],
     budget: 'Not sure yet',
     message: career ? 'I would like to apply.' : '',
+    website: '',
   })
 
   const set = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.value }))
@@ -121,12 +126,37 @@ export default function Contact() {
 
             <form
               className="pxc-form"
-              onSubmit={(event) => {
+              onSubmit={async (event) => {
                 event.preventDefault()
-                setSent(true)
+                setError('')
+                setBusy(true)
+                try {
+                  const response = await fetch(`${apiBase}/api/contact`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify(form),
+                  })
+                  const data = await response.json().catch(() => ({}))
+                  if (!response.ok) throw new Error(data.message || 'Could not send. Please email info@craftoweb.com.')
+                  setSent(true)
+                } catch (err) {
+                  setError(err.message)
+                } finally {
+                  setBusy(false)
+                }
               }}
             >
-              {sent ? (
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="one-time-code"
+                aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px' }}
+                value={form.website}
+                onChange={set('website')}
+              />
+                            {sent ? (
                 <p className="form-ok">
                   Thanks {form.first || 'there'}. We have your note and will reply within one business day.
                 </p>
@@ -193,8 +223,9 @@ export default function Contact() {
                     <label htmlFor="pxc-message">Message <span>(required)</span></label>
                     <textarea id="pxc-message" required placeholder="Type here.." rows={5} value={form.message} onChange={set('message')} />
                   </div>
+                  {error && <p role="alert" style={{ color: '#b42318' }}>{error}</p>}
                   <div className="pxc-submit">
-                    <button type="submit">Submit <Arrow /></button>
+                    <button type="submit" disabled={busy}>{busy ? 'Sending...' : 'Submit'} <Arrow /></button>
                   </div>
                 </>
               )}

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ContentController;
+use App\Http\Controllers\ContactController;
 
 Route::post('/auth/login', [AuthController::class, 'login']);
 Route::post('/auth/forgot', [AuthController::class, 'forgot']);
@@ -11,6 +12,7 @@ Route::get('/auth/me', [AuthController::class, 'me'])->middleware('auth:sanctum'
 Route::put('/profile', [AuthController::class, 'updateProfile'])->middleware('auth:sanctum');
 
 Route::get('/content', [ContentController::class, 'index']);
+Route::post('/contact', [ContactController::class, 'store']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/posts', [ContentController::class, 'posts']);

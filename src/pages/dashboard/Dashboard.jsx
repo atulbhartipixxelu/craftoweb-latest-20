@@ -223,6 +223,7 @@ function Icon({ name }) {
     contact: 'M12 21s-6.2-5.2-6.2-10a6.2 6.2 0 0 1 12.4 0C18.2 15.8 12 21 12 21zM12 11.4a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4z',
     social: 'M8.2 14.4 13.6 17M8.2 9.6 13.6 7M8.6 12a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0zM20.2 6.6a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0zM20.2 17.4a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0z',
     site: 'M5 12h14M13 6l6 6-6 6',
+    mail: 'M4 6.5h16v11H4zM4 7l8 6 8-6',
     out: 'M10 6H6.5v12H10M10 12h8M15 9l3 3-3 3',
     bell: 'M6 16.2V11a6 6 0 0 1 12 0v5.2l1.4 1.6H4.6zM10 19.2a2 2 0 0 0 4 0',
     chevron: 'M7 10l5 5 5-5',
@@ -741,7 +742,8 @@ export default function Dashboard() {
           ))}
         </nav>
         <div className="dash-side-foot">
-          <Link to="/"><Icon name="site" /> Website</Link>
+          <a href="https://mail.hostinger.com/auth/login?redirect=/0/mailboxes/INBOX" target="_blank" rel="noopener noreferrer"><Icon name="mail" /> Webmail</a>
+          <Link to="/"><Icon name="site" /> Website</Link>          
           <button type="button" onClick={logout}><Icon name="out" /> Sign out</button>
           <div className="dash-user">
             <b>{initials(user?.name)}</b>
