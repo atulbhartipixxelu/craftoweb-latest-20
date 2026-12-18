@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ContactAdminMail;
+use App\Mail\ContactCustomerMail;
 use App\Models\Enquiry;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -12,7 +14,7 @@ class ContactController extends Controller
     {
         // Bots hidden field bhar dete hain. Insaan nahi.
         if ($request->filled('website')) {
-            return response()->json(['Boat is working' => true]);
+            return response()->json(['ok' => true]);
         }
 
         $data = $request->validate([
@@ -39,32 +41,33 @@ class ContactController extends Controller
             'message' => $data['message'],
         ]);
 
-        $body = "New enquiry from the website\n\n"
-            ."Name: {$name}\n"
-            ."Email: {$data['email']}\n"
-            ."Phone: ".($data['phone'] ?? '-')."\n"
-            ."Services: ".($services ?: '-')."\n"
-            ."Budget: ".($data['budget'] ?? '-')."\n\n"
-            ."Message:\n{$data['message']}\n";
+        // Mail templates ke liye data
+        $mailData = [
+            'name' => $name,
+            'email' => $data['email'],
+            'phone' => $data['phone'] ?? '',
+            'service' => $services,
+            'budget' => $data['budget'] ?? '',
+            'message' => $data['message'],
+        ];
 
+        // 1) Team ko notification
         $mailed = false;
         try {
-            Mail::raw($body, function ($message) use ($data, $name) {
-                $from = (string) config('mail.from.address');
-                if ($from === '' || str_ends_with($from, 'example.com')) {
-                    $from = 'info@craftoweb.com';
-                }
-                $message->from($from, 'Craftoweb Website')
-                    ->to('info@craftoweb.com')
-                    ->replyTo($data['email'], $name)
-                    ->subject('New enquiry from '.$name);
-            });
+            Mail::to('info@craftoweb.com')->send(new ContactAdminMail($mailData));
             $mailed = true;
         } catch (\Throwable $exception) {
             report($exception);
         }
 
         $enquiry->update(['mailed' => $mailed]);
+
+        // 2) Customer ko auto-reply (fail ho to bhi form success rahe)
+        try {
+            Mail::to($data['email'])->send(new ContactCustomerMail($mailData));
+        } catch (\Throwable $exception) {
+            report($exception);
+        }
 
         return response()->json(['ok' => true]);
     }

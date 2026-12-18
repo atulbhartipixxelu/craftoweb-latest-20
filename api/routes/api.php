@@ -12,7 +12,7 @@ Route::get('/auth/me', [AuthController::class, 'me'])->middleware('auth:sanctum'
 Route::put('/profile', [AuthController::class, 'updateProfile'])->middleware('auth:sanctum');
 
 Route::get('/content', [ContentController::class, 'index']);
-Route::post('/contact', [ContactController::class, 'store']);
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,15');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/posts', [ContentController::class, 'posts']);
