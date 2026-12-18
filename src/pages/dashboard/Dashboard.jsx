@@ -5,6 +5,7 @@ import { portfolioTypes } from '../../data'
 import { socialNetworks } from '../../socials'
 import { canEdit, canView, roleById, roleOptions } from '../../roles'
 import { mapEmbedSrc, useSiteContent } from '../../content'
+import NotificationBell from '../../components/NotificationBell'
 
 const tokenKey = 'craftoweb-token'
 const apiBase = import.meta.env.VITE_API_URL || ''
@@ -759,16 +760,7 @@ export default function Dashboard() {
           <strong>{pageTitle}</strong>
           <div className="dash-tools" ref={toolsRef}>
             <div className="dash-tool">
-              <button
-                type="button"
-                className={menu === 'notes' ? 'on' : ''}
-                aria-label={`Notifications${noteCount ? `, ${noteCount} unpublished` : ''}`}
-                aria-expanded={menu === 'notes'}
-                onClick={() => setMenu((open) => (open === 'notes' ? '' : 'notes'))}
-              >
-                <Icon name="bell" />
-                {noteCount > 0 && <b>{noteCount > 9 ? '9+' : noteCount}</b>}
-              </button>
+              <NotificationBell />
               {menu === 'notes' && (
                 <div className="dash-pop">
                   <p>Unpublished</p>

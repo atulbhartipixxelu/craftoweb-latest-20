@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ContentController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\EnquiryController;
 
 Route::post('/auth/login', [AuthController::class, 'login']);
 Route::post('/auth/forgot', [AuthController::class, 'forgot']);
@@ -39,4 +40,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/settings/social', [ContentController::class, 'socialSettings']);
     Route::put('/settings/social', [ContentController::class, 'updateSocialSettings']);
     Route::post('/upload', [ContentController::class, 'upload']);
+
+    Route::get('/admin/enquiries', [EnquiryController::class, 'index']);
+    Route::post('/admin/enquiries/{enquiry}/read', [EnquiryController::class, 'markRead']);
+    Route::post('/admin/enquiries/{enquiry}/reply', [EnquiryController::class, 'reply'])->middleware('throttle:20,1');
 });

@@ -4350,3 +4350,50 @@ main { padding-top: 85px; }
   .dash-list li.has-shot { grid-template-columns: 84px minmax(0, 1fr); }
   .dash-list div:last-child, .dash-card em { grid-column: 2; }
 }
+
+
+.nb-wrap{position:relative}
+.nb-btn{position:relative;width:42px;height:42px;border-radius:12px;border:1px solid #f1d27a;background:#fff6dc;color:#0f1f3d;display:grid;place-items:center;cursor:pointer}
+.nb-badge{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e5322d;color:#fff;font:700 11px/16px Inter,Arial,sans-serif;text-align:center;border:2px solid #fff;box-sizing:border-box}
+
+.nb-panel{position:absolute;right:0;top:calc(100% + 10px);width:380px;max-width:calc(100vw - 24px);background:#fff;border:1px solid #e6eaf2;border-radius:14px;box-shadow:0 18px 50px rgba(15,31,61,.18);z-index:60;overflow:hidden}
+.nb-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #e6eaf2;font-weight:700;color:#0f1f3d}
+.nb-head span{font-size:12px;font-weight:600;color:#7a869c}
+.nb-list{max-height:420px;overflow-y:auto}
+.nb-empty{padding:28px;text-align:center;color:#7a869c}
+
+.nb-item{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;border-bottom:1px solid #f0f2f7;background:#fff;text-align:left;cursor:pointer;font-family:inherit}
+.nb-item:hover{background:#fffaf0}
+.nb-av{flex:0 0 38px;height:38px;border-radius:50%;background:#fdf3d6;color:#b87f00;display:grid;place-items:center;font-size:13px;font-weight:700}
+.nb-body{min-width:0;flex:1}
+.nb-row{display:flex;justify-content:space-between;gap:8px}
+.nb-name{font-size:14px;color:#0f1f3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nb-time{font-size:12px;color:#7a869c;white-space:nowrap}
+.nb-msg{margin:2px 0 0;font-size:13px;color:#5b6780;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nb-dot{flex:0 0 9px;height:9px;border-radius:50%;background:#e5322d}
+
+/* UNREAD = bold, READ = normal. Ulta chahiye to in dono blocks ke 700 aur 400 aapas me badal do */
+.nb-item.is-unread .nb-name,.nb-item.is-unread .nb-msg{font-weight:700;color:#0f1f3d}
+.nb-item.is-read .nb-name,.nb-item.is-read .nb-msg{font-weight:400}
+
+.nb-overlay{position:fixed;inset:0;background:rgba(15,31,61,.55);display:grid;place-items:center;padding:16px;z-index:100}
+.nb-modal{width:560px;max-width:100%;max-height:92vh;overflow-y:auto;background:#fff;border-radius:16px;padding:22px 24px;box-shadow:0 30px 80px rgba(15,31,61,.35);border-top:5px solid #e9a50c}
+.nb-mhead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.nb-mhead h3{margin:0;font-size:20px;color:#0f1f3d}
+.nb-x{margin-left:auto;border:0;background:#f4f6fb;width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;color:#0f1f3d}
+.nb-tag{display:inline-block;margin-top:3px;padding:2px 9px;border-radius:999px;background:#e5f6ec;color:#17804a;font-size:11px;font-weight:600}
+.nb-info{margin:0 0 14px}
+.nb-info div{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid #eef1f6;font-size:14px}
+.nb-info dt{width:90px;flex:none;color:#7a869c;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;padding-top:2px}
+.nb-info dd{margin:0;color:#0f1f3d;word-break:break-word}
+.nb-info a{color:#0f1f3d}
+.nb-msgbox{padding:14px 16px;background:#f4f6fb;border-left:4px solid #e9a50c;border-radius:8px;margin-bottom:18px}
+.nb-msgbox span{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7a869c}
+.nb-msgbox p{margin:6px 0 0;white-space:pre-wrap;color:#3d4a63;line-height:1.65;font-size:14px}
+.nb-reply h4{margin:0 0 8px;color:#0f1f3d}
+.nb-reply input,.nb-reply textarea{width:100%;box-sizing:border-box;margin-bottom:10px;padding:11px 12px;border:1px solid #d9dfeb;border-radius:10px;font:inherit;font-size:14px}
+.nb-reply input:focus,.nb-reply textarea:focus{outline:2px solid #f1d27a;border-color:#e9a50c}
+.nb-reply button{padding:11px 24px;border:0;border-radius:999px;background:linear-gradient(135deg,#f6c445,#e9a50c);color:#0f1f3d;font-weight:700;cursor:pointer}
+.nb-reply button:disabled{opacity:.6;cursor:wait}
+.nb-err{color:#b42318;margin:0 0 10px;font-size:14px}
+.nb-ok{padding:12px 14px;background:#e5f6ec;color:#17804a;border-radius:10px;font-weight:600}
