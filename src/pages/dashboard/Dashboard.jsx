@@ -6,6 +6,7 @@ import { socialNetworks } from '../../socials'
 import { canEdit, canView, roleById, roleOptions } from '../../roles'
 import { mapEmbedSrc, useSiteContent } from '../../content'
 import NotificationBell from '../../components/NotificationBell'
+import ContactMailList from '../../components/ContactMailList'
 
 const tokenKey = 'craftoweb-token'
 const apiBase = import.meta.env.VITE_API_URL || ''
@@ -437,7 +438,7 @@ export default function Dashboard() {
   }, [navigate])
 
   const load = () => {
-    if (tab === 'overview' || (tab === 'users' && user?.role !== 'superadmin')) return
+    if (tab === 'overview' || tab === 'contactmail' || (tab === 'users' && user?.role !== 'superadmin')) return
     setError('')
     api(`/api/${tab}`)
       .then(setRows)
@@ -670,8 +671,9 @@ export default function Dashboard() {
     ['contact', 'Contact', 'contact'],
     ['social', 'Social', 'social'],
     ['users', 'Admins', 'users'],
+    ['enquiries', 'Enquiries', 'enquiries'],
   ].filter(([id]) => (user ? canView(user.role, id) : id !== 'users'))
-  const current = tabs.find(([id]) => id === tab) || tabs[0]
+  const current = tabs.find(([id]) => id === tab) || (tab === 'contactmail' ? ['contactmail', 'Contact Mail', 'mail'] : tabs[0])
   const groups = [
     ['posts', 'Blog', library.posts],
     ['services', 'Services', library.services],
@@ -743,6 +745,11 @@ export default function Dashboard() {
           ))}
         </nav>
         <div className="dash-side-foot">
+          {canView(user?.role, 'contactmail') && (
+            <button type="button" className={tab === 'contactmail' ? 'on' : ''} onClick={() => setTab('contactmail')}>
+              <Icon name="mail" /> Contact Mail
+            </button>
+          )}
           <a href="https://mail.hostinger.com/auth/login?redirect=/0/mailboxes/INBOX" target="_blank" rel="noopener noreferrer"><Icon name="mail" /> Webmail</a>
           <Link to="/"><Icon name="site" /> Website</Link>          
           <button type="button" onClick={logout}><Icon name="out" /> Sign out</button>
@@ -754,6 +761,7 @@ export default function Dashboard() {
             </div>
           </div>
         </div>
+        
       </aside>
       <section>
         <header className="dash-topbar">
@@ -810,7 +818,9 @@ export default function Dashboard() {
           </div>
         </header>
         <div className="dash-body">
-        {tab === 'overview' ? (
+        {tab === 'contactmail' ? (
+          <ContactMailList />
+        ) : tab === 'overview' ? (
           <div className="dash-home">
             <header className="dash-welcome">
               <div>

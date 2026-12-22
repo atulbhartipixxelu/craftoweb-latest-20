@@ -33,11 +33,11 @@ export const roleOptions = [
 
 const roleAccess = {
   superadmin: {
-    view: ['overview', 'posts', 'services', 'testimonials', 'portfolio', 'seo', 'contact', 'social', 'users'],
+    view: ['overview', 'posts', 'services', 'testimonials', 'portfolio', 'seo', 'contact', 'contactmail', 'social', 'users'],
     edit: ['posts', 'services', 'testimonials', 'portfolio', 'seo', 'contact', 'social', 'users'],
   },
   admin: {
-    view: ['overview', 'posts', 'services', 'testimonials', 'portfolio', 'seo', 'contact', 'social'],
+    view: ['overview', 'posts', 'services', 'testimonials', 'portfolio', 'seo', 'contact','contactmail', 'social'],
     edit: ['posts', 'services', 'testimonials', 'portfolio', 'seo', 'contact', 'social'],
   },
   developer: {
@@ -53,7 +53,7 @@ const roleAccess = {
     edit: ['services', 'portfolio'],
   },
   bdm: {
-    view: ['overview', 'posts', 'services', 'testimonials', 'portfolio', 'contact', 'social'],
+    view: ['overview', 'posts', 'services', 'testimonials', 'portfolio', 'contact', 'contactmail', 'social'],
     edit: ['testimonials', 'contact', 'social'],
   },
 }

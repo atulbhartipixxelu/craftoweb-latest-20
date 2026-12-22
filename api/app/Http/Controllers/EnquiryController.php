@@ -14,7 +14,23 @@ class EnquiryController extends Controller
     {
         return response()->json([
             'unread' => Enquiry::whereNull('read_at')->count(),
-            'items' => Enquiry::latest()->limit(30)->get()->map(fn ($e) => $this->format($e)),
+            'total' => Enquiry::count(),
+            'items' => Enquiry::latest()->limit(min(max(request()->integer('limit', 30), 1), 200))->get()->map(fn ($e) => $this->format($e)),
+        ]);
+    }
+
+    // Ek ya zyada enquiries delete karo
+    public function destroyMany(Request $request)
+    {
+        $data = $request->validate([
+            'ids' => 'required|array|min:1|max:200',
+            'ids.*' => 'integer',
+        ]);
+
+        Enquiry::whereIn('id', $data['ids'])->delete();
+
+        return response()->json([
+            'unread' => Enquiry::whereNull('read_at')->count(),
         ]);
     }
 

@@ -13,7 +13,7 @@ Route::get('/auth/me', [AuthController::class, 'me'])->middleware('auth:sanctum'
 Route::put('/profile', [AuthController::class, 'updateProfile'])->middleware('auth:sanctum');
 
 Route::get('/content', [ContentController::class, 'index']);
-Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,15');
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:15,15');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/posts', [ContentController::class, 'posts']);
@@ -44,4 +44,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/admin/enquiries', [EnquiryController::class, 'index']);
     Route::post('/admin/enquiries/{enquiry}/read', [EnquiryController::class, 'markRead']);
     Route::post('/admin/enquiries/{enquiry}/reply', [EnquiryController::class, 'reply'])->middleware('throttle:20,1');
+    Route::post('/admin/enquiries/delete', [EnquiryController::class, 'destroyMany']);
 });
