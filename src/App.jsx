@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Services from './pages/Services'
 import ServiceDetail from './pages/ServiceDetail'
+import Reviews from './pages/Reviews'
 import Work from './pages/Work'
 import ProjectDetail from './pages/ProjectDetail'
 import Contact from './pages/Contact'
@@ -48,6 +49,7 @@ export default function App() {
           <Route path="about-us" element={<About />} />
           <Route path="our-services" element={<Services />} />
           <Route path="services/:slug" element={<ServiceDetail />} />
+          <Route path="reviews" element={<Reviews />} />
           <Route path="case-studies" element={<Work />} />
           <Route path="case-studies/:slug" element={<ProjectDetail />} />
           <Route path="contact" element={<Contact />} />

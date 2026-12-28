@@ -289,7 +289,7 @@ export default function Header() {
             </div>
           </div>
           <NavLink to="/guides">Blog</NavLink>
-          <NavLink to="/#reviews">Reviews</NavLink>
+          <NavLink to="/reviews">Reviews</NavLink>
           <NavLink to="/contact">Contact Us</NavLink>
         </nav>
         <div className="header-tools">
@@ -336,7 +336,7 @@ export default function Header() {
               <Chevron />
             </button>
             <Link to="/guides" onClick={close}><strong>Blog</strong></Link>
-            <Link to="/#reviews" onClick={close}><strong>Reviews</strong></Link>
+            <Link to="/reviews" onClick={close}><strong>Reviews</strong></Link>
             <Link to="/contact" onClick={close}><strong>Contact Us</strong></Link>
             <button
               className="btn drawer-cta"

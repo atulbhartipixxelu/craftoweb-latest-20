@@ -8,6 +8,7 @@ import { openCallback } from './Logo'
 const studioLinks = [
   ['About us', '/about-us'],
   ['Work', '/case-studies'],
+  ['Reviews', '/reviews'],
   ['Technologies', '/technologies'],
   ['Guides', '/guides'],
   ['Careers', '/careers'],

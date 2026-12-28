@@ -1,0 +1,33 @@
+﻿/* Fictional examples for the empty or seeded dashboard. */
+const examples = [
+  ['Mira Sen','Director of Admissions','Willowmere Academy','WA','Families used to call us to find out when they could visit. Now they can see the next open morning, choose a time and reserve a place from the same page. **Our first tour filled up in a week.** Even the teachers have started sharing the link with parents.'],
+  ['Leo Park','Founder','Forma Kiln','FK','You kept all the little details that make our pottery feel handmade. **The shop finally feels like our studio.**'],
+  ['Jia Rao','Editor','Paper Kite Review','PK','We publish every Friday. Before the redesign, laying out a photo essay took most of Thursday. **Now I can do it over breakfast.**'],
+  ['Ben Lake','Operations Lead','Hearthline Homes','HH','Our floor plans were hard to read on a phone. The new gallery lets buyers compare two layouts and send their favourite to us. **We know what they want before the first call.**'],
+  ['Tara Shah','Creative Director','Ribbonfield','RF','The team took a sketch from my notebook and turned it into **a brand I recognise from across the room.**'],
+  ['Ali Roy','Owner','Rowan & Rye','RR','The menu changes every morning. Being able to update it from the counter is **exactly what we needed.**'],
+  ['Isa Reed','Programme Manager','Fieldnote Arts','FA','A visitor can filter events by age, date and venue without starting over. We watched a parent book three workshops on her phone at the opening. **That was the moment it clicked.**'],
+  ['Dev Kaur','Co-founder','Oakpath Tools','OT','The product pages answer the questions we hear every day. **Fewer emails, happier customers.**'],
+  ['Amal Das','Coordinator','Sunward Trust','ST','We needed a donation form that worked on older phones. The team tested it with our volunteers and simplified every step. **Nobody needs a walkthrough anymore.**'],
+  ['Nia Hall','Principal','Elmbridge Learning','EL','The new website feels like a walk through our classrooms. **Our students are the first thing visitors see,** and that matters to us.'],
+  ['Sam Gill','Director','Morrow Lane','ML','We had six years of articles and a lot of broken links. Everything moved across safely. **Even our oldest guides are easy to find.**'],
+  ['Aya Khan','Founder','Pebblepost','PP','**Every screen has a purpose.** Our customers can send a gift in less time than it takes to pick a card.'],
+  ['Jon Grey','Head of Sales','Harbourline Works','HW','We sent over a spreadsheet with hundreds of parts. The team turned it into a catalogue that lets installers find a compatible part by model number. **It has changed how we handle orders.**'],
+  ['Dia Shah','Architect','Pinefold Studio','PS','The photos have room to breathe. **It feels like opening a printed portfolio.**'],
+  ['Noah Jain','Manager','Meadow Rail','MR','We needed separate booking paths for schools and families. They tested both with real visitors before launch. **The difference shows.**'],
+  ['Ria Lal','Director','Juneberry House','JH','From the first conversation we felt heard. The new site captures the quiet feeling of the house, and **guests can book directly.**'],
+  ['Eli Rao','Founder','Orbit Loom','OL','Our customers can finally see how the fabric falls in motion. **Those little video previews make the collection.**'],
+  ['Ari Lane','Managing Director','Northbeam Studio','','Thank you for getting every detail right. **The new site looks beautiful.**'],
+  ['Ravi Bell','Director','Westfold Press','WP','Readers can move from a book to its author and discover the rest of the series. **Our backlist has a new audience.**'],
+  ['Mina Cole','Designer','Tidepaper','TP','A thoughtful handover, a clear guide and **a site we can run ourselves.**'],
+  ['Lena Ray','Director','Bloomstep','','We worked together through two busy launches. Whenever plans changed, the team explained what we could still ship and when. **They kept both launches on time.**'],
+  ['Kim Das','Marketing Lead','Fable Yard','','**Clear advice and lovely work.** We are already planning our next campaign together.'],
+  ['Samira Lee','Product Lead','Parcelmint','','Our checkout used to ask for information we never used. Cutting those fields made the biggest difference. **Ordering feels effortless now.**'],
+  ['Ana Penn','Owner','Clay Orchard','','I can add a workshop, update the dates and close bookings without calling anyone. **That independence is priceless.**'],
+  ['Max Reed','Founder','Brookframe','','We have worked with the team for two years. **They still ask good questions** before suggesting a change.'],
+  ['Ava Lin','Partnerships Lead','Coastfold','','Each partner has a page they can share with their community. The new map brings them all together. **For the first time our network is visible.**'],
+  ['Neil Ford','Programme Director','Storypark Lab','','We had a tight deadline before the festival. The schedule went live early, and we could move a session between venues in seconds. **It made opening night much easier.**'],
+  ['Anya Bose','Co-founder','Brightfern','','What stayed with us was the care after launch. The team watched how visitors used the site and helped us fix a confusing step. **That follow-up made all the difference.**'],
+]
+
+export const sampleReviews = examples.map(([name, role, kind, logo, quote]) => ({ name, role, kind, logo, quote }))
