@@ -1,0 +1,134 @@
+.folio-banner {
+  --bar: 85px;
+  --stage: calc(100svh - var(--bar));
+  --unit: min(1vw, calc(var(--stage) / 50));
+  height: calc(var(--stage) + 150svh);
+  background: #fff;
+  color: var(--text);
+  position: relative;
+}
+
+.folio-scene {
+  position: sticky;
+  top: var(--bar);
+  height: var(--stage);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.folio-liquid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: calc(.7 * (1 - var(--shift, 0)));
+}
+
+.folio-scene h1 {
+  position: relative;
+  margin: 0;
+  width: calc(80 * var(--unit));
+  color: inherit;
+  text-align: center;
+  font: 500 calc(2.52 * var(--unit))/1.15 Arial, sans-serif;
+  letter-spacing: -.03em;
+  transform: perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition: transform .55s ease-out;
+  animation: folio-enter 1s ease-out;
+}
+
+.folio-banner-caption { display: block; margin-bottom: 4.5%; }
+.folio-type { display: block; width: 100%; overflow: visible; }
+.folio-type text {
+  font: 900 127px "Arial Black", Arial, sans-serif;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 3;
+  letter-spacing: -1px;
+}
+
+.folio-script { display: block; width: 82%; margin: 2.2% auto 0; }
+.folio-star {
+  position: absolute;
+  bottom: 1%;
+  right: 4.5%;
+  width: 4%;
+  aspect-ratio: 1;
+  background: #ff6026;
+  clip-path: polygon(50% 0,59% 13%,75% 6%,76% 23%,94% 25%,87% 41%,100% 50%,87% 59%,94% 75%,76% 77%,75% 94%,59% 87%,50% 100%,41% 87%,25% 94%,24% 77%,6% 75%,13% 59%,0 50%,13% 41%,6% 25%,24% 23%,25% 6%,41% 13%);
+  animation: folio-spin 14s linear infinite;
+}
+
+.folio-stack {
+  position: absolute;
+  width: calc(11.9 * var(--unit));
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% - 4.1 * var(--unit) * (1 - var(--shift))),calc(-50% - 2.4 * var(--unit) * (1 - var(--shift)))) rotate(calc(3deg * (1 - var(--shift)))) scale(var(--zoom));
+  transform-origin: center;
+}
+
+.folio-stack video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16%;
+  box-shadow: 3px 3px #ff693e, 6px 6px #ecfa67, 9px 9px #95dcad, 12px 12px #dcc9ff;
+  animation: folio-drop 1.05s cubic-bezier(.22,1,.36,1);
+}
+
+.folio-times {
+  position: absolute;
+  inset: auto 4% 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 0 22px;
+  border-top: 1px solid var(--line2);
+  font: 900 clamp(10px,1vw,15px)/1.2 Arial,sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.folio-times time { color: #b53c10; margin-left: .45em; }
+.folio-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / var(--shade));
+  pointer-events: none;
+}
+
+.folio-scene .folio-statement {
+  position: absolute;
+  z-index: 1;
+  width: min(84%, 740px);
+  margin: 0;
+  text-align: center;
+  color: white;
+  font: 500 clamp(26px,3.45vw,53px)/1.1 Arial,sans-serif;
+  letter-spacing: -.035em;
+  opacity: var(--reveal,0);
+  transform: translateY(calc((1 - var(--reveal,0)) * 45px));
+}
+.folio-statement em { font-family: Georgia,serif; }
+
+@keyframes folio-spin { to { transform: rotate(360deg); } }
+@keyframes folio-enter { from { opacity: 0; translate: 0 25px; } }
+@keyframes folio-drop { from { transform: translateY(-80vh) rotate(-35deg); } }
+
+@media (max-width: 1240px) { .folio-banner { --bar: 69px; } }
+@media (max-width: 720px) {
+  .folio-banner { --bar: 60px; --unit: min(1.13vw, calc(var(--stage) / 50)); }
+  .folio-banner-caption { font-size: 1.35em; margin-bottom: 7%; }
+  .folio-stack video { box-shadow: 1px 1px #ff693e, 2px 2px #ecfa67, 3px 3px #95dcad, 4px 4px #dcc9ff; }
+  .folio-times { flex-wrap: wrap; justify-content: center; gap: 12px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folio-banner { height: var(--stage); }
+  .folio-scene h1, .folio-star, .folio-stack video { animation: none; transform: none; }
+}

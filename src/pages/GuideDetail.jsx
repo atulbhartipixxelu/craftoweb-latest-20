@@ -2,11 +2,12 @@ import { Link, useParams } from 'react-router-dom'
 import { useTitle } from '../components/Shared'
 import { useSiteContent } from '../content'
 import NotFound from './NotFound'
+import { blogPosts } from './blogPosts'
 
 export default function GuideDetail() {
   const { slug } = useParams()
   const { guides } = useSiteContent()
-  const guide = guides.find((item) => item.slug === slug)
+  const guide = blogPosts(guides).find((item) => item.slug === slug)
   useTitle(guide ? guide.title : 'Guide')
   if (!guide) return <NotFound />
   return (

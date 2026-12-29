@@ -12,6 +12,7 @@
   --grad: linear-gradient(90deg, #29c4f8, #2a55ff);
   --display: "Inter Tight", Inter, system-ui, sans-serif;
   --body: Inter, system-ui, sans-serif;
+  --heading: Fraunces, Georgia, serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --shadow: 0 24px 80px #00000066;
   color-scheme: dark;
@@ -32,7 +33,7 @@ a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 h1, h2, h3 {
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--heading);
   font-weight: 560;
   letter-spacing: -0.025em;
   line-height: 1.08;

@@ -29,8 +29,6 @@ export default function HeroWave() {
     let height = 0
     let time = 0
     let last = 0
-    let mx = 0.5
-    let my = 0.5
     let visible = true
     let spec = gridSize(window.innerWidth)
     let colors = palette(spec.cols, spec.rows)
@@ -65,7 +63,7 @@ export default function HeroWave() {
           const wave =
             0.55 * Math.sin(0.32 * xIndex + 2 * time + 0.45 * depth) +
             0.5 * Math.cos(0.5 * depth - 1.3 * time + 0.1 * xIndex) +
-            Math.sin((xIndex - (mx - 0.5) * 30) * 0.18) * (0.35 + 0.4 * my)
+            Math.sin(xIndex * 0.18) * 0.55
           const x = width / 2 + (xIndex * spread) / depth
           const y = horizon + ((3.2 - wave) * spread) / depth
           if (x < -10 || x > width + 10 || y > height + 10) continue
@@ -90,15 +88,9 @@ export default function HeroWave() {
       raf = requestAnimationFrame(frame)
     }
 
-    const onMove = (event) => {
-      mx = event.clientX / window.innerWidth
-      my = event.clientY / window.innerHeight
-    }
-
     resize()
     draw()
     window.addEventListener('resize', resize)
-    window.addEventListener('mousemove', onMove)
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
     })
@@ -108,7 +100,6 @@ export default function HeroWave() {
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
-      window.removeEventListener('mousemove', onMove)
       observer.disconnect()
     }
   }, [])

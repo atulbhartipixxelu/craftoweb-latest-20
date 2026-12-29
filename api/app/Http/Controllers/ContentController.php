@@ -825,6 +825,7 @@ class ContentController extends Controller
             'slug' => $row->slug,
             'title' => $row->title,
             'text' => $row->excerpt,
+            'created_at' => $row->created_at ?? null,
             'excerpt' => $row->excerpt,
             'quote' => $row->quote,
             'body' => $row->body,

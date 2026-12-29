@@ -55,7 +55,6 @@
 
 .reviews-banner h1 {
     margin: 0;
-    font-family: var(--display);
     color: var(--text);
     font-size: 9cqw;
     font-weight: 500;
@@ -296,7 +295,7 @@
 .client-review blockquote {
     min-height: 0;
     white-space: pre-line;
-    font: 500 clamp(17px, 1.12vw, 21px)/1.6 var(--display);
+    font: 500 clamp(17px, 1.12vw, 21px)/1.6 var(--body);
     letter-spacing: -.025em;
     text-wrap: pretty;
 }

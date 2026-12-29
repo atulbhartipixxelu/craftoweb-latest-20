@@ -1294,7 +1294,6 @@ em {
 .pxc-boxes h3 {
   margin: 0 0 4px;
   color: #1a1a1a;
-  font-family: Inter, sans-serif;
   font-size: 16px;
   font-weight: 650;
   letter-spacing: 0;
@@ -1547,7 +1546,7 @@ em {
 .pxc-next h4 {
   margin: 0;
   color: #c8880a;
-  font-family: Inter, sans-serif;
+  font-family: var(--heading);
   font-size: 16px;
   font-weight: 650;
 }
