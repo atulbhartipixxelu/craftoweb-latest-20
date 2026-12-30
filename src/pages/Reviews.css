@@ -10,219 +10,12 @@
     color: var(--text);
 }
 
-.reviews-backdrop {
-    display: flow-root;
-    position: relative;
-    isolation: isolate;
-    padding-top: clamp(30px, 5vw, 85px);
-    background: linear-gradient(110deg, #fff7e6, #fff 50%, #edf3fb);
-}
-
-.reviews-backdrop::before {
-    --dot-gap: clamp(13px, 1.15vw, 22px);
-    content: "";
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-    inset: 0;
-    background: linear-gradient(110deg, #ce8c1480, #b396603d 50%, #163e705c);
-    mask-image: radial-gradient(circle, #000 1px, transparent 1.5px);
-    mask-size: var(--dot-gap) var(--dot-gap);
-}
-
-.reviews-backdrop::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-    inset: auto 0 0;
-    height: clamp(72px, 26%, 160px);
-    background: linear-gradient(to bottom, transparent, #ffffffb3 62%, #fff 98%);
-}
-
-.container.reviews-banner {
-    width: 100%;
-    max-width: 1360px;
-    container-type: inline-size;
-    margin-inline: auto;
-    margin-block: clamp(16px, 2vw, 32px)
-                  clamp(42px, 5vw, 76px);
-}
-
-/* ===================================
-   BANNER HEADING
-=================================== */
-
-.reviews-banner h1 {
-    margin: 0;
-    color: var(--text);
-    font-size: 9cqw;
-    font-weight: 500;
-    letter-spacing: -0.045em;
-    line-height: 1.18;
-}
-
-.reviews-banner h1 > span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.32em;
-    white-space: nowrap;
-}
-
-.reviews-banner h1 > span:first-child {
-    padding-right: 9%;
-}
-
-.reviews-banner h1 > span:nth-child(2) {
-    padding-left: 9%;
-}
-
-.reviews-banner h1 > span:last-child {
-    padding-right: 6%;
-}
-
-.reviews-banner .review-gold {
-    background: linear-gradient(90deg, #e8940a, #f5b942 40%, #c8880a);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-/* ===================================
-   BANNER IMAGES
-=================================== */
-
-.review-photo {
-    position: relative;
-    flex: 0 0 15cqw;
-    isolation: isolate;
-}
-
-.review-photo img {
-    display: block;
-    width: 15cqw;
-    height: 8cqw;
-    object-fit: cover;
-    border-radius: 1.65cqw;
-    box-shadow: 0 0 4cqw #f5b94230;
-    transition: transform 0.6s ease,
-                box-shadow 0.6s ease;
-}
-
-.review-photo:hover img {
-    transform: scale(1.06);
-    box-shadow: 0 0 4cqw #f5b94260;
-}
-
-/* ===================================
-   FLOATING GOLDEN BADGES
-=================================== */
-
-.review-photo > span {
-    position: absolute;
-    z-index: 2;
-    bottom: -5%;
-    left: 80%;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 0.85em 1.55em;
-    border-radius: 100px;
-
-    background: linear-gradient(
-        110deg,
-        #ffe08a,
-        #ffce60
-    );
-
-    color: var(--text);
-    font-size: clamp(11px, 1.22cqw, 17px);
-    font-weight: 650;
-    line-height: 1.2;
-    letter-spacing: normal;
-    white-space: nowrap;
-
-    will-change: transform;
-
-    animation: reviewBadgeMove
-               5s ease-in-out infinite;
-}
-
-/* Web Design Badge */
-
-.reviews-banner h1 > span:first-child
-.review-photo > span {
-    animation-delay: 0s;
-}
-
-/* Marketing Badge */
-
-.reviews-banner h1 > span:nth-child(2)
-.review-photo > span {
-    left: auto;
-    right: 84%;
-    animation-delay: -1.7s;
-    animation-direction: reverse;
-}
-
-/* Development Badge */
-
-.reviews-banner h1 > span:last-child
-.review-photo > span {
-    animation-delay: -3.4s;
-}
-
-/* ===================================
-   MARINO STYLE FLOATING ANIMATION
-=================================== */
-
-@keyframes reviewBadgeMove {
-
-    0%, 100% {
-        transform: translate(0, 0);
-    }
-
-    25% {
-        transform: translate(
-            -0.6cqw,
-            -0.7cqw
-        );
-    }
-
-    50% {
-        transform: translate(
-            0.3cqw,
-            -1.2cqw
-        );
-    }
-
-    75% {
-        transform: translate(
-            0.7cqw,
-            0.5cqw
-        );
-    }
-}
-
-/* Pause animation on hover */
-
-.review-photo:hover > span {
-    animation-play-state: paused;
-}
-
-/* ===================================
-   REVIEWS GRID
-=================================== */
-
 .review-wall {
     position: relative;
     clip-path: inset(0);
     background: white;
     padding: 32px 0 64px;
-    color: #090909;
+    color: var(--theme-ink);
 }
 .review-hearts { display: contents; }
 
@@ -271,11 +64,11 @@
     margin-bottom: var(--review-gap);
     padding: clamp(26px, 2vw, 40px);
     border-radius: 5px;
-    background: #f7f8fa;
+    background: var(--theme-paper);
     color: #374151;
     text-align: center;
     overflow-wrap: anywhere;
-    border: 1px solid #e2e6eb;
+    border: 1px solid var(--theme-border);
 }
 
 .client-review figure,
@@ -363,14 +156,14 @@
 .client-review figcaption {
     margin-top: 16px;
     font-size: clamp(14px, .9vw, 17px);
-    color: #596579;
+    color: var(--theme-secondary);
 }
 
 .client-review strong {
     display: inline;
     font: 500 clamp(21px, 1.5vw, 28px)/1.35 var(--display);
     letter-spacing: -.035em;
-    color: #293548;
+    color: var(--theme-plum);
 }
 
 .client-review figcaption span {
@@ -386,102 +179,92 @@
     .container.reviews-grid { columns: 1; }
 }
 
-/* ===================================
-   TABLET RESPONSIVE
-=================================== */
-
-@container (max-width: 1000px) {
-
-    .reviews-banner h1 {
-        font-size: 9.5cqw;
-        line-height: 1.3;
-    }
-
-    .review-photo > span {
-        padding: 0.7em 1.15em;
-        font-size: clamp(10px, 1.5cqw, 15px);
-    }
+.reviews-backdrop {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(580px, 40vw);
+  background: var(--theme-ink);
+  color: white;
+  border-top: 1px solid #343943;
 }
-
-/* ===================================
-   MOBILE RESPONSIVE
-=================================== */
-
-@container (max-width: 760px) {
-
-    .reviews-banner h1 {
-        font-size: 9.5cqw;
-        line-height: 1.55;
-    }
-
-    .reviews-banner h1 > span {
-        gap: 0.25em;
-    }
-
-    .reviews-banner h1 > span:first-child {
-        padding-right: 8%;
-    }
-
-    .reviews-banner h1 > span:nth-child(2) {
-        padding-left: 10%;
-    }
-
-    .reviews-banner h1 > span:last-child {
-        padding-right: 8%;
-    }
-
-    .review-photo {
-        flex-basis: 17cqw;
-    }
-
-    .review-photo img {
-        width: 17cqw;
-        height: 11cqw;
-        border-radius: 2cqw;
-    }
-
-    .review-photo > span {
-        left: 55%;
-        bottom: -15%;
-        padding: 0.65em 0.9em;
-        font-size: clamp(9px, 2cqw, 12px);
-    }
-
-    .reviews-banner h1 > span:nth-child(2)
-    .review-photo > span {
-        left: auto;
-        right: 55%;
-    }
+.reviews-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0 4%;
+  border-inline: 1px solid #ffffff30;
+  pointer-events: none;
 }
-
-@media (max-width: 576px) {
-
-
-
-
+.review-mosaic {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  mask-image: linear-gradient(90deg, #0004, black 34%, #0009 58%, #0004 72%, #0009 89%, #0003);
 }
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .review-photo > span {
-        animation: none;
-    }
-
-    .review-photo img {
-        transition: none;
-    }
-
-    .review-photo:hover img {
-        transform: none;
-    }
+.review-mosaic > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 113%;
+  margin-left: -7%;
+  perspective: 58vw;
 }
-
-/* Image Golden Glow */
-
-.review-photo img {
-    box-shadow:
-        0 10px 30px rgba(11, 31, 58, 0.08),
-        0 0 40px rgba(245, 185, 66, 0.18);
+.review-mosaic > div:nth-child(2) { margin-left: 2%; }
+.review-mosaic img {
+  width: 10vw;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  opacity: .57;
+  filter: saturate(.65);
+  transform: rotateY(14deg);
+}
+.review-mosaic img:nth-child(n+4) { transform: rotateY(-14deg); }
+.review-mosaic img:is(:first-child,:last-child) { width: 15vw; }
+.review-mosaic img:is(:nth-child(2),:nth-child(5)) { width: 12vw; }
+.review-lead {
+  margin-left: 50.5%;
+  padding-top: max(42px, 3vw);
+}
+.review-lead h1 {
+  font: 400 4.35vw/.99 Arial, sans-serif;
+  letter-spacing: -.05em;
+  color: white;
+  margin: 0 0 .38em;
+}
+.review-lead a { display: inline-block; color: white; text-decoration: none; font: 500 max(20px, 1.3vw)/1.2 Arial, sans-serif; }
+.review-lead a span {
+  background: linear-gradient(90deg,var(--theme-lavender) var(--fill),#50576a var(--fill));
+  background-clip: text;
+  color: transparent;
+  letter-spacing: .08em;
+}
+.review-lead small { display: block; color: #c4c7d5; margin-top: 5px; font-size: .7em; }
+.review-lead a:hover small { text-decoration: underline; }
+.review-note {
+  position: absolute;
+  left: 5.2%;
+  bottom: 4%;
+  width: max(290px, 21vw);
+}
+.review-note p {
+  color: #bfc2d0;
+  font: 400 max(12px, .76vw)/1.45 monospace;
+  text-transform: uppercase;
+  margin: 1.3em 0 0;
+}
+#client-reviews { scroll-margin-top: 90px; }
+@media (prefers-reduced-motion: no-preference) {
+  .review-mosaic > div { animation: review-pan 18s ease-in-out infinite alternate; }
+  .review-mosaic > div:nth-child(2) { animation-direction: alternate-reverse; }
+  @keyframes review-pan { to { translate: -6vw; } }
+}
+@media (max-width: 800px) {
+  .reviews-backdrop { min-height: 600px; }
+  .review-lead { margin-left: 8%; padding-top: 64px; }
+  .review-lead h1 { font-size: min(10.5vw, 68px); }
+  .review-note { left: 8%; width: min(80%, 370px); bottom: 7%; }
+  .review-mosaic { width: 220%; left: -45%; opacity: .65; }
+  .review-mosaic img:nth-child(n) { width: 29vw; }
 }

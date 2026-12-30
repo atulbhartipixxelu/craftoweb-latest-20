@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { stats } from '../data'
 import { useSiteContent } from '../content'
-import { servicePath } from '../data'
+import Manifesto from './Manifesto'
 import HeroWave from '../components/HeroWave'
 import { Arrow, openCallback } from '../components/Logo'
 import { FaqList, useTitle } from '../components/Shared'
@@ -43,14 +43,6 @@ const prompts = [
   { label: 'A custom web app', tag: 'Build', reply: 'Logins, dashboards and an admin, scoped on a call before we build. You see the screens before a line of production code is written.' },
 ]
 
-const serviceShots = {
-  'fullstack-development': '/studio/fullstack.jpg?v=2',
-  'web-development': '/studio/web-development.jpg?v=2',
-  'web-design': '/studio/web-design.jpg?v=2',
-  'graphic-design': '/studio/graphic-design.jpg?v=2',
-  seo: '/studio/seo.jpg?v=2',
-  'digital-marketing': '/studio/marketing.jpg?v=2',
-}
 
 const folioShots = [
   { slug: 'company-website', title: 'Company website', src: '/studio/web-design.jpg?v=2' },
@@ -199,110 +191,6 @@ function AboutScroll() {
         </div>
       </div>
     </section>
-  )
-}
-
-function StudioBoard() {
-  const { services } = useSiteContent()
-  const pinRef = useRef(null)
-  const trackRef = useRef(null)
-  const [shift, setShift] = useState(0)
-
-  useEffect(() => {
-    const pin = pinRef.current
-    const track = trackRef.current
-    if (!pin || !track) return undefined
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const narrow = () => window.matchMedia('(max-width: 800px)').matches
-    let frame = 0
-    const measure = () => {
-      const sticky = pin.querySelector('.studio-sticky')
-      if (reduce || narrow() || !sticky) {
-        pin.style.height = 'auto'
-        setShift(0)
-        return 0
-      }
-      const distance = Math.max(0, track.scrollWidth - window.innerWidth)
-      pin.style.height = `${sticky.offsetHeight + distance}px`
-      return distance
-    }
-    const update = () => {
-      if (reduce || narrow()) return
-      const distance = Math.max(0, track.scrollWidth - window.innerWidth)
-      const header = window.matchMedia('(max-width: 1240px)').matches ? 69 : 85
-      const scrolled = Math.min(distance, Math.max(0, header - pin.getBoundingClientRect().top))
-      setShift(-scrolled)
-    }
-    const onScroll = () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(update)
-    }
-    const onResize = () => {
-      measure()
-      update()
-    }
-    measure()
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onResize)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onResize)
-    }
-  }, [])
-
-  return (
-    <div className="studio-pin" ref={pinRef}>
-      <div className="studio-sticky">
-        <div className="container studio-head">
-          <div>
-            <p className="kicker">What we do</p>
-            <h2>
-              Six services,
-              <br />
-              one <em>Craftoweb</em> team.
-            </h2>
-          </div>
-          <div>
-            <p>Web design and graphic design set the look. Development builds it. SEO and digital marketing stay with the same team after launch.</p>
-            <Link className="studio-more" to="/our-services">
-              See every service <Arrow />
-            </Link>
-          </div>
-        </div>
-        <div className="studio-rail">
-          <div
-            className="studio-row"
-            ref={trackRef}
-            style={{ transform: `translate3d(${shift}px, 0, 0)` }}
-          >
-            {services.map((service, index) => (
-              <ServiceCard key={service.slug} service={service} index={index + 1} />
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function ServiceCard({ service, index }) {
-  return (
-    <Link to={servicePath(service)} className="studio-card">
-      <span className="studio-photo">
-        <img src={serviceShots[service.slug]} alt="" />
-      </span>
-      <span className="studio-copy">
-        <span className="studio-meta">
-          <i>{String(index).padStart(2, '0')}</i>
-          {service.hot && <span className="studio-hot">Most requested</span>}
-        </span>
-        <h3>{service.title}</h3>
-        <p>{service.blurb}</p>
-        <span className="studio-go" aria-hidden="true"><Arrow /></span>
-      </span>
-    </Link>
   )
 }
 
@@ -568,10 +456,6 @@ export default function Home() {
 
       <AboutScroll />
 
-      <section className="section studio" id="services">
-        <StudioBoard />
-      </section>
-
       <section className="trust" aria-label="Tools we use">
         <div className="container">
           <p className="kicker">Tools we build with</p>
@@ -606,6 +490,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Manifesto />
 
       <section className="section home-blog" aria-labelledby="home-blog-title">
         <div className="container">

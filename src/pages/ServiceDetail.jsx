@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
-import { PageHero, Process, ServiceCard, useTitle } from '../components/Shared'
+import ServiceHero from './ServiceHero'
+import { Process, ServiceCard, useTitle } from '../components/Shared'
 import { useSiteContent } from '../content'
 import NotFound from './NotFound'
 
@@ -14,14 +15,12 @@ export default function ServiceDetail() {
 
   return (
     <>
-      <PageHero kicker={service.code} title={service.title} text={service.blurb}>
-        <p>Typical timeline: {service.timeline}</p>
-        <Link className="btn" to="/contact">Get a free quote</Link>
-      </PageHero>
+      <ServiceHero key={slug} service={service} />
       <section className="section">
         <div className="container two">
           <div>
             <h2>What this includes</h2>
+            <p>{service.blurb}</p>
             <ul className="check-list">
               {service.points.map((point) => (
                 <li key={point}>{point}</li>
@@ -33,6 +32,7 @@ export default function ServiceDetail() {
           </div>
           <aside className="side-card">
             <h3>Start here</h3>
+            {service.timeline && <p>Typical timeline: {service.timeline}</p>}
             <p>Tell us what you need. We reply within one business day with next steps, a rough timeline and a free estimate.</p>
             <Link className="btn" to="/contact">Book a Discovery Call</Link>
             <Link className="text-link" to="/our-services">All services →</Link>

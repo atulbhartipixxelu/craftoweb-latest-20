@@ -1080,7 +1080,7 @@ export function mountFluid() {
         { r: 0.8, g: 0.3, b: 1.0 }, // purple
       ];
 
-      const base = colors[Math.floor(Math.random() * colors.length)];
+      const base = Math.random() < 0.35 ? colors[0] : colors[1];
       const dimFactor = 0.12;
       return {
         r: base.r * dimFactor,

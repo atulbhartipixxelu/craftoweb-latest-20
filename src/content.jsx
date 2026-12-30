@@ -47,7 +47,10 @@ export function SiteContentProvider({ children }) {
     let ignore = false
     const apiBase = import.meta.env.VITE_API_URL || ''
     fetch(`${apiBase}/api/content`)
-      .then((response) => (response.ok ? response.json() : null))
+      .then((response) => {
+        if (!response.ok) throw new Error(`Content request failed (${response.status})`)
+        return response.json()
+      })
       .then((json) => {
         if (ignore || !json) return
         setData({

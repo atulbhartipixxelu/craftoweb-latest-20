@@ -1,0 +1,30 @@
+.service-palette {
+  --wave-color: var(--theme-violet);
+  --wave-bg: #eee8ff;
+  --service-button: #6945e5;
+}
+.service-palette[data-service="web-development"] {
+  --wave-bg: #e2f1ff;
+  --wave-color: #4389ef;
+  --service-button: #195bc5;
+}
+.service-palette[data-service="web-design"] {
+  --wave-bg: #ffe5ef;
+  --wave-color: #ec609c;
+  --service-button: #bc2166;
+}
+.service-palette[data-service="graphic-design"] {
+  --wave-bg: #ffeadb;
+  --wave-color: #fa824c;
+  --service-button: #b7430c;
+}
+.service-palette[data-service="seo"] {
+  --wave-bg: #d9f8ec;
+  --wave-color: #20b995;
+  --service-button: #06745d;
+}
+.service-palette[data-service="digital-marketing"] {
+  --wave-bg: #fff5c9;
+  --wave-color: #edb521;
+  --service-button: #906000;
+}

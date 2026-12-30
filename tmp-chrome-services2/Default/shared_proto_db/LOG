@@ -1,0 +1,14 @@
+2026/12/30-17:30:40.337 3f50 Recovering log #51
+2026/12/30-17:30:40.371 3f50 Level-0 table #53: started
+2026/12/30-17:30:40.389 3f50 Level-0 table #53: 3962 bytes OK
+2026/12/30-17:30:40.478 3f50 Delete type=0 #51
+2026/12/30-17:30:40.478 3f50 Delete type=3 #49
+2026/12/30-17:30:40.512 2bbc Compacting 4@0 + 1@1 files
+2026/12/30-17:30:40.555 2bbc Generated table #55@0: 29 keys, 8811 bytes
+2026/12/30-17:30:40.555 2bbc Compacted 4@0 + 1@1 files => 8811 bytes
+2026/12/30-17:30:40.559 2bbc compacted to: files[ 0 1 0 0 0 0 0 ]
+2026/12/30-17:30:40.561 2bbc Delete type=2 #42
+2026/12/30-17:30:40.561 2bbc Delete type=2 #44
+2026/12/30-17:30:40.561 2bbc Delete type=2 #47
+2026/12/30-17:30:40.561 2bbc Delete type=2 #50
+2026/12/30-17:30:40.561 2bbc Delete type=2 #53

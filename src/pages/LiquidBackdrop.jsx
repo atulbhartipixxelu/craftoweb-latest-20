@@ -49,8 +49,8 @@ export default function LiquidBackdrop() {
 
     function paint() {
       ctx.clearRect(0, 0, 1, 1)
-      ribbon(ctx, time, 'rgba(75, 145, 224,', pointer, false)
-      ribbon(ctx, time * .87 + 2, 'rgba(245, 169, 22,', pointer, true)
+      ribbon(ctx, time, 'rgba(121, 80, 232,', pointer, false)
+      ribbon(ctx, time * .87 + 2, 'rgba(166, 137, 255,', pointer, true)
     }
 
     function tick(now) {

@@ -7,11 +7,13 @@ function gridSize(width) {
 function palette(cols, rows) {
   return Array.from({ length: rows }, (_, row) => {
     const depth = 1 - row / rows
-    const light = 46 + 10 * depth
-    const alpha = 0.35 + 0.5 * depth
+    const alpha = 0.3 + 0.4 * depth
     return Array.from(
       { length: cols },
-      (_, col) => `hsla(${Math.round(36 + (col / cols) * 14)}, 92%, ${Math.round(light)}%, ${alpha.toFixed(3)})`,
+      (_, col) => {
+        const blue = col / (cols - 1)
+        return `hsla(${255 - 42 * blue}, 78%, ${59 + 13 * blue}%, ${alpha})`
+      },
     )
   })
 }

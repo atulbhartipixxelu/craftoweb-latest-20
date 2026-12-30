@@ -1,0 +1,126 @@
+.agency-banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 40% 60%;
+  align-items: center;
+  padding: 2vw 1vw 4vw 5.6vw;
+  background: radial-gradient(ellipse at center, #fff 40%, var(--theme-tint));
+  color: var(--theme-ink);
+  font-family: Arial, sans-serif;
+}
+
+.agency-banner > svg { position: absolute; inset: auto 0 0; width: 100%; height: 30%; pointer-events: none; }
+.agency-banner > div:first-child { position: relative; z-index: 1; }
+.agency-banner b { display: flex; align-items: center; gap: .8em; text-transform: uppercase; letter-spacing: .18em; font-size: max(12px, 1vw); }
+.agency-banner b::before { content: ''; width: 3em; height: 4px; background: var(--theme-violet); }
+.agency-banner h1 { font: 900 4.2vw/1.06 Arial, sans-serif; letter-spacing: -.055em; margin: .42em 0 .65em; color: inherit; }
+.agency-banner strong { font-size: .89em; font-weight: inherit; white-space: nowrap; }
+.agency-banner span { position: relative; color: var(--theme-violet); }
+.agency-banner span::after {
+  content: '';
+  position: absolute;
+  right: 8%;
+  top: 105%;
+  width: 44%;
+  height: .28em;
+  border-top: .08em solid var(--theme-violet);
+  border-radius: 50%;
+  transform: rotate(-2deg);
+}
+.agency-banner p { font-size: max(16px, 1.28vw); line-height: 1.45; color: var(--theme-secondary); margin: 0 0 1.6em; max-width: 95%; }
+.agency-banner nav { display: flex; flex-wrap: wrap; gap: 1.4vw; }
+.agency-banner a {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--theme-ink);
+  border-radius: 50px;
+  padding: 0 1.8em;
+  min-height: max(44px, 3.7em);
+  color: inherit;
+  font-size: max(13px, 1.1vw);
+  font-weight: 700;
+  text-decoration: none;
+}
+.agency-banner a:first-child { background: var(--theme-ink); color: white; }
+.agency-banner a:hover { background: var(--theme-lavender); color: var(--theme-ink); }
+#service-list, #service-process { scroll-margin-top: 100px; }
+@media (max-width: 1000px) {
+  .agency-banner { grid-template-columns: 1fr; padding: 48px 4% 6%; text-align: center; }
+  .agency-banner b, .agency-banner nav { justify-content: center; }
+  .agency-banner h1 { font-size: min(9.9vw, 68px); }
+  .agency-banner p { max-width: 520px; margin-inline: auto; }
+  .agency-banner a { padding-inline: 1em; }
+  .service-orbit { max-width: 660px; margin: 24px auto 0; }
+  .agency-banner > svg { height: 14%; }
+}
+
+.service-orbit {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.45;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.service-orbit::before, .service-orbit::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.service-orbit::before {
+  inset: 10% 14%;
+  border: max(1px, .21cqw) solid #bc85f5;
+  background: radial-gradient(ellipse, #d5c7ff9c, transparent 72%);
+}
+.service-orbit::after {
+  width: 33%;
+  aspect-ratio: 1;
+  top: 18%;
+  right: 27%;
+  background: linear-gradient(130deg, #cc8cf4, #fac3fa);
+  border: 2px solid white;
+  box-shadow: 0 0 6cqw #b892ff70;
+}
+.service-orbit img {
+  position: absolute;
+  z-index: 1;
+  width: 66%;
+  height: 64%;
+  object-fit: contain;
+  left: 17%;
+  top: 21%;
+  mask-image: linear-gradient(black 85%, transparent);
+}
+.orbit-label {
+  position: absolute;
+  z-index: 2;
+  offset-path: ellipse(36% 40% at 50% 50%);
+  offset-rotate: 0deg;
+  offset-distance: calc(75% + var(--slot) * 100% / 6);
+  display: flex;
+  align-items: center;
+  gap: 1.25cqw;
+  background: linear-gradient(145deg, white, #f7f5ff);
+  border: 1px solid white;
+  border-radius: 2.8cqw;
+  padding: 1.9cqw 2.1cqw;
+  box-shadow: 0 1.4cqw 3cqw #24154126;
+  font: 700 2.15cqw/1.12 Arial, sans-serif;
+  letter-spacing: -.035em;
+  text-align: left;
+  white-space: nowrap;
+}
+.orbit-label svg { width: 4cqw; color: #b67de7; }
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-label { animation: service-revolve 40s linear infinite; }
+  @keyframes service-revolve {
+    to { offset-distance: calc(175% + var(--slot) * 100% / 6); }
+  }
+}
+@media (hover: hover) {
+  .service-orbit:hover .orbit-label { animation-play-state: paused; }
+}
+@media (max-width: 540px) {
+  .orbit-label { font-size: 2.8cqw; padding: 1.8cqw 1.5cqw; gap: 1cqw; }
+  .orbit-label svg { width: 4.6cqw; }
+}

@@ -1,18 +1,15 @@
+﻿import ServicesBanner from './ServicesBanner'
 import { serviceFaqs, serviceFit } from '../data'
 import { useSiteContent } from '../content'
-import { FaqList, PageHero, Process, ServiceCard, useTitle } from '../components/Shared'
+import { FaqList, Process, ServiceCard, useTitle } from '../components/Shared'
 
 export default function Services() {
   const { services } = useSiteContent()
   useTitle('Services | Design, Development & Marketing')
   return (
     <>
-      <PageHero
-        kicker="Services"
-        title="Web design, development, SEO and marketing."
-        text="Craftoweb covers web design, web development, full stack development, graphic design, SEO and digital marketing. Pick one service, or run the whole project with one team."
-      />
-      <section className="section">
+      <ServicesBanner />
+      <section className="section" id="service-list">
         <div className="container">
           <div className="blog-intro">
             <h2>
@@ -53,7 +50,7 @@ export default function Services() {
           </div>
         </div>
       </section>
-      <Process />
+      <div id="service-process"><Process /></div>
       <FaqList items={serviceFaqs} title={<>Choosing a service: <em>your questions.</em></>} intro="Short answers before you book a call." />
     </>
   )

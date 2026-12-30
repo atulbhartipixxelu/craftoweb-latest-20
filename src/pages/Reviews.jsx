@@ -85,12 +85,39 @@ function ReviewHearts() {
   return <div className="review-hearts" ref={layer} aria-hidden="true"><div /><div /></div>
 }
 
-function ReviewPhoto({ image, children }) {
+const gallery = [
+  '/studio/web-design.jpg', '/work/banner.webp', '/studio/seo.jpg',
+  '/studio/fullstack.jpg', '/studio/marketing.jpg', '/studio/graphic-design.jpg',
+  '/portfolio-reel.jpg', '/studio/web-development.jpg',
+]
+
+function ReviewBanner({ cards, samples }) {
+  const ratings = samples ? [] : cards.map(card => Number(card.rating)).filter(n => n >= 1 && n <= 5)
+  const average = ratings.length ? ratings.reduce((sum, n) => sum + n, 0) / ratings.length : null
   return (
-    <span className="review-photo" aria-hidden="true">
-      <img src={`/studio/${image}.jpg`} alt="" />
-      <span>{children}</span>
-    </span>
+    <div className="reviews-backdrop">
+      <div className="review-mosaic" aria-hidden="true">
+        {[0, 1, 2].map(row => (
+          <div key={row}>
+            {Array.from({ length: 6 }, (_, i) => (
+              <img key={i} src={gallery[(row * 6 + i) % gallery.length]} alt="" />
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="review-lead">
+        <h1 id="quotes-title">What clients say<br />about working<br />with Craftoweb</h1>
+        <a href="#client-reviews">
+          {average && <strong>{average.toFixed(1)} / 5 </strong>}
+          <span aria-hidden="true" style={{ '--fill': average ? average * 20 + '%' : '100%' }}>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <small>{cards.length} {samples ? 'sample' : 'client'} {cards.length === 1 ? 'review' : 'reviews'} &darr;</small>
+        </a>
+      </div>
+      <div className="review-note">
+        <p>What happens after a website goes live? The people who use it every day notice the difference first.</p>
+        <p>Explore feedback on design, development and the details that make daily work easier.</p>
+      </div>
+    </div>
   )
 }
 
@@ -128,25 +155,8 @@ export default function Reviews() {
 
   return (
     <section className="section reviews-page" aria-labelledby="quotes-title">
-      <div className="reviews-backdrop">
-        <div className="container reviews-banner">
-          <h1 id="quotes-title">
-            <span>
-              <span>What <span className="review-gold">Clients</span>{' '}</span>
-              <ReviewPhoto image="web-design">Web design</ReviewPhoto>
-            </span>
-            <span>
-              <ReviewPhoto image="marketing">Marketing</ReviewPhoto>
-              <span>Say <span className="review-gold">About</span>{' '}</span>
-            </span>
-            <span>
-              <span>Craftoweb.</span>
-              <ReviewPhoto image="web-development">Development</ReviewPhoto>
-            </span>
-          </h1>
-        </div>
-      </div>
-      <section className="review-wall" aria-label={samples ? 'Sample reviews' : 'Client reviews'}>
+      <ReviewBanner cards={cards} samples={samples} />
+      <section id="client-reviews" className="review-wall" aria-label={samples ? 'Sample reviews' : 'Client reviews'}>
         <ReviewHearts />
         <ul className="container reviews-grid">
           {cards.map((review, index) => <ReviewCard key={review.id ?? index} review={review} sample={samples} />)}

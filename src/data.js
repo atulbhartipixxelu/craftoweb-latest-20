@@ -103,9 +103,9 @@ export const techGroups = [
     title: 'Design & frontend',
     spark: true,
     items: [
-      ['Figma', 'Interface design', '#F5B942', '/brand/figma.svg'],
-      ['React', 'UI library', '#0B1F3A', '/brand/react.svg'],
-      ['Next.js', 'React framework', '#0B1F3A', '/brand/nextjs.svg'],
+      ['Figma', 'Interface design', '#7950e8', '/brand/figma.svg'],
+      ['React', 'UI library', '#171329', '/brand/react.svg'],
+      ['Next.js', 'React framework', '#171329', '/brand/nextjs.svg'],
       ['TypeScript', 'Typed JS', '#3178C6', '/brand/typescript.svg'],
       ['CSS', 'Layout & motion', '#1572B6', '/brand/css.svg'],
     ],

@@ -1,0 +1,68 @@
+/* Shared call-to-action buttons. Keep the waves below unwrapped text and icons. */
+:is(
+  .btn, .btn-light, .header-start, .ask button, .blog-more,
+  .closer-book, .site-footer a.foot-btn, .pxc-submit button,
+  .pxc-here > a, .ps-intro a, .agency-banner nav a,
+  .work-actions > :is(a, button), .work-empty button
+) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #6945e5;
+  border-color: transparent;
+  color: white;
+  filter: none;
+  box-shadow: 0 4px 12px #17132918, inset 0 0 0 1px #d8ccff38;
+  transition: box-shadow .3s ease;
+
+  & svg { color: inherit; }
+
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 0 auto auto 0;
+    width: 200%;
+    height: 145%;
+    background: #252525;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 15 Q25 -8 50 15 T100 15 T150 15 T200 15 T250 15 T300 15 T350 15 T400 15 V100 H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    transform: translate(-48%, 72%);
+    transition: transform .62s cubic-bezier(.45, 0, .2, 1);
+  }
+
+  &::after {
+    background: #000;
+    transform: translate(0, 72%);
+    transition-delay: .07s;
+  }
+
+  &:is(:hover, :focus-visible):not(:disabled) {
+    color: white;
+    filter: none;
+    box-shadow: 0 7px 20px #0003;
+
+    &::before { transform: translate(0, -30%); }
+    &::after { transform: translate(-48%, -30%); }
+  }
+
+  &:focus-visible { outline: 3px solid var(--theme-violet); outline-offset: 4px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    &, &::before, &::after { transition: none; }
+  }
+}
+
+.hero-cta .btn.btn-ghost {
+  background: white;
+  color: #6945e5;
+  border-color: #6945e5;
+
+  &::before { background: #8466ed; }
+  &::after { background: #6945e5; }
+  &:is(:hover, :focus-visible) { color: white; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color .12s ease .2s, box-shadow .3s ease;
+  }
+}

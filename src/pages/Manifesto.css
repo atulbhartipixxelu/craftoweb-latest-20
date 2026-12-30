@@ -1,0 +1,72 @@
+.cw-manifesto { height: var(--length); }
+.mf-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.mf-scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse, white -45%, var(--wave-bg) 80%);
+  color: var(--theme-ink);
+  text-align: center;
+  text-transform: uppercase;
+  clip-path: circle(calc(var(--in, 0) * 75vmax) at center);
+}
+.mf-scene[hidden] { display: none; }
+.mf-scene:first-child {
+  clip-path: none;
+  color: #edecf1;
+  background: radial-gradient(ellipse, #21133c, #0c0815 78%);
+  --wave-color: #b4a1fb;
+}
+.mf-scene h2 {
+  position: relative;
+  margin: 0;
+  font: 900 min(10vw, 18svh)/.95 "Arial Black", Arial, sans-serif;
+  letter-spacing: -.055em;
+  color: inherit;
+  opacity: calc(1 - var(--out));
+}
+.mf-scene h2 span { display: block; overflow: hidden; padding-inline: .04em; }
+.mf-scene h2 b {
+  display: block;
+  font-weight: inherit;
+  transform: translateY(calc((1 - var(--in) - var(--out)) * 105%));
+}
+.mf-scene h2 span:last-child b {
+  transform: translateY(calc((1 - var(--in) - var(--out)) * 145%));
+}
+.mf-roll {
+  position: absolute;
+  font: 900 min(15vw, 26svh)/.93 Arial, sans-serif;
+  letter-spacing: -.06em;
+  color: var(--wave-color);
+  opacity: .19;
+  transform: translateY(calc(var(--travel) * -25%));
+  mask-image: linear-gradient(transparent, black 35%, black 65%, transparent);
+}
+.mf-scene:first-child .mf-roll { opacity: .09; }
+.mf-content {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: clamp(20px, 4svh, 44px);
+}
+.mf-scene .mf-content .btn {
+  background-color: var(--service-button);
+  text-transform: none;
+  opacity: calc(var(--in, 1) - var(--out, 0));
+}
+@media (prefers-reduced-motion: reduce) {
+  .mf-scene .mf-content .btn { opacity: 1; }
+  .cw-manifesto, .mf-pin { height: auto; }
+  .mf-pin { position: relative; }
+  .mf-pin .mf-scene { display: grid; position: relative; min-height: 50svh; clip-path: none; }
+  .mf-scene h2 { opacity: 1; }
+  .mf-pin .mf-scene h2 span b, .mf-roll { transform: none; }
+}

@@ -1,0 +1,267 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/CallbackModal.jsx");const useEffect = __vite__cjsImport0_react["useEffect"]; const useState = __vite__cjsImport0_react["useState"];const _jsxDEV = __vite__cjsImport1_react_jsxDevRuntime["jsxDEV"]; const _Fragment = __vite__cjsImport1_react_jsxDevRuntime["Fragment"];import __vite__cjsImport0_react from "/node_modules/.vite/deps/react.js?v=7939b9e7";
+var _jsxFileName = "D:/React/craftoweb-latest-20/src/components/CallbackModal.jsx";
+import __vite__cjsImport1_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=7939b9e7";
+var _s = $RefreshSig$();
+const channels = [
+	"WhatsApp",
+	"Phone call",
+	"Email"
+];
+export default function CallbackModal() {
+	_s();
+	const [open, setOpen] = useState(false);
+	const [channel, setChannel] = useState("WhatsApp");
+	const [sent, setSent] = useState(false);
+	const needsPhone = channel !== "Email";
+	useEffect(() => {
+		const show = () => {
+			setSent(false);
+			setOpen(true);
+		};
+		window.addEventListener("dz-callback", show);
+		return () => window.removeEventListener("dz-callback", show);
+	}, []);
+	useEffect(() => {
+		if (!open) return undefined;
+		const previous = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
+		const onKey = (event) => {
+			if (event.key === "Escape") setOpen(false);
+		};
+		window.addEventListener("keydown", onKey);
+		return () => {
+			document.body.style.overflow = previous;
+			window.removeEventListener("keydown", onKey);
+		};
+	}, [open]);
+	if (!open) return null;
+	return /* @__PURE__ */ _jsxDEV("div", {
+		className: "modal",
+		role: "presentation",
+		onClick: (event) => {
+			if (event.target === event.currentTarget) setOpen(false);
+		},
+		children: /* @__PURE__ */ _jsxDEV("form", {
+			className: "callback",
+			role: "dialog",
+			"aria-modal": "true",
+			"aria-labelledby": "callback-title",
+			onSubmit: (event) => {
+				event.preventDefault();
+				setSent(true);
+			},
+			children: [/* @__PURE__ */ _jsxDEV("figure", {
+				className: "callback-photo",
+				children: /* @__PURE__ */ _jsxDEV("img", {
+					src: "/studio/web-development.jpg?v=2",
+					alt: ""
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 55,
+					columnNumber: 11
+				}, this)
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 54,
+				columnNumber: 9
+			}, this), /* @__PURE__ */ _jsxDEV("div", {
+				className: "callback-main",
+				children: [
+					/* @__PURE__ */ _jsxDEV("button", {
+						className: "callback-x",
+						type: "button",
+						"aria-label": "Close",
+						onClick: () => setOpen(false),
+						children: "×"
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 58,
+						columnNumber: 11
+					}, this),
+					/* @__PURE__ */ _jsxDEV("span", {
+						className: "callback-logo",
+						children: /* @__PURE__ */ _jsxDEV("img", {
+							src: "/logo.png",
+							alt: "Craftoweb"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 59,
+							columnNumber: 43
+						}, this)
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 59,
+						columnNumber: 11
+					}, this),
+					/* @__PURE__ */ _jsxDEV("h2", {
+						id: "callback-title",
+						children: "Where should we reply?"
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 60,
+						columnNumber: 11
+					}, this),
+					/* @__PURE__ */ _jsxDEV("p", {
+						className: "callback-note",
+						children: "Leave your details. We reply within one business day."
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 61,
+						columnNumber: 11
+					}, this),
+					sent ? /* @__PURE__ */ _jsxDEV("p", {
+						className: "form-ok",
+						children: [
+							"Request received. We will reach out on ",
+							channel,
+							" within one business day."
+						]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 63,
+						columnNumber: 13
+					}, this) : /* @__PURE__ */ _jsxDEV(_Fragment, { children: [
+						/* @__PURE__ */ _jsxDEV("div", {
+							className: "callback-points",
+							role: "group",
+							"aria-label": "How should we contact you",
+							children: channels.map((item) => /* @__PURE__ */ _jsxDEV("button", {
+								type: "button",
+								className: channel === item ? "on" : "",
+								"aria-pressed": channel === item,
+								onClick: () => setChannel(item),
+								children: [/* @__PURE__ */ _jsxDEV("span", {
+									"aria-hidden": "true",
+									children: channel === item ? "✓" : ""
+								}, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 69,
+									columnNumber: 21
+								}, this), item]
+							}, item, true, {
+								fileName: _jsxFileName,
+								lineNumber: 68,
+								columnNumber: 19
+							}, this))
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 66,
+							columnNumber: 15
+						}, this),
+						/* @__PURE__ */ _jsxDEV("div", {
+							className: "callback-fields",
+							children: [/* @__PURE__ */ _jsxDEV("label", { children: ["Name", /* @__PURE__ */ _jsxDEV("input", {
+								name: "name",
+								required: true,
+								autoComplete: "name",
+								placeholder: "Your name"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 77,
+								columnNumber: 19
+							}, this)] }, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 75,
+								columnNumber: 17
+							}, this), needsPhone ? /* @__PURE__ */ _jsxDEV("label", { children: [channel === "WhatsApp" ? "WhatsApp number" : "Phone", /* @__PURE__ */ _jsxDEV("input", {
+								name: "phone",
+								required: true,
+								autoComplete: "tel",
+								inputMode: "tel",
+								placeholder: "Your phone number"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 82,
+								columnNumber: 21
+							}, this)] }, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 80,
+								columnNumber: 19
+							}, this) : /* @__PURE__ */ _jsxDEV("label", { children: ["Email", /* @__PURE__ */ _jsxDEV("input", {
+								name: "email",
+								type: "email",
+								required: true,
+								autoComplete: "email",
+								placeholder: "you@email.com"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 87,
+								columnNumber: 21
+							}, this)] }, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 85,
+								columnNumber: 19
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 74,
+							columnNumber: 15
+						}, this),
+						/* @__PURE__ */ _jsxDEV("button", {
+							className: "btn callback-go",
+							type: "submit",
+							children: "Request a reply"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 91,
+							columnNumber: 15
+						}, this),
+						/* @__PURE__ */ _jsxDEV("a", {
+							className: "wa-btn",
+							href: "mailto:info@craftoweb.com",
+							children: "or write to info@craftoweb.com"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 92,
+							columnNumber: 15
+						}, this)
+					] }, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 65,
+						columnNumber: 13
+					}, this)
+				]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 57,
+				columnNumber: 9
+			}, this)]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 44,
+			columnNumber: 7
+		}, this)
+	}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 37,
+		columnNumber: 5
+	}, this);
+}
+_s(CallbackModal, "0gejb5YmPhAi9B7BZZxyaJjbEbU=");
+_c = CallbackModal;
+var _c;
+$RefreshReg$(_c, "CallbackModal");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/src/components/CallbackModal.jsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("D:/React/craftoweb-latest-20/src/components/CallbackModal.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("D:/React/craftoweb-latest-20/src/components/CallbackModal.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "D:/React/craftoweb-latest-20/src/components/CallbackModal.jsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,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QVU7UUFBTSxhQUFZO09BQXFCOzs7O2VBQzVGOzs7O2tCQUVQLHdCQUFDLFNBQUQsYUFBTyxTQUVMLHdCQUFDLFNBQUQ7UUFBTyxNQUFLO1FBQVEsTUFBSztRQUFRO1FBQVMsY0FBYTtRQUFRLGFBQVk7T0FBaUI7Ozs7ZUFDdkY7Ozs7ZUFFTjs7Ozs7O01BQ0wsd0JBQUMsVUFBRDtPQUFRLFdBQVU7T0FBa0IsTUFBSztpQkFBUztNQUF1Qjs7Ozs7TUFDekUsd0JBQUMsS0FBRDtPQUFHLFdBQVU7T0FBUyxNQUFLO2lCQUE0QjtNQUFpQzs7Ozs7S0FDeEY7Ozs7O0lBRUQ7Ozs7O1dBQ0Q7Ozs7OztDQUNIOzs7OztBQUVUIiwibmFtZXMiOltdLCJzb3VyY2VzIjpbIkNhbGxiYWNrTW9kYWwuanN4Il0sInZlcnNpb24iOjMsInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB7IHVzZUVmZmVjdCwgdXNlU3RhdGUgfSBmcm9tICdyZWFjdCdcclxuXHJcbmNvbnN0IGNoYW5uZWxzID0gWydXaGF0c0FwcCcsICdQaG9uZSBjYWxsJywgJ0VtYWlsJ11cclxuXHJcbmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIENhbGxiYWNrTW9kYWwoKSB7XHJcbiAgY29uc3QgW29wZW4sIHNldE9wZW5dID0gdXNlU3RhdGUoZmFsc2UpXHJcbiAgY29uc3QgW2NoYW5uZWwsIHNldENoYW5uZWxdID0gdXNlU3RhdGUoJ1doYXRzQXBwJylcclxuICBjb25zdCBbc2VudCwgc2V0U2VudF0gPSB1c2VTdGF0ZShmYWxzZSlcclxuICBjb25zdCBuZWVkc1Bob25lID0gY2hhbm5lbCAhPT0gJ0VtYWlsJ1xyXG5cclxuICB1c2VFZmZlY3QoKCkgPT4ge1xyXG4gICAgY29uc3Qgc2hvdyA9ICgpID0+IHtcclxuICAgICAgc2V0U2VudChmYWxzZSlcclxuICAgICAgc2V0T3Blbih0cnVlKVxyXG4gICAgfVxyXG4gICAgd2luZG93LmFkZEV2ZW50TGlzdGVuZXIoJ2R6LWNhbGxiYWNrJywgc2hvdylcclxuICAgIHJldHVybiAoKSA9PiB3aW5kb3cucmVtb3ZlRXZlbnRMaXN0ZW5lcignZHotY2FsbGJhY2snLCBzaG93KVxyXG4gIH0sIFtdKVxyXG5cclxuICB1c2VFZmZlY3QoKCkgPT4ge1xyXG4gICAgaWYgKCFvcGVuKSByZXR1cm4gdW5kZWZpbmVkXHJcbiAgICBjb25zdCBwcmV2aW91cyA9IGRvY3VtZW50LmJvZHkuc3R5bGUub3ZlcmZsb3dcclxuICAgIGRvY3VtZW50LmJvZHkuc3R5bGUub3ZlcmZsb3cgPSAnaGlkZGVuJ1xyXG4gICAgY29uc3Qgb25LZXkgPSAoZXZlbnQpID0+IHtcclxuICAgICAgaWYgKGV2ZW50LmtleSA9PT0gJ0VzY2FwZScpIHNldE9wZW4oZmFsc2UpXHJcbiAgICB9XHJcbiAgICB3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcigna2V5ZG93bicsIG9uS2V5KVxyXG4gICAgcmV0dXJuICgpID0+IHtcclxuICAgICAgZG9jdW1lbnQuYm9keS5zdHlsZS5vdmVyZmxvdyA9IHByZXZpb3VzXHJcbiAgICAgIHdpbmRvdy5yZW1vdmVFdmVudExpc3RlbmVyKCdrZXlkb3duJywgb25LZXkpXHJcbiAgICB9XHJcbiAgfSwgW29wZW5dKVxyXG5cclxuICBpZiAoIW9wZW4pIHJldHVybiBudWxsXHJcblxyXG4gIHJldHVybiAoXHJcbiAgICA8ZGl2XHJcbiAgICAgIGNsYXNzTmFtZT1cIm1vZGFsXCJcclxuICAgICAgcm9sZT1cInByZXNlbnRhdGlvblwiXHJcbiAgICAgIG9uQ2xpY2s9eyhldmVudCkgPT4ge1xyXG4gICAgICAgIGlmIChldmVudC50YXJnZXQgPT09IGV2ZW50LmN1cnJlbnRUYXJnZXQpIHNldE9wZW4oZmFsc2UpXHJcbiAgICAgIH19XHJcbiAgICA+XHJcbiAgICAgIDxmb3JtXHJcbiAgICAgICAgY2xhc3NOYW1lPVwiY2FsbGJhY2tcIlxyXG4gICAgICAgIHJvbGU9XCJkaWFsb2dcIlxyXG4gICAgICAgIGFyaWEtbW9kYWw9XCJ0cnVlXCJcclxuICAgICAgICBhcmlhLWxhYmVsbGVkYnk9XCJjYWxsYmFjay10aXRsZVwiXHJcbiAgICAgICAgb25TdWJtaXQ9eyhldmVudCkgPT4ge1xyXG4gICAgICAgICAgZXZlbnQucHJldmVudERlZmF1bHQoKVxyXG4gICAgICAgICAgc2V0U2VudCh0cnVlKVxyXG4gICAgICAgIH19XHJcbiAgICAgID5cclxuICAgICAgICA8ZmlndXJlIGNsYXNzTmFtZT1cImNhbGxiYWNrLXBob3RvXCI+XHJcbiAgICAgICAgICA8aW1nIHNyYz1cIi9zdHVkaW8vd2ViLWRldmVsb3BtZW50LmpwZz92PTJcIiBhbHQ9XCJcIiAvPlxyXG4gICAgICAgIDwvZmlndXJlPlxyXG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiY2FsbGJhY2stbWFpblwiPlxyXG4gICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJjYWxsYmFjay14XCIgdHlwZT1cImJ1dHRvblwiIGFyaWEtbGFiZWw9XCJDbG9zZVwiIG9uQ2xpY2s9eygpID0+IHNldE9wZW4oZmFsc2UpfT7DlzwvYnV0dG9uPlxyXG4gICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwiY2FsbGJhY2stbG9nb1wiPjxpbWcgc3JjPVwiL2xvZ28ucG5nXCIgYWx0PVwiQ3JhZnRvd2ViXCIgLz48L3NwYW4+XHJcbiAgICAgICAgICA8aDIgaWQ9XCJjYWxsYmFjay10aXRsZVwiPldoZXJlIHNob3VsZCB3ZSByZXBseT88L2gyPlxyXG4gICAgICAgICAgPHAgY2xhc3NOYW1lPVwiY2FsbGJhY2stbm90ZVwiPkxlYXZlIHlvdXIgZGV0YWlscy4gV2UgcmVwbHkgd2l0aGluIG9uZSBidXNpbmVzcyBkYXkuPC9wPlxyXG4gICAgICAgICAge3NlbnQgPyAoXHJcbiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT1cImZvcm0tb2tcIj5SZXF1ZXN0IHJlY2VpdmVkLiBXZSB3aWxsIHJlYWNoIG91dCBvbiB7Y2hhbm5lbH0gd2l0aGluIG9uZSBidXNpbmVzcyBkYXkuPC9wPlxyXG4gICAgICAgICAgKSA6IChcclxuICAgICAgICAgICAgPD5cclxuICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImNhbGxiYWNrLXBvaW50c1wiIHJvbGU9XCJncm91cFwiIGFyaWEtbGFiZWw9XCJIb3cgc2hvdWxkIHdlIGNvbnRhY3QgeW91XCI+XHJcbiAgICAgICAgICAgICAgICB7Y2hhbm5lbHMubWFwKChpdGVtKSA9PiAoXHJcbiAgICAgICAgICAgICAgICAgIDxidXR0b24ga2V5PXtpdGVtfSB0eXBlPVwiYnV0dG9uXCIgY2xhc3NOYW1lPXtjaGFubmVsID09PSBpdGVtID8gJ29uJyA6ICcnfSBhcmlhLXByZXNzZWQ9e2NoYW5uZWwgPT09IGl0ZW19IG9uQ2xpY2s9eygpID0+IHNldENoYW5uZWwoaXRlbSl9PlxyXG4gICAgICAgICAgICAgICAgICAgIDxzcGFuIGFyaWEtaGlkZGVuPVwidHJ1ZVwiPntjaGFubmVsID09PSBpdGVtID8gJ+KckycgOiAnJ308L3NwYW4+XHJcbiAgICAgICAgICAgICAgICAgICAge2l0ZW19XHJcbiAgICAgICAgICAgICAgICAgIDwvYnV0dG9uPlxyXG4gICAgICAgICAgICAgICAgKSl9XHJcbiAgICAgICAgICAgICAgPC9kaXY+XHJcbiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJjYWxsYmFjay1maWVsZHNcIj5cclxuICAgICAgICAgICAgICAgIDxsYWJlbD5cclxuICAgICAgICAgICAgICAgICAgTmFtZVxyXG4gICAgICAgICAgICAgICAgICA8aW5wdXQgbmFtZT1cIm5hbWVcIiByZXF1aXJlZCBhdXRvQ29tcGxldGU9XCJuYW1lXCIgcGxhY2Vob2xkZXI9XCJZb3VyIG5hbWVcIiAvPlxyXG4gICAgICAgICAgICAgICAgPC9sYWJlbD5cclxuICAgICAgICAgICAgICAgIHtuZWVkc1Bob25lID8gKFxyXG4gICAgICAgICAgICAgICAgICA8bGFiZWw+XHJcbiAgICAgICAgICAgICAgICAgICAge2NoYW5uZWwgPT09ICdXaGF0c0FwcCcgPyAnV2hhdHNBcHAgbnVtYmVyJyA6ICdQaG9uZSd9XHJcbiAgICAgICAgICAgICAgICAgICAgPGlucHV0IG5hbWU9XCJwaG9uZVwiIHJlcXVpcmVkIGF1dG9Db21wbGV0ZT1cInRlbFwiIGlucHV0TW9kZT1cInRlbFwiIHBsYWNlaG9sZGVyPVwiWW91ciBwaG9uZSBudW1iZXJcIiAvPlxyXG4gICAgICAgICAgICAgICAgICA8L2xhYmVsPlxyXG4gICAgICAgICAgICAgICAgKSA6IChcclxuICAgICAgICAgICAgICAgICAgPGxhYmVsPlxyXG4gICAgICAgICAgICAgICAgICAgIEVtYWlsXHJcbiAgICAgICAgICAgICAgICAgICAgPGlucHV0IG5hbWU9XCJlbWFpbFwiIHR5cGU9XCJlbWFpbFwiIHJlcXVpcmVkIGF1dG9Db21wbGV0ZT1cImVtYWlsXCIgcGxhY2Vob2xkZXI9XCJ5b3VAZW1haWwuY29tXCIgLz5cclxuICAgICAgICAgICAgICAgICAgPC9sYWJlbD5cclxuICAgICAgICAgICAgICAgICl9XHJcbiAgICAgICAgICAgICAgPC9kaXY+XHJcbiAgICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJidG4gY2FsbGJhY2stZ29cIiB0eXBlPVwic3VibWl0XCI+UmVxdWVzdCBhIHJlcGx5PC9idXR0b24+XHJcbiAgICAgICAgICAgICAgPGEgY2xhc3NOYW1lPVwid2EtYnRuXCIgaHJlZj1cIm1haWx0bzppbmZvQGNyYWZ0b3dlYi5jb21cIj5vciB3cml0ZSB0byBpbmZvQGNyYWZ0b3dlYi5jb208L2E+XHJcbiAgICAgICAgICAgIDwvPlxyXG4gICAgICAgICAgKX1cclxuICAgICAgICA8L2Rpdj5cclxuICAgICAgPC9mb3JtPlxyXG4gICAgPC9kaXY+XHJcbiAgKVxyXG59XHJcbiJdfQ==

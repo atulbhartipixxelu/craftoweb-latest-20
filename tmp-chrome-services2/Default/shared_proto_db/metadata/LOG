@@ -1,0 +1,14 @@
+2026/12/30-17:30:39.798 2bbc Recovering log #51
+2026/12/30-17:30:39.859 2bbc Level-0 table #53: started
+2026/12/30-17:30:39.888 2bbc Level-0 table #53: 124 bytes OK
+2026/12/30-17:30:40.116 2bbc Delete type=0 #51
+2026/12/30-17:30:40.116 2bbc Delete type=3 #49
+2026/12/30-17:30:40.141 2bbc Compacting 4@0 + 1@1 files
+2026/12/30-17:30:40.146 2bbc Generated table #55@0: 17 keys, 284 bytes
+2026/12/30-17:30:40.146 2bbc Compacted 4@0 + 1@1 files => 284 bytes
+2026/12/30-17:30:40.148 2bbc compacted to: files[ 0 1 0 0 0 0 0 ]
+2026/12/30-17:30:40.150 2bbc Delete type=2 #42
+2026/12/30-17:30:40.150 2bbc Delete type=2 #44
+2026/12/30-17:30:40.150 2bbc Delete type=2 #47
+2026/12/30-17:30:40.150 2bbc Delete type=2 #50
+2026/12/30-17:30:40.150 2bbc Delete type=2 #53

@@ -134,14 +134,8 @@ function PortfolioServices() {
   return (
     <section className="portfolio-services" id="services" aria-labelledby="portfolio-services-title">
       <div className="ps-intro">
-        <div>
-          <p>Services</p>
-          <h2 id="portfolio-services-title">One team.<br />Every step<span>.</span></h2>
-        </div>
-        <div className="ps-summary">
-          <p>From the first wireframe to your launch campaign, our designers, developers and marketers work together. Explore what each service brings to your project.</p>
-          <Link to="/our-services">All services <ProjectArrow /></Link>
-        </div>
+        <h2 id="portfolio-services-title">Our Services</h2>
+        <Link to="/our-services">All services <ProjectArrow /></Link>
       </div>
       <ol>
         {services.map((service, index) => {

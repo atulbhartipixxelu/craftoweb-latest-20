@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
+    watch: { ignored: ['**/tmp-chrome-*/**', '**/tmp-sitefluid-*/**', '**/tmp-toggle-*/**'] },
     proxy: { '/api': 'http://localhost:8000' },
   },
 })
